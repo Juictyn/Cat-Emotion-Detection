@@ -1,0 +1,50 @@
+# Cat Emotion Classification
+
+## Project Overview
+
+This project aims to classify a cat's apparent emotional state from an RGB image using machine learning.
+
+## Emotion Classes
+
+- Angry
+- Disgusted
+- Happy
+- Normal
+- Sad
+- Scared
+- Surprised
+
+## Dataset
+
+- Training images: 502
+- Validation images: 169
+- Total images: 671
+
+## ViT Baseline
+
+- Model: Pretrained ViT-B/16
+- Training strategy: Linear probing with a frozen encoder
+- Input size: 224 × 224
+- Batch size: 8
+- Epochs: 15
+- Learning rate: 1e-4
+- Optimizer: AdamW
+- Loss function: Cross-entropy loss
+
+No additional data cleaning, augmentation, or class balancing is applied to the baseline.
+
+## Evaluation Metrics
+
+- Overall accuracy
+- Per-class accuracy
+- Balanced accuracy
+- Macro F1-score
+- Confusion matrix
+
+## Future Work
+
+- KNN baseline
+- CNN-based classification
+- Dataset cleaning and augmentation
+- Partial and full ViT fine-tuning
+- Evaluation on independently collected cat photos
