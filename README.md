@@ -41,6 +41,7 @@ Select a model with `--model` (currently `ViT`, also the default):
 
 ```bash
 python train.py --data ./CatEmotions --model ViT
+python train.py --data ./CatEmotions --aug strong --model ViT --lr 5e-4
 ```
 
 ViT uses pretrained ViT-B/16 weights with a frozen encoder and a trainable
