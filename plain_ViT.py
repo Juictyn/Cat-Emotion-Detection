@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
-from torchvision.models import vit_b_16, ViT_B_16_Weights
+from models import build_vit
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -130,17 +130,7 @@ print("Labels:", labels)
 
 # build training model (ViT)
 
-model = vit_b_16(weights=ViT_B_16_Weights.DEFAULT)
-
-# Freeze pretrained parameters
-for param in model.parameters():
-    param.requires_grad = False
-
-# Replace classification head
-model.heads.head = nn.Linear(
-    model.heads.head.in_features,
-    num_classes
-)
+model = build_vit(num_classes)
 
 model = model.to(device)
 
