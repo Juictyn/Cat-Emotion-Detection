@@ -1,0 +1,118 @@
+
+$ .venv\Scripts\python.exe -u -m scripts.frozen_features --data CatEmotions --features ViT --classifier logreg --results-dir results --device auto --num-workers 2
+Run: logreg-ViT | Classes (7): ['Angry', 'Disgusted', 'Happy', 'Normal', 'Sad', 'Scared', 'Surprised']
+Loaded cached features: features_cache\ViT_train.npz
+Loaded cached features: features_cache\ViT_valid.npz
+Feature dimension: 768 | train 502 | valid 169 | test 0
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.0001, 'class_weight': 'none'}: val acc 20.1%, balanced 30.7%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.0003, 'class_weight': 'none'}: val acc 40.2%, balanced 46.5%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.001, 'class_weight': 'none'}: val acc 52.7%, balanced 56.9%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.003, 'class_weight': 'none'}: val acc 58.0%, balanced 59.8%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.01, 'class_weight': 'none'}: val acc 60.4%, balanced 60.9%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.03, 'class_weight': 'none'}: val acc 62.7%, balanced 63.3%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.1, 'class_weight': 'none'}: val acc 62.7%, balanced 63.1%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.3, 'class_weight': 'none'}: val acc 62.1%, balanced 62.1%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 1.0, 'class_weight': 'none'}: val acc 60.9%, balanced 61.4%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 3.0, 'class_weight': 'none'}: val acc 60.4%, balanced 60.6%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 10.0, 'class_weight': 'none'}: val acc 60.9%, balanced 61.8%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.0001, 'class_weight': 'balanced'}: val acc 43.2%, balanced 46.9%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.0003, 'class_weight': 'balanced'}: val acc 50.3%, balanced 52.2%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.001, 'class_weight': 'balanced'}: val acc 58.0%, balanced 59.0%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.003, 'class_weight': 'balanced'}: val acc 60.9%, balanced 61.8%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.01, 'class_weight': 'balanced'}: val acc 61.5%, balanced 62.0%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.03, 'class_weight': 'balanced'}: val acc 63.3%, balanced 63.8%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.1, 'class_weight': 'balanced'}: val acc 62.7%, balanced 63.1%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 0.3, 'class_weight': 'balanced'}: val acc 62.1%, balanced 62.1%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 1.0, 'class_weight': 'balanced'}: val acc 61.5%, balanced 61.8%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 3.0, 'class_weight': 'balanced'}: val acc 60.9%, balanced 61.0%
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  {'C': 10.0, 'class_weight': 'balanced'}: val acc 62.1%, balanced 62.5%
+Saved sweep plot: results\logreg-ViT_val_sweep.png
+
+Selected on validation: {'C': 0.03, 'class_weight': 'balanced'}
+
+=== logreg-ViT on valid ===
+Samples: 169
+Accuracy: 63.3%
+Balanced accuracy: 63.8%
+Macro F1-score: 0.6077
+
+Classification report:
+              precision    recall  f1-score   support
+
+       Angry       0.59      0.55      0.57        29
+   Disgusted       0.56      0.56      0.56        18
+       Happy       0.76      0.70      0.73        37
+      Normal       0.55      0.67      0.60        24
+         Sad       0.77      0.57      0.66        35
+      Scared       0.68      0.75      0.71        20
+   Surprised       0.31      0.67      0.42         6
+
+    accuracy                           0.63       169
+   macro avg       0.60      0.64      0.61       169
+weighted avg       0.66      0.63      0.64       169
+
+Per-class accuracy:
+  Angry        55.2%  (n=29)
+  Disgusted    55.6%  (n=18)
+  Happy        70.3%  (n=37)
+  Normal       66.7%  (n=24)
+  Sad          57.1%  (n=35)
+  Scared       75.0%  (n=20)
+  Surprised    66.7%  (n=6)
+
+Confusion matrix (rows=true, columns=predicted; order=['Angry', 'Disgusted', 'Happy', 'Normal', 'Sad', 'Scared', 'Surprised']):
+[[16  2  1  5  1  3  1]
+ [ 2 10  2  1  0  0  3]
+ [ 2  2 26  5  1  0  1]
+ [ 2  1  1 16  1  2  1]
+ [ 5  2  2  2 20  2  2]
+ [ 0  0  1  0  3 15  1]
+ [ 0  1  1  0  0  0  4]]
+Saved predictions: results\logreg-ViT_valid_preds.csv
+Saved confusion matrix: results\logreg-ViT_valid_confusion.png
+
+No test/ folder: skipping test evaluation

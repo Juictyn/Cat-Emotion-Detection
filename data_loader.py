@@ -80,11 +80,13 @@ def create_dataloaders(
 
     class_names = train_dataset.classes
 
+    # Keeping workers alive between epochs matters on Windows, where starting them is slow.
     train_loader = DataLoader(
         train_dataset,
         batch_size=batch_size,
         shuffle=True,
         num_workers=num_workers,
+        persistent_workers=num_workers > 0,
     )
 
     val_loader = DataLoader(
@@ -92,9 +94,64 @@ def create_dataloaders(
         batch_size=batch_size,
         shuffle=False,
         num_workers=num_workers,
+        persistent_workers=num_workers > 0,
     )
 
     return train_loader, val_loader, class_names
+
+
+class FixedClassImageFolder(datasets.ImageFolder):
+    """ImageFolder that uses a given class list instead of the folders it finds.
+
+    A class with no images (or no folder) in this split is allowed, so a small
+    self-collected test set does not need every emotion to be present.
+    """
+
+    def __init__(self, root: str, class_names: List[str], **kwargs):
+        self._fixed_classes = list(class_names)
+        unknown = sorted(
+            entry.name for entry in Path(root).iterdir()
+            if entry.is_dir() and not entry.name.startswith(".")
+            and entry.name not in self._fixed_classes
+        )
+        if unknown:
+            raise ValueError(
+                f"Folders in {root} that are not training classes: {unknown}. "
+                f"Expected a subset of {self._fixed_classes} (names are case-sensitive)."
+            )
+        try:
+            super().__init__(root, allow_empty=True, **kwargs)
+        except TypeError:  # torchvision < 0.18 has no allow_empty
+            super().__init__(root, **kwargs)
+
+    def find_classes(self, directory):
+        return self._fixed_classes, {name: index for index, name in enumerate(self._fixed_classes)}
+
+
+def create_eval_dataloader(
+    data_dir: str,
+    class_names: List[str],
+    split: str = "test",
+    batch_size: int = 16,
+    img_size: int = 224,
+    num_workers: int = 2,
+) -> DataLoader:
+    """Load <data_dir>/<split> without augmentation, using the class mapping saved during training."""
+    split_root = Path(data_dir) / split
+    if not split_root.is_dir():
+        raise FileNotFoundError(f"{split} directory not found: {split_root}")
+
+    _, eval_transform = get_transforms(aug_mode="none", img_size=img_size)
+    dataset = FixedClassImageFolder(str(split_root), class_names, transform=eval_transform)
+    if len(dataset) == 0:
+        raise ValueError(f"No images found under {split_root}")
+
+    return DataLoader(
+        dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+    )
 
 
 def create_test_dataloader(
@@ -105,22 +162,10 @@ def create_test_dataloader(
     num_workers: int = 2,
 ) -> DataLoader:
     """Load <data_dir>/test with the class mapping saved during training."""
-    test_root = Path(data_dir) / "test"
-    if not test_root.is_dir():
-        raise FileNotFoundError(f"test directory not found: {test_root}")
+    return create_eval_dataloader(data_dir, class_names, "test", batch_size, img_size, num_workers)
 
-    _, test_transform = get_transforms(aug_mode="none", img_size=img_size)
-    test_dataset = datasets.ImageFolder(root=str(test_root), transform=test_transform)
-    expected_mapping = {name: index for index, name in enumerate(class_names)}
-    if test_dataset.class_to_idx != expected_mapping:
-        raise ValueError(
-            f"Mismatch between checkpoint and test class mappings: "
-            f"checkpoint={expected_mapping}, test={test_dataset.class_to_idx}"
-        )
 
-    return DataLoader(
-        test_dataset,
-        batch_size=batch_size,
-        shuffle=False,
-        num_workers=num_workers,
-    )
+def relative_paths(dataset) -> List[str]:
+    """Image paths relative to the split folder, e.g. 'Angry/img_01.jpg', in loader order."""
+    root = Path(dataset.root)
+    return [Path(path).relative_to(root).as_posix() for path, _ in dataset.samples]
