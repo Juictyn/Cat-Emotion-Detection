@@ -47,8 +47,7 @@ python -m scripts.train --data ./CatEmotions --aug strong --model ViT --lr 5e-4
 ViT uses pretrained ViT-B/16 weights with a frozen encoder and a trainable
 classification head. The weights download on first use. Use `--img-size 224`
 (the default) for this model. To disable training augmentation, add `--aug none`.
-Run `python -m scripts.train --help` to see all training options. The root
-`python train.py ...` entry point also works.
+Run `python -m scripts.train --help` to see all training options.
 
 The best validation checkpoint is saved to `weights/ViT_best.pth`. Use
 `--weights-dir <folder>` to select another output folder. Checkpoints include the
@@ -78,7 +77,7 @@ Evaluate the saved checkpoint on the test split:
 python -m scripts.evaluate --data ./CatEmotions --checkpoint weights/ViT_best.pth
 ```
 
-`python evaluate.py ...` also works. The evaluator restores the model and image
+The evaluator restores the model and image
 size from the checkpoint and checks that test classes match the training class
 mapping. Test images use deterministic resizing and normalization without
 augmentation. Evaluation does not download pretrained weights or train the model.
@@ -92,18 +91,24 @@ compatible with this evaluator.
 ## Code Layout
 
 ```text
-scripts/
-  train.py        # Training entry point
-  evaluate.py     # Test evaluation entry point
-  plain_ViT.py    # Original standalone baseline
-models.py         # Model builders and registry
-data_loader.py    # Training, validation, and test loaders
-evaluation.py     # Shared validation/test inference
-weights/          # Saved model checkpoints (ignored by Git)
+Cat-Emotion-Detection/
+├── scripts/
+│   ├── __init__.py
+│   ├── train.py         # Train a model and save the best checkpoint
+│   ├── evaluate.py      # Evaluate a checkpoint on the test split
+│   └── vit_baseline.py  # Original standalone ViT experiment
+├── weights/             # Saved model checkpoints (ignored by Git)
+├── models.py            # Model builders and registry
+├── data_loader.py       # Training, validation, and test loaders
+├── metrics.py           # Shared validation/test inference and metrics
+├── requirements.txt
+└── README.md
 ```
 
 Run scripts from the project root with `python -m scripts.<name>`. For example,
-`python -m scripts.plain_ViT` runs the original baseline.
+`python -m scripts.vit_baseline` runs the original baseline. Training and test
+evaluation each have a single entry point in `scripts/`; shared code lives in
+the root modules.
 
 ## Evaluation Metrics
 

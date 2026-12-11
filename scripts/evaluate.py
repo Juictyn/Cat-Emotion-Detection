@@ -13,14 +13,14 @@ from sklearn.metrics import (
 )
 
 from data_loader import create_test_dataloader
-from evaluation import evaluate
+from metrics import evaluate
 from models import build_model
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Evaluate a model on the test split")
     parser.add_argument("--data", default="./dataset", help="Dataset root containing test/")
-    parser.add_argument("--checkpoint", type=Path, default=Path("weights/ViT_best.pth"), help="Checkpoint saved by train.py")
+    parser.add_argument("--checkpoint", type=Path, default=Path("weights/ViT_best.pth"), help="Checkpoint saved by python -m scripts.train")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--num-workers", type=int, default=2)
     return parser.parse_args()

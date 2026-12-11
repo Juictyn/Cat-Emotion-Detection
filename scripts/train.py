@@ -1,4 +1,4 @@
-# train.py
+"""Train a registered model and save its best validation checkpoint."""
 import argparse
 from pathlib import Path
 import torch
@@ -6,7 +6,7 @@ import torch.nn as nn
 from torch.optim import AdamW
 
 from data_loader import create_dataloaders
-from evaluation import evaluate
+from metrics import evaluate
 from models import MODEL_BUILDERS, build_model
 
 
