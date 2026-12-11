@@ -40,18 +40,70 @@ No additional data cleaning, augmentation, or class balancing is applied to the 
 Select a model with `--model` (currently `ViT`, also the default):
 
 ```bash
-python train.py --data ./CatEmotions --model ViT
-python train.py --data ./CatEmotions --aug strong --model ViT --lr 5e-4
+python -m scripts.train --data ./CatEmotions --model ViT
+python -m scripts.train --data ./CatEmotions --aug strong --model ViT --lr 5e-4
 ```
 
 ViT uses pretrained ViT-B/16 weights with a frozen encoder and a trainable
 classification head. The weights download on first use. Use `--img-size 224`
 (the default) for this model. To disable training augmentation, add `--aug none`.
-Run `python train.py --help` to see all training options.
+Run `python -m scripts.train --help` to see all training options. The root
+`python train.py ...` entry point also works.
+
+The best validation checkpoint is saved to `weights/ViT_best.pth`. Use
+`--weights-dir <folder>` to select another output folder. Checkpoints include the
+model name, weights, class names, image size, epoch, and validation accuracy.
+Each run with the same model and weights directory overwrites that model's best
+checkpoint. Weight files are ignored by Git.
 
 To add another model, define a builder in `models.py` that accepts `num_classes`
-and `img_size`, then register it in `MODEL_BUILDERS`. Registered names become
+and `img_size`, plus a `pretrained` flag (disable downloads when `False`), then
+register it in `MODEL_BUILDERS`. Registered names become
 available automatically through `--model`.
+
+## Test Evaluation
+
+Organize the dataset with the same class subfolders under each split:
+
+```text
+CatEmotions/
+  train/<class_name>/*.jpg
+  valid/<class_name>/*.jpg
+  test/<class_name>/*.jpg
+```
+
+Evaluate the saved checkpoint on the test split:
+
+```bash
+python -m scripts.evaluate --data ./CatEmotions --checkpoint weights/ViT_best.pth
+```
+
+`python evaluate.py ...` also works. The evaluator restores the model and image
+size from the checkpoint and checks that test classes match the training class
+mapping. Test images use deterministic resizing and normalization without
+augmentation. Evaluation does not download pretrained weights or train the model.
+The test split is used only by this separate evaluator; validation selects the
+best checkpoint during training.
+
+Use a checkpoint produced by the current training entry point. The legacy
+baseline's `weights/vit_baseline.pth` contains only a state dictionary and is not
+compatible with this evaluator.
+
+## Code Layout
+
+```text
+scripts/
+  train.py        # Training entry point
+  evaluate.py     # Test evaluation entry point
+  plain_ViT.py    # Original standalone baseline
+models.py         # Model builders and registry
+data_loader.py    # Training, validation, and test loaders
+evaluation.py     # Shared validation/test inference
+weights/          # Saved model checkpoints (ignored by Git)
+```
+
+Run scripts from the project root with `python -m scripts.<name>`. For example,
+`python -m scripts.plain_ViT` runs the original baseline.
 
 ## Evaluation Metrics
 

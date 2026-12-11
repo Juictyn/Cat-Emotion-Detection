@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 import torch
 import torchvision
@@ -10,6 +11,10 @@ from torch import nn
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 from models import build_vit
+
+weights_dir = Path("weights")
+weights_dir.mkdir(parents=True, exist_ok=True)
+checkpoint_path = weights_dir / "vit_baseline.pth"
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -220,7 +225,7 @@ for epoch in range(num_epochs):
 
         torch.save(
             model.state_dict(),
-            "vit_baseline.pth"
+            checkpoint_path
         )
 
     print(
@@ -273,7 +278,7 @@ from sklearn.metrics import (
 )
 
 model.load_state_dict(
-    torch.load("vit_baseline.pth", map_location=device)
+    torch.load(checkpoint_path, map_location=device, weights_only=True)
 )
 
 model.eval()

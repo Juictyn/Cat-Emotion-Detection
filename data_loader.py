@@ -95,3 +95,32 @@ def create_dataloaders(
     )
 
     return train_loader, val_loader, class_names
+
+
+def create_test_dataloader(
+    data_dir: str,
+    class_names: List[str],
+    batch_size: int = 16,
+    img_size: int = 224,
+    num_workers: int = 2,
+) -> DataLoader:
+    """Load <data_dir>/test with the class mapping saved during training."""
+    test_root = Path(data_dir) / "test"
+    if not test_root.is_dir():
+        raise FileNotFoundError(f"test directory not found: {test_root}")
+
+    _, test_transform = get_transforms(aug_mode="none", img_size=img_size)
+    test_dataset = datasets.ImageFolder(root=str(test_root), transform=test_transform)
+    expected_mapping = {name: index for index, name in enumerate(class_names)}
+    if test_dataset.class_to_idx != expected_mapping:
+        raise ValueError(
+            f"Mismatch between checkpoint and test class mappings: "
+            f"checkpoint={expected_mapping}, test={test_dataset.class_to_idx}"
+        )
+
+    return DataLoader(
+        test_dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+    )
