@@ -16,11 +16,14 @@ This project aims to classify a cat's apparent emotional state from an RGB image
 
 ## Dataset
 
-Dataset: [Cat Emotions Classification Dataset by CATS](https://universe.roboflow.com/cats-xofvm/cat-emotions), licensed under CC BY 4.0.
+Train/Val Dataset: [Cat Emotions Classification Dataset by CATS](https://universe.roboflow.com/cats-xofvm/cat-emotions), licensed under CC BY 4.0.
 
 - Training images: 502
 - Validation images: 169
 - Total images: 671
+
+Test Dataset: [link](https://drive.google.com/drive/u/3/folders/1mMzxZGDdZW76yve9x_6-i0aGpZC3SZfM)
+Collected by ourselves.
 
 ## ViT Baseline
 
