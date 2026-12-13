@@ -10,7 +10,7 @@ Happy
 When relaxed and content, the cat may have slightly narrowed eyes, naturally upright ears, and a relaxed face and body. When playful, it may stare intently at something with wide, round eyes and dilated pupils.
 
 Normal
-Use when the cat is calmly sitting, standing, resting, or looking around with a relaxed face and body.
+Use Normal when no distinct visual cues suggest another label, often with a closed mouth and eyes that are round or softly half-closed. A Normal cat typically holds its head in a natural position, while a Sad cat often lowers its head.
 
 Sad
 The cat may lower its head, look down, and hold its ears slightly to the sides. It may also seem less active or engaged than usual.

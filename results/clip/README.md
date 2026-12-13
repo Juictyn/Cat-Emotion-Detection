@@ -42,3 +42,30 @@ The [image-only results](clip_fewshot_prototypes.json) contain support draws.
 The [image/text results](clip_fewshot_image_text.json) use the same seed and shot
 keys. Supervised history JSONs retain the local cache path originally passed as
 the model argument. The pretrained model is OpenAI CLIP ViT-B/32.
+
+## Retraining on the updated eMEOWtion dataset
+
+This experiment trains two new adapters on the updated 476-image training
+split, selects epochs on 165 validation images, and evaluates on 83 test
+images. Both runs freeze CLIP, use seed 42, and train for 20 epochs. For each
+training image, the adapter samples from the original view and two fixed
+random views generated using the repository's strong augmentation with CLIP
+normalization. Validation and test images use deterministic preprocessing.
+
+```bash
+python -m scripts.clip_augmentation --supervised-only --augmentation strong \
+  --data "/path/to/441 final project eMEOWtion-2/Cat Emotions" \
+  --test "/path/to/441 final project eMEOWtion-2/test" \
+  --output results/clip/eMEOWtion2_retrain/metrics.json
+```
+
+| Text input | Selected epoch | Validation accuracy | Test accuracy | Test macro F1 | Test Normal recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Class names | 1 | 79.4% (131/165) | 32.5% (27/83) | 0.362 | 11.1% (2/18) |
+| Updated guideline | 2 | 78.2% (129/165) | 42.2% (35/83) | 0.448 | 22.2% (4/18) |
+
+The [metrics file](eMEOWtion2_retrain/metrics.json) records the prompts,
+training histories, and confusion matrices. Its model path points to the
+local cache used for the run. The reproduction command defaults to
+`openai/clip-vit-base-patch32`. Earlier experiments in this document used the
+guideline from commit `7320b3c`.
