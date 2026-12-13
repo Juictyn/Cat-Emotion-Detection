@@ -1,0 +1,109 @@
+{
+  "n": 169,
+  "accuracy": 0.23668639053254437,
+  "balanced_accuracy": 0.21825296443523046,
+  "macro_f1": 0.18762210591432602,
+  "per_class_accuracy": {
+    "Angry": 0.06896551724137931,
+    "Disgusted": 0.5555555555555556,
+    "Happy": 0.2972972972972973,
+    "Normal": 0.041666666666666664,
+    "Sad": 0.3142857142857143,
+    "Scared": 0.25,
+    "Surprised": 0.0
+  },
+  "support": {
+    "Angry": 29,
+    "Disgusted": 18,
+    "Happy": 37,
+    "Normal": 24,
+    "Sad": 35,
+    "Scared": 20,
+    "Surprised": 6
+  },
+  "confusion_matrix": [
+    [
+      2,
+      16,
+      2,
+      1,
+      7,
+      1,
+      0
+    ],
+    [
+      0,
+      10,
+      1,
+      2,
+      3,
+      2,
+      0
+    ],
+    [
+      1,
+      16,
+      11,
+      3,
+      6,
+      0,
+      0
+    ],
+    [
+      1,
+      8,
+      3,
+      1,
+      11,
+      0,
+      0
+    ],
+    [
+      1,
+      10,
+      7,
+      0,
+      11,
+      6,
+      0
+    ],
+    [
+      3,
+      6,
+      4,
+      0,
+      2,
+      5,
+      0
+    ],
+    [
+      2,
+      1,
+      3,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "split": "valid",
+  "model_id": "openai/clip-vit-base-patch32",
+  "class_names": [
+    "Angry",
+    "Disgusted",
+    "Happy",
+    "Normal",
+    "Sad",
+    "Scared",
+    "Surprised"
+  ],
+  "prompts": [
+    "The cat arches its back, raises its fur, and opens its eyes wide. It often opens its mouth and lets out a low growl.",
+    "The cat usually crouches with its head lowered and its neck extended. Some cats open their mouths and stick out their tongues while retching or vomiting.",
+    "When relaxed and content, the cat may have slightly narrowed eyes, naturally upright ears, and a relaxed face and body. When playful, it may stare intently at something with wide, round eyes and dilated pupils.",
+    "Use when the cat is calmly sitting, standing, resting, or looking around with a relaxed face and body.",
+    "The cat may lower its head, look down, and hold its ears slightly to the sides. It may also seem less active or engaged than usual.",
+    "The cat\u2019s body is tense, its ears are pinned tightly back against its head, and its eyes are wide and round. It may arch its back with its fur raised or crouch and tuck its body in.",
+    "Use when a sudden event prompts a brief flinch or quick head turn. Wide eyes can support the label when the trigger is known."
+  ]
+}

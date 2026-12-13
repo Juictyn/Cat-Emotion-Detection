@@ -1,0 +1,71 @@
+
+$ .venv\Scripts\python.exe -u -m scripts.frozen_features --data CatEmotions --features pixels --classifier knn --results-dir results --device auto --num-workers 2
+Run: knn-pixels32 | Classes (7): ['Angry', 'Disgusted', 'Happy', 'Normal', 'Sad', 'Scared', 'Surprised']
+Extracting pixels32 features for train (502 images)...
+Extracting pixels32 features for valid (169 images)...
+Feature dimension: 3072 | train 502 | valid 169 | test 0
+  {'k': 1, 'weights': 'uniform'}: val acc 13.0%, balanced 11.6%
+  {'k': 3, 'weights': 'uniform'}: val acc 16.0%, balanced 13.8%
+  {'k': 5, 'weights': 'uniform'}: val acc 15.4%, balanced 14.1%
+  {'k': 7, 'weights': 'uniform'}: val acc 14.2%, balanced 14.7%
+  {'k': 9, 'weights': 'uniform'}: val acc 11.8%, balanced 10.9%
+  {'k': 11, 'weights': 'uniform'}: val acc 14.8%, balanced 17.0%
+  {'k': 15, 'weights': 'uniform'}: val acc 14.8%, balanced 15.8%
+  {'k': 21, 'weights': 'uniform'}: val acc 15.4%, balanced 16.5%
+  {'k': 31, 'weights': 'uniform'}: val acc 16.0%, balanced 17.9%
+  {'k': 1, 'weights': 'distance'}: val acc 13.0%, balanced 11.6%
+  {'k': 3, 'weights': 'distance'}: val acc 13.0%, balanced 12.0%
+  {'k': 5, 'weights': 'distance'}: val acc 14.2%, balanced 13.1%
+  {'k': 7, 'weights': 'distance'}: val acc 10.7%, balanced 11.9%
+  {'k': 9, 'weights': 'distance'}: val acc 10.7%, balanced 9.6%
+  {'k': 11, 'weights': 'distance'}: val acc 13.6%, balanced 16.4%
+  {'k': 15, 'weights': 'distance'}: val acc 13.6%, balanced 17.1%
+  {'k': 21, 'weights': 'distance'}: val acc 16.6%, balanced 18.2%
+  {'k': 31, 'weights': 'distance'}: val acc 18.3%, balanced 20.4%
+Saved sweep plot: results\knn-pixels32_val_sweep.png
+
+Selected on validation: {'k': 31, 'weights': 'distance'}
+Note: the selected value is at the edge of the grid; consider extending --k-values / --c-values.
+
+=== knn-pixels32 on valid ===
+Samples: 169
+Accuracy: 18.3%
+Balanced accuracy: 20.4%
+Macro F1-score: 0.1785
+
+Classification report:
+              precision    recall  f1-score   support
+
+       Angry       0.12      0.10      0.11        29
+   Disgusted       0.12      0.17      0.14        18
+       Happy       0.50      0.08      0.14        37
+      Normal       0.25      0.38      0.30        24
+         Sad       0.19      0.09      0.12        35
+      Scared       0.35      0.45      0.39        20
+   Surprised       0.03      0.17      0.05         6
+
+    accuracy                           0.18       169
+   macro avg       0.22      0.20      0.18       169
+weighted avg       0.26      0.18      0.18       169
+
+Per-class accuracy:
+  Angry        10.3%  (n=29)
+  Disgusted    16.7%  (n=18)
+  Happy        8.1%  (n=37)
+  Normal       37.5%  (n=24)
+  Sad          8.6%  (n=35)
+  Scared       45.0%  (n=20)
+  Surprised    16.7%  (n=6)
+
+Confusion matrix (rows=true, columns=predicted; order=['Angry', 'Disgusted', 'Happy', 'Normal', 'Sad', 'Scared', 'Surprised']):
+[[3 7 0 8 4 2 5]
+ [3 3 1 4 2 2 3]
+ [4 5 3 5 5 6 9]
+ [2 3 1 9 2 3 4]
+ [9 5 1 4 3 4 9]
+ [3 1 0 3 0 9 4]
+ [2 0 0 3 0 0 1]]
+Saved predictions: results\knn-pixels32_valid_preds.csv
+Saved confusion matrix: results\knn-pixels32_valid_confusion.png
+
+No test/ folder: skipping test evaluation

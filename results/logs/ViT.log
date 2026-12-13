@@ -1,0 +1,38 @@
+
+$ .venv\Scripts\python.exe -u -m scripts.train --data CatEmotions --results-dir results --device auto --num-workers 2 --model ViT --aug strong --lr 5e-4 --epochs 30 --batch-size 8
+Run: ViT | Device: cuda | Model: ViT | Unfreeze: 0 | Aug: strong | LR: 0.0005
+Classes (7): ['Angry', 'Disgusted', 'Happy', 'Normal', 'Sad', 'Scared', 'Surprised']
+Train images: 502 | Validation images: 169
+Trainable parameters: 5,383 of 85,804,039
+Epoch [01/30] Train Loss: 1.8434, Train Acc: 28.3% | Val Loss: 1.8159, Val Acc: 27.8%, Val Bal Acc: 35.3%
+Epoch [02/30] Train Loss: 1.5670, Train Acc: 45.8% | Val Loss: 1.6570, Val Acc: 39.6%, Val Bal Acc: 44.8%
+Epoch [03/30] Train Loss: 1.3842, Train Acc: 59.2% | Val Loss: 1.5364, Val Acc: 46.2%, Val Bal Acc: 50.1%
+Epoch [04/30] Train Loss: 1.2531, Train Acc: 64.5% | Val Loss: 1.4947, Val Acc: 44.4%, Val Bal Acc: 49.0%
+Epoch [05/30] Train Loss: 1.1453, Train Acc: 68.5% | Val Loss: 1.3871, Val Acc: 55.0%, Val Bal Acc: 57.3%
+Epoch [06/30] Train Loss: 1.0390, Train Acc: 74.9% | Val Loss: 1.3798, Val Acc: 50.9%, Val Bal Acc: 55.6%
+Epoch [07/30] Train Loss: 0.9811, Train Acc: 73.9% | Val Loss: 1.3398, Val Acc: 51.5%, Val Bal Acc: 55.3%
+Epoch [08/30] Train Loss: 0.9309, Train Acc: 76.3% | Val Loss: 1.3292, Val Acc: 49.1%, Val Bal Acc: 53.7%
+Epoch [09/30] Train Loss: 0.8764, Train Acc: 77.3% | Val Loss: 1.3276, Val Acc: 52.7%, Val Bal Acc: 57.1%
+Epoch [10/30] Train Loss: 0.8177, Train Acc: 80.5% | Val Loss: 1.2773, Val Acc: 55.0%, Val Bal Acc: 58.9%
+Epoch [11/30] Train Loss: 0.7729, Train Acc: 82.3% | Val Loss: 1.2323, Val Acc: 55.0%, Val Bal Acc: 57.5%
+Epoch [12/30] Train Loss: 0.7466, Train Acc: 82.7% | Val Loss: 1.1934, Val Acc: 58.0%, Val Bal Acc: 58.6%
+Epoch [13/30] Train Loss: 0.6892, Train Acc: 84.9% | Val Loss: 1.2266, Val Acc: 56.2%, Val Bal Acc: 59.4%
+Epoch [14/30] Train Loss: 0.6763, Train Acc: 84.5% | Val Loss: 1.2022, Val Acc: 56.2%, Val Bal Acc: 58.8%
+Epoch [15/30] Train Loss: 0.6412, Train Acc: 86.5% | Val Loss: 1.1780, Val Acc: 58.6%, Val Bal Acc: 60.4%
+Epoch [16/30] Train Loss: 0.6191, Train Acc: 85.1% | Val Loss: 1.1871, Val Acc: 60.4%, Val Bal Acc: 63.6%
+Epoch [17/30] Train Loss: 0.5885, Train Acc: 87.8% | Val Loss: 1.1633, Val Acc: 59.2%, Val Bal Acc: 59.5%
+Epoch [18/30] Train Loss: 0.5637, Train Acc: 88.4% | Val Loss: 1.1737, Val Acc: 58.6%, Val Bal Acc: 61.7%
+Epoch [19/30] Train Loss: 0.5469, Train Acc: 88.6% | Val Loss: 1.1420, Val Acc: 59.8%, Val Bal Acc: 61.2%
+Epoch [20/30] Train Loss: 0.5305, Train Acc: 88.8% | Val Loss: 1.1647, Val Acc: 59.8%, Val Bal Acc: 62.8%
+Epoch [21/30] Train Loss: 0.5122, Train Acc: 89.6% | Val Loss: 1.1509, Val Acc: 58.0%, Val Bal Acc: 59.4%
+Epoch [22/30] Train Loss: 0.5053, Train Acc: 90.0% | Val Loss: 1.1407, Val Acc: 59.2%, Val Bal Acc: 60.6%
+Epoch [23/30] Train Loss: 0.4835, Train Acc: 91.2% | Val Loss: 1.1644, Val Acc: 56.8%, Val Bal Acc: 58.9%
+Epoch [24/30] Train Loss: 0.4721, Train Acc: 91.4% | Val Loss: 1.1325, Val Acc: 61.5%, Val Bal Acc: 62.3%
+Epoch [25/30] Train Loss: 0.4603, Train Acc: 91.6% | Val Loss: 1.1486, Val Acc: 58.0%, Val Bal Acc: 59.6%
+Epoch [26/30] Train Loss: 0.4355, Train Acc: 92.4% | Val Loss: 1.1423, Val Acc: 60.4%, Val Bal Acc: 61.5%
+Epoch [27/30] Train Loss: 0.4303, Train Acc: 93.0% | Val Loss: 1.1570, Val Acc: 59.8%, Val Bal Acc: 61.7%
+Epoch [28/30] Train Loss: 0.4167, Train Acc: 92.2% | Val Loss: 1.1330, Val Acc: 60.4%, Val Bal Acc: 61.6%
+Epoch [29/30] Train Loss: 0.4030, Train Acc: 92.2% | Val Loss: 1.1587, Val Acc: 58.0%, Val Bal Acc: 59.4%
+Epoch [30/30] Train Loss: 0.4106, Train Acc: 93.2% | Val Loss: 1.1455, Val Acc: 60.4%, Val Bal Acc: 61.8%
+Best validation accuracy: 61.5% (epoch 24) | Checkpoint: weights\ViT_best.pth | 0.9 min
+Saved training curves: results\ViT_training.png

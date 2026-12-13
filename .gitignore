@@ -3,6 +3,9 @@ CatEmotions/
 CatEmotionsBad/
 *.zip
 
+# Cached feature vectors (scripts.frozen_features)
+features_cache/
+
 # Model weights
 *.pth
 *.pt

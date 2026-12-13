@@ -1,0 +1,377 @@
+{
+  "model_id": "openai/clip-vit-base-patch32",
+  "class_names": [
+    "Angry",
+    "Disgusted",
+    "Happy",
+    "Normal",
+    "Sad",
+    "Scared",
+    "Surprised"
+  ],
+  "prompts": {
+    "names": [
+      "A photo of a angry cat.",
+      "A photo of a disgusted cat.",
+      "A photo of a happy cat.",
+      "A photo of a normal cat.",
+      "A photo of a sad cat.",
+      "A photo of a scared cat.",
+      "A photo of a surprised cat."
+    ],
+    "guideline": [
+      "The cat arches its back, raises its fur, and opens its eyes wide. It often opens its mouth and lets out a low growl.",
+      "The cat usually crouches with its head lowered and its neck extended. Some cats open their mouths and stick out their tongues while retching or vomiting.",
+      "When relaxed and content, the cat may have slightly narrowed eyes, naturally upright ears, and a relaxed face and body. When playful, it may stare intently at something with wide, round eyes and dilated pupils.",
+      "Use Normal when no distinct visual cues suggest another label, often with a closed mouth and eyes that are round or softly half-closed. A Normal cat typically holds its head in a natural position, while a Sad cat often lowers its head.",
+      "The cat may lower its head, look down, and hold its ears slightly to the sides. It may also seem less active or engaged than usual.",
+      "The cat’s body is tense, its ears are pinned tightly back against its head, and its eyes are wide and round. It may arch its back with its fur raised or crouch and tuck its body in.",
+      "Use when a sudden event prompts a brief flinch or quick head turn. Wide eyes can support the label when the trigger is known."
+    ]
+  },
+  "augmentation": "strong",
+  "train_views": 3,
+  "examples_per_split": {
+    "train": 476,
+    "valid": 165,
+    "test": 83
+  },
+  "supervised": {
+    "names": {
+      "augmented": {
+        "best_epoch": 1,
+        "history": [
+          0.793939393939394,
+          0.7818181818181819,
+          0.793939393939394,
+          0.7575757575757576,
+          0.793939393939394,
+          0.7515151515151515,
+          0.696969696969697,
+          0.7696969696969697,
+          0.7454545454545455,
+          0.7757575757575758,
+          0.7757575757575758,
+          0.7393939393939394,
+          0.7636363636363637,
+          0.7454545454545455,
+          0.7272727272727273,
+          0.7333333333333333,
+          0.7454545454545455,
+          0.7151515151515152,
+          0.7515151515151515,
+          0.7151515151515152
+        ],
+        "valid": {
+          "accuracy": 0.793939393939394,
+          "balanced_accuracy": 0.7546145197340886,
+          "macro_f1": 0.758980975587532,
+          "confusion_matrix": [
+            [
+              26,
+              0,
+              0,
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              8,
+              6,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              34,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              19,
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              0,
+              3,
+              1,
+              25,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2,
+              17,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              4
+            ]
+          ]
+        },
+        "test": {
+          "accuracy": 0.3253012048192771,
+          "balanced_accuracy": 0.34747474747474744,
+          "macro_f1": 0.3624864289150004,
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              2,
+              4,
+              0
+            ],
+            [
+              0,
+              4,
+              0,
+              0,
+              2,
+              3,
+              1
+            ],
+            [
+              0,
+              0,
+              3,
+              2,
+              2,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              1,
+              2,
+              6,
+              9,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2,
+              2,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              2,
+              6,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              1,
+              5,
+              5
+            ]
+          ]
+        }
+      }
+    },
+    "guideline": {
+      "augmented": {
+        "best_epoch": 2,
+        "history": [
+          0.703030303030303,
+          0.7818181818181819,
+          0.7575757575757576,
+          0.7151515151515152,
+          0.7696969696969697,
+          0.7757575757575758,
+          0.703030303030303,
+          0.7454545454545455,
+          0.7090909090909091,
+          0.7818181818181819,
+          0.7515151515151515,
+          0.7333333333333333,
+          0.7575757575757576,
+          0.7575757575757576,
+          0.696969696969697,
+          0.7151515151515152,
+          0.7151515151515152,
+          0.6727272727272727,
+          0.7393939393939394,
+          0.6848484848484848
+        ],
+        "valid": {
+          "accuracy": 0.7818181818181819,
+          "balanced_accuracy": 0.7602360363383103,
+          "macro_f1": 0.7554315876696185,
+          "confusion_matrix": [
+            [
+              24,
+              1,
+              0,
+              3,
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              9,
+              0,
+              1,
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              3,
+              30,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              22,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              1,
+              1,
+              2,
+              24,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              1,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              4
+            ]
+          ]
+        },
+        "test": {
+          "accuracy": 0.42168674698795183,
+          "balanced_accuracy": 0.4466810966810966,
+          "macro_f1": 0.4484863915823668,
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              1,
+              4,
+              1
+            ],
+            [
+              0,
+              6,
+              0,
+              0,
+              2,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              4,
+              2,
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              0,
+              4,
+              7,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              4,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              7,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              0,
+              4,
+              5
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "zero_shot": {},
+  "few_shot": null
+}

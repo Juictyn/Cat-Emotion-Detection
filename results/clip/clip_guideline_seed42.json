@@ -1,0 +1,233 @@
+{
+  "model_id": "/tmp/cat-clip-local-model",
+  "class_names": [
+    "Angry",
+    "Disgusted",
+    "Happy",
+    "Normal",
+    "Sad",
+    "Scared",
+    "Surprised"
+  ],
+  "descriptions": [
+    "The cat arches its back, raises its fur, and opens its eyes wide. It often opens its mouth and lets out a low growl.",
+    "The cat usually crouches with its head lowered and its neck extended. Some cats open their mouths and stick out their tongues while retching or vomiting.",
+    "When relaxed and content, the cat may have slightly narrowed eyes, naturally upright ears, and a relaxed face and body. When playful, it may stare intently at something with wide, round eyes and dilated pupils.",
+    "Use when the cat is calmly sitting, standing, resting, or looking around with a relaxed face and body.",
+    "The cat may lower its head, look down, and hold its ears slightly to the sides. It may also seem less active or engaged than usual.",
+    "The cat\u2019s body is tense, its ears are pinned tightly back against its head, and its eyes are wide and round. It may arch its back with its fur raised or crouch and tuck its body in.",
+    "Use when a sudden event prompts a brief flinch or quick head turn. Wide eyes can support the label when the trigger is known."
+  ],
+  "text": "guideline",
+  "seed": 42,
+  "best_epoch": 8,
+  "n": 169,
+  "accuracy": 0.7337278106508875,
+  "balanced_accuracy": 0.7065232896513685,
+  "macro_f1": 0.6877745101909236,
+  "per_class_accuracy": {
+    "Angry": 0.7241379310344828,
+    "Disgusted": 0.6666666666666666,
+    "Happy": 0.8108108108108109,
+    "Normal": 0.7083333333333334,
+    "Sad": 0.6857142857142857,
+    "Scared": 0.85,
+    "Surprised": 0.5
+  },
+  "support": {
+    "Angry": 29,
+    "Disgusted": 18,
+    "Happy": 37,
+    "Normal": 24,
+    "Sad": 35,
+    "Scared": 20,
+    "Surprised": 6
+  },
+  "confusion_matrix": [
+    [
+      21,
+      3,
+      0,
+      2,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      12,
+      1,
+      1,
+      0,
+      0,
+      3
+    ],
+    [
+      1,
+      3,
+      30,
+      2,
+      0,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      1,
+      17,
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      1,
+      1,
+      24,
+      5,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
+      17,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      3
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3006839419741079,
+      "val_loss": 0.8467429657659588,
+      "val_acc": 0.6863905325443787
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5852708512568379,
+      "val_loss": 0.9770656337399455,
+      "val_acc": 0.6627218934911243
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4721835155886008,
+      "val_loss": 0.896482844324507,
+      "val_acc": 0.7041420118343196
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.40863550208004346,
+      "val_loss": 0.8351820841343445,
+      "val_acc": 0.7041420118343196
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3522612646044013,
+      "val_loss": 1.011272761243335,
+      "val_acc": 0.7041420118343196
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.22021701967573737,
+      "val_loss": 0.9315624505105103,
+      "val_acc": 0.7218934911242604
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1585759812914043,
+      "val_loss": 1.0753273441946718,
+      "val_acc": 0.7100591715976331
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.1777043488633585,
+      "val_loss": 1.051187319868415,
+      "val_acc": 0.7337278106508875
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4614892840029234,
+      "val_loss": 1.2282944296944072,
+      "val_acc": 0.7041420118343196
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.13631885731036208,
+      "val_loss": 1.1614957518831512,
+      "val_acc": 0.6923076923076923
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.07153621632874799,
+      "val_loss": 1.1712891935596805,
+      "val_acc": 0.7159763313609467
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.05258810867470099,
+      "val_loss": 1.3216931340257092,
+      "val_acc": 0.6923076923076923
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.03679292974437019,
+      "val_loss": 1.3873376782829239,
+      "val_acc": 0.7100591715976331
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.029325370932836457,
+      "val_loss": 1.5491340851642676,
+      "val_acc": 0.6923076923076923
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.10935388120314277,
+      "val_loss": 1.640789772631854,
+      "val_acc": 0.7100591715976331
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.24081559940074307,
+      "val_loss": 1.428084052702379,
+      "val_acc": 0.7159763313609467
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.1083954620690816,
+      "val_loss": 1.797535574647802,
+      "val_acc": 0.6627218934911243
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.05611660849466267,
+      "val_loss": 1.5798378600876712,
+      "val_acc": 0.7041420118343196
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.060280665547486796,
+      "val_loss": 1.581524942753583,
+      "val_acc": 0.7159763313609467
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.013880038025429049,
+      "val_loss": 1.6902949213981628,
+      "val_acc": 0.6982248520710059
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+
+$ .venv\Scripts\python.exe -u -m scripts.train --data CatEmotions --results-dir results --device auto --num-workers 2 --model ResNet50 --unfreeze 1 --lr 1e-3 --backbone-lr-mult 0.1 --scheduler cosine --label-smoothing 0.1 --epochs 20
+Run: ResNet50_u1 | Device: cuda | Model: ResNet50 | Unfreeze: 1 | Aug: strong | LR: 0.001
+Classes (7): ['Angry', 'Disgusted', 'Happy', 'Normal', 'Sad', 'Scared', 'Surprised']
+Train images: 502 | Validation images: 169
+Trainable parameters: 14,979,079 of 23,522,375
+Epoch [01/20] Train Loss: 1.8533, Train Acc: 28.3% | Val Loss: 1.6983, Val Acc: 39.1%, Val Bal Acc: 46.2%
+Epoch [02/20] Train Loss: 1.3624, Train Acc: 62.9% | Val Loss: 1.2389, Val Acc: 59.8%, Val Bal Acc: 60.4%
+Epoch [03/20] Train Loss: 0.9627, Train Acc: 79.9% | Val Loss: 1.1300, Val Acc: 62.1%, Val Bal Acc: 63.6%
+Epoch [04/20] Train Loss: 0.7269, Train Acc: 91.2% | Val Loss: 0.9868, Val Acc: 65.1%, Val Bal Acc: 63.9%
+Epoch [05/20] Train Loss: 0.6581, Train Acc: 94.4% | Val Loss: 1.1073, Val Acc: 61.5%, Val Bal Acc: 62.1%
+Epoch [06/20] Train Loss: 0.5822, Train Acc: 96.8% | Val Loss: 1.0547, Val Acc: 66.3%, Val Bal Acc: 68.0%
+Epoch [07/20] Train Loss: 0.5765, Train Acc: 97.4% | Val Loss: 1.0784, Val Acc: 63.3%, Val Bal Acc: 63.6%
+Epoch [08/20] Train Loss: 0.5267, Train Acc: 99.0% | Val Loss: 1.0550, Val Acc: 65.1%, Val Bal Acc: 67.1%
+Epoch [09/20] Train Loss: 0.5412, Train Acc: 98.2% | Val Loss: 1.0893, Val Acc: 62.1%, Val Bal Acc: 64.6%
+Epoch [10/20] Train Loss: 0.5151, Train Acc: 99.6% | Val Loss: 1.0744, Val Acc: 63.9%, Val Bal Acc: 64.5%
+Epoch [11/20] Train Loss: 0.5243, Train Acc: 98.8% | Val Loss: 1.0445, Val Acc: 64.5%, Val Bal Acc: 65.2%
+Epoch [12/20] Train Loss: 0.5086, Train Acc: 99.4% | Val Loss: 1.0190, Val Acc: 65.7%, Val Bal Acc: 65.8%
+Epoch [13/20] Train Loss: 0.5077, Train Acc: 98.8% | Val Loss: 1.0280, Val Acc: 65.1%, Val Bal Acc: 65.7%
+Epoch [14/20] Train Loss: 0.4916, Train Acc: 99.6% | Val Loss: 1.0328, Val Acc: 62.7%, Val Bal Acc: 64.7%
+Epoch [15/20] Train Loss: 0.5080, Train Acc: 99.6% | Val Loss: 1.0107, Val Acc: 66.3%, Val Bal Acc: 66.0%
+Epoch [16/20] Train Loss: 0.4936, Train Acc: 99.6% | Val Loss: 1.0324, Val Acc: 65.7%, Val Bal Acc: 66.1%
+Epoch [17/20] Train Loss: 0.4936, Train Acc: 99.4% | Val Loss: 1.0269, Val Acc: 65.1%, Val Bal Acc: 65.5%
+Epoch [18/20] Train Loss: 0.4898, Train Acc: 99.6% | Val Loss: 1.0316, Val Acc: 65.7%, Val Bal Acc: 65.7%
+Epoch [19/20] Train Loss: 0.4901, Train Acc: 100.0% | Val Loss: 1.0285, Val Acc: 63.9%, Val Bal Acc: 64.2%
+Epoch [20/20] Train Loss: 0.4986, Train Acc: 99.2% | Val Loss: 1.0176, Val Acc: 64.5%, Val Bal Acc: 64.8%
+Best validation accuracy: 66.3% (epoch 6) | Checkpoint: weights\ResNet50_u1_best.pth | 0.6 min
+Saved training curves: results\ResNet50_u1_training.png

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how a cat photo matches seven expression labels with CLIP.">
+  <title>eMEOWtion · Cat Expression Classifier</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead shell">
+    <a class="wordmark" href="/" aria-label="eMEOWtion home">e<span>MEOW</span>tion</a>
+    <span class="local"><i></i> Runs locally</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <h1>Cat Expression Classifier<span>.</span></h1>
+        <p>Upload a cat photo to see which expression label fits best.</p>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="image-title">
+        <div class="panel-title"><h2 id="image-title">Cat photo</h2><span>JPG · PNG · WebP</span></div>
+        <div id="drop" class="image-stage">
+          <img id="preview" alt="Cat photo to analyze" hidden>
+          <div id="placeholder" class="placeholder">
+            <span class="upload-symbol" aria-hidden="true">＋</span>
+            <p>Drop a photo here</p>
+            <span>Or choose a file below, up to 10 MB</span>
+          </div>
+        </div>
+        <div class="actions">
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button id="choose" type="button">Choose photo</button>
+          <button id="sample" class="secondary" type="button">Try a sample</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+      <section class="panel result" aria-labelledby="result-title" aria-live="polite">
+        <div class="panel-title"><h2 id="result-title">Results</h2><span>Seven expression scores</span></div>
+        <p id="empty">Choose a photo to see the top match and scores for all seven labels.</p>
+        <div id="details" hidden>
+          <div class="top"><h3 id="winner"></h3><strong id="score"></strong></div>
+          <ol id="ranking"></ol>
+          <p class="note">Scores show how closely the photo matches each label. A photo alone cannot establish how a cat feels.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="shell">CLIP ViT-B/32 · Guideline + Strong
+    <a href="https://commons.wikimedia.org/wiki/File:So_happy_smiling_cat.jpg" target="_blank" rel="noopener">Sample photo by Yumi Kimura · CC BY-SA 2.0</a>
+  </footer>
+</body>
+</html>
