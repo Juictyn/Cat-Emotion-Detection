@@ -9,7 +9,7 @@ import torch.nn as nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 
-from data_loader import create_dataloaders
+from data_loader import AUGMENTATION_MODES, create_dataloaders
 from metrics import evaluate, plot_history, save_json
 from models import MODEL_BUILDERS, build_model, count_parameters, parameter_groups, set_train_mode
 from utils import get_device, set_seed
@@ -18,7 +18,10 @@ from utils import get_device, set_seed
 def parse_args():
     parser = argparse.ArgumentParser(description="Cat emotions classification training script")
     parser.add_argument("--data", type=str, default="./dataset", help="Dataset root directory")
-    parser.add_argument("--aug", type=str, default="strong", choices=["none", "strong"], help="Online augmentation mode")
+    parser.add_argument(
+        "--aug", type=str, default="strong", choices=AUGMENTATION_MODES,
+        help="Training augmentation: strong enables the pipeline; none disables it (default: strong)",
+    )
     parser.add_argument("--model", type=str, default="ViT", choices=MODEL_BUILDERS, help="Model to train (default: ViT)")
     parser.add_argument("--unfreeze", type=int, default=0,
                         help="0 = linear probe (frozen backbone). N = also fine-tune the last N ViT blocks / CNN stages")
@@ -144,6 +147,7 @@ def run_training(args):
                     "model_state_dict": model.state_dict(),
                     "class_names": class_names,
                     "img_size": args.img_size,
+                    "aug_mode": args.aug,
                     "epoch": epoch,
                     "val_accuracy": val_acc,
                     "val_balanced_accuracy": val_metrics["balanced_accuracy"],

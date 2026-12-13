@@ -4,6 +4,10 @@ from typing import Callable, List, Tuple
 
 from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
+from torchvision.transforms import InterpolationMode
+
+
+AUGMENTATION_MODES = ("none", "strong")
 
 
 def get_transforms(
@@ -13,34 +17,67 @@ def get_transforms(
     std: Tuple[float, float, float] = (0.229, 0.224, 0.225),
 ) -> Tuple[Callable, Callable]:
     """
-    Create train_transform and eval_transform based on aug_mode ('none' or 'strong').
-    Reads raw JPEGs and applies transforms on the fly during training and evaluation.
+    Apply fresh, expression-preserving augmentation to training images only.
+    Validation and test images always use deterministic preprocessing.
     """
     mode = aug_mode.lower()
+    if mode not in AUGMENTATION_MODES:
+        raise ValueError(
+            f"Unsupported aug_mode: '{aug_mode}'. Expected one of {AUGMENTATION_MODES}."
+        )
+    if img_size <= 0:
+        raise ValueError("img_size must be positive")
 
+    resize = transforms.Resize(
+        (img_size, img_size),
+        interpolation=InterpolationMode.BILINEAR,
+        antialias=True,
+    )
     eval_transform = transforms.Compose([
-        transforms.Resize((img_size, img_size)),
+        resize,
         transforms.ToTensor(),
         transforms.Normalize(mean=mean, std=std),
     ])
 
     if mode == "none":
-        train_transform = transforms.Compose([
-            transforms.Resize((img_size, img_size)),
-            transforms.ToTensor(),
-            transforms.Normalize(mean=mean, std=std),
-        ])
-    elif mode == "strong":
-        train_transform = transforms.Compose([
-            transforms.RandomResizedCrop(img_size, scale=(0.85, 1.0)),
-            transforms.RandomHorizontalFlip(p=0.5),
-            transforms.RandomRotation(degrees=15),
-            transforms.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.15),
-            transforms.ToTensor(),
-            transforms.Normalize(mean=mean, std=std),
-        ])
-    else:
-        raise ValueError(f"Unsupported aug_mode: '{aug_mode}'. Expected 'none' or 'strong'.")
+        return eval_transform, eval_transform
+
+    # Resize first so a narrow crop ratio cannot force a large center crop
+    # on portrait/landscape originals. Keep most of the face and ears visible.
+    # Mean-colored borders avoid introducing solid black rotation corners.
+    fill = tuple(round(channel * 255) for channel in mean)
+    train_transform = transforms.Compose([
+        resize,
+        transforms.RandomApply([
+            transforms.RandomResizedCrop(
+                img_size,
+                scale=(0.90, 1.0),
+                ratio=(0.95, 1.05),
+                interpolation=InterpolationMode.BILINEAR,
+                antialias=True,
+            ),
+        ], p=0.5),
+        transforms.RandomHorizontalFlip(p=0.5),
+        transforms.RandomAffine(
+            degrees=8,
+            translate=(0.03, 0.03),
+            interpolation=InterpolationMode.BILINEAR,
+            fill=fill,
+        ),
+        transforms.RandomApply([
+            transforms.ColorJitter(
+                brightness=0.20,
+                contrast=0.20,
+                saturation=0.15,
+                hue=0.02,
+            ),
+        ], p=0.8),
+        transforms.RandomApply([
+            transforms.GaussianBlur(kernel_size=3, sigma=(0.1, 0.6)),
+        ], p=0.1),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=mean, std=std),
+    ])
 
     return train_transform, eval_transform
 

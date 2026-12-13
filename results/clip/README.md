@@ -51,8 +51,8 @@ This experiment trains two new adapters on the updated 476-image training
 split, selects epochs on 165 validation images, and evaluates on 83 test
 images. Both runs freeze CLIP, use seed 42, and train for 20 epochs. For each
 training image, the adapter samples from the original view and two fixed
-random views generated using the repository's strong augmentation with CLIP
-normalization. Validation and test images use deterministic preprocessing.
+random views from the historical CLIP strong pipeline (random resized crop,
+flip, ±15° rotation, and ±15% color jitter) with CLIP normalization. Validation and test images use deterministic preprocessing.
 
 ```bash
 python -m scripts.clip_augmentation --supervised-only --augmentation strong \

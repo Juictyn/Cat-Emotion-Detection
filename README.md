@@ -14,15 +14,48 @@ This project aims to classify a cat's apparent emotional state from an RGB image
 - Scared
 - Surprised
 
+## Cat Emotion Labeling Guide
+
+
+### Angry
+The cat may have its mouth open with its teeth exposed, as if hissing. Its ears may turn sideways or back, and its eyes may narrow, giving its face a tense or displeased expression.
+
+### Disgusted
+The cat may crouch with its head lowered and neck extended. Its mouth may be open, with its tongue sticking out or its face appearing tense, as if gagging.
+
+### Happy
+The cat may have softly narrowed eyes, naturally upright ears, and a relaxed face and body. A playful cat may have wide eyes, forward-facing ears, and an engaged posture.
+
+### Normal
+The cat is calmly sitting, standing, lying down, or looking around. Its face and body appear relaxed, with its ears in a natural position.
+
+### Sad
+The cat may hold its head low, look downward, and position its ears slightly to the sides. Its posture may appear slumped or withdrawn, though these signs alone do not confirm sadness.
+
+### Scared
+The cat may arch its back with its fur puffed up, or crouch low with its body tucked in. Its ears may be flattened against its head, and its eyes may be wide with dilated pupils.
+
+### Surprised
+The cat may have wide, round eyes, ears pointing forward, and a raised head. Its mouth may be slightly open, and its posture may appear alert or tense.
+
+
 ## Dataset
 
-Train/Val Dataset: [Cat Emotions Classification Dataset by CATS](https://universe.roboflow.com/cats-xofvm/cat-emotions), licensed under CC BY 4.0.
+### Train/Val Dataset
 
-- Training images: 502
-- Validation images: 169
-- Total images: 671
+The [original Roboflow dataset](https://universe.roboflow.com/cats-xofvm/cat-emotions)
+(CC BY 4.0) has 502 training images and 169 validation images.
 
-Test Dataset: [link](https://drive.google.com/drive/u/3/folders/1mMzxZGDdZW76yve9x_6-i0aGpZC3SZfM)
+The [filtered dataset listed on main](https://drive.google.com/drive/folders/1I05ivcjqH53FJsgWI1tjT3nbG3ZI_vfQ?usp=share_link)
+has 472 training and 168 validation images. The published CLIP retraining
+experiment used a separate snapshot with 476 training and 165 validation
+images. See [CLIP experiment results](results/clip/README.md) for each run's
+data source.
+
+### Test Dataset
+
+[link](https://drive.google.com/drive/u/3/folders/1mMzxZGDdZW76yve9x_6-i0aGpZC3SZfM)
+
 Collected by ourselves.
 
 The Roboflow images are used for training and validation only; final evaluation
@@ -187,6 +220,39 @@ To add another backbone, define a builder in `models.py` that accepts
 `num_classes`, `img_size`, `pretrained` and `unfreeze`, replaces its final linear
 layer with `_replace_head`, and register it in `MODEL_BUILDERS`. It then works with
 `--model`, `--features` and the evaluator.
+
+### Training augmentation
+
+Augmentation is applied online, generating fresh variations as training images
+are loaded. The current ViT and CNN trainer enables this pipeline by default with
+`--aug strong`. The pipeline applies these steps in order:
+
+| Step | Settings |
+| --- | --- |
+| Resize | `--img-size` × `--img-size`, bilinear interpolation with antialiasing |
+| Random resized crop | 50% chance; retain 90–100% of resized image area; aspect ratio 0.95–1.05 |
+| Horizontal flip | 50% chance |
+| Random affine | Rotation within ±8°; horizontal/vertical translation up to 3% of image dimensions |
+| Color jitter | 80% chance; brightness/contrast factors 0.8–1.2, saturation factors 0.85–1.15, hue shift within ±0.02 |
+| Gaussian blur | 10% chance; 3 × 3 kernel, sigma 0.1–0.6 |
+| Tensor conversion and normalization | ImageNet mean `(0.485, 0.456, 0.406)` and standard deviation `(0.229, 0.224, 0.225)` |
+
+`--aug none` applies only resizing, tensor conversion, and normalization.
+
+The pipeline limits geometric changes to help preserve facial and ear cues.
+Affine transforms use ImageNet mean-colored borders. Validation and test images
+always use resizing and normalization only.
+
+Compare augmentation against no augmentation using validation accuracy, keeping
+other training settings the same. Save each experiment separately:
+
+```bash
+python -m scripts.train --data ./CatEmotions --aug none --weights-dir weights/none
+python -m scripts.train --data ./CatEmotions --aug strong --weights-dir weights/strong
+```
+
+Improved accuracy must be confirmed experimentally. Select the training setup
+using validation results before evaluating the selected checkpoint on the test set.
 
 ## Classical baselines on fixed features
 

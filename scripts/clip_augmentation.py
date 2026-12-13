@@ -14,7 +14,7 @@ from torchvision import transforms
 from torchvision.transforms import InterpolationMode
 from transformers import CLIPModel, CLIPTokenizerFast
 
-from data_loader import FixedClassImageFolder, get_transforms, relative_paths
+from data_loader import FixedClassImageFolder, relative_paths
 from metrics import save_json
 from scripts.clip_baselines import measure
 from scripts.train_clip import ImageAdapter, clip_preprocess, encode_images, read_guideline
@@ -131,8 +131,14 @@ def main():
     ])
 
     if args.augmentation == "strong":
-        normalization = preprocess.transforms[-1]
-        augmented, _ = get_transforms("strong", mean=normalization.mean, std=normalization.std)
+        # Match the published CLIP experiments after the shared ViT pipeline changed.
+        augmented = transforms.Compose([
+            transforms.RandomResizedCrop(224, scale=(0.85, 1.0)),
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.RandomRotation(degrees=15),
+            transforms.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.15),
+            *preprocess.transforms[-2:],
+        ])
 
     def encode(root, transform):
         dataset = FixedClassImageFolder(str(root), classes, transform=transform)
