@@ -365,3 +365,19 @@ The few-shot experiments use 1, 5, or 10 images per class from the Roboflow
 training split with 10 random seeds. They compare image prototypes alone and
 equal-weight image/text cosine scores using class names or the full guideline.
 Recorded metrics and results are in [the CLIP results summary](results/clip/README.md).
+
+## Local web demo
+
+After training the updated eMEOWtion dataset as described in
+`results/clip/README.md`, start the app from the project root:
+
+```bash
+python -m scripts.serve_clip
+```
+
+Open http://127.0.0.1:8765. The default checkpoint is the updated-data
+guideline + strong adapter. Use `--checkpoint` to choose another trained CLIP
+adapter or `--model` to point to a local pretrained CLIP model directory.
+The server binds to loopback and processes uploaded photos in memory.
+The bundled photo is [So happy smiling cat](https://commons.wikimedia.org/wiki/File:So_happy_smiling_cat.jpg)
+by Yumi Kimura, licensed under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
