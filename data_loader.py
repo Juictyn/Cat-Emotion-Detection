@@ -51,6 +51,9 @@ def create_dataloaders(
     batch_size: int = 16,
     img_size: int = 224,
     num_workers: int = 2,
+    *,
+    transform: Callable | None = None,
+    shuffle_train: bool = True,
 ) -> Tuple[DataLoader, DataLoader, List[str]]:
     """
     Build train_loader, val_loader, and class_names from <data_dir>/train and <data_dir>/valid.
@@ -64,10 +67,10 @@ def create_dataloaders(
     if not valid_root.exists():
         raise FileNotFoundError(f"valid directory not found: {valid_root}")
 
-    train_transform, eval_transform = get_transforms(
-        aug_mode=aug_mode,
-        img_size=img_size,
-    )
+    if transform is None:
+        train_transform, eval_transform = get_transforms(aug_mode=aug_mode, img_size=img_size)
+    else:
+        train_transform = eval_transform = transform
 
     train_dataset = datasets.ImageFolder(root=str(train_root), transform=train_transform)
     val_dataset = datasets.ImageFolder(root=str(valid_root), transform=eval_transform)
@@ -84,7 +87,7 @@ def create_dataloaders(
     train_loader = DataLoader(
         train_dataset,
         batch_size=batch_size,
-        shuffle=True,
+        shuffle=shuffle_train,
         num_workers=num_workers,
         persistent_workers=num_workers > 0,
     )

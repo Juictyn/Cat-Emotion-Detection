@@ -1,0 +1,22 @@
+Cat Emotion Labeling Guide
+
+Angry
+The cat arches its back, raises its fur, and opens its eyes wide. It often opens its mouth and lets out a low growl.
+
+Disgusted
+The cat usually crouches with its head lowered and its neck extended. Some cats open their mouths and stick out their tongues while retching or vomiting.
+
+Happy
+When relaxed and content, the cat may have slightly narrowed eyes, naturally upright ears, and a relaxed face and body. When playful, it may stare intently at something with wide, round eyes and dilated pupils.
+
+Normal
+Use when the cat is calmly sitting, standing, resting, or looking around with a relaxed face and body.
+
+Sad
+The cat may lower its head, look down, and hold its ears slightly to the sides. It may also seem less active or engaged than usual.
+
+Scared
+The cat’s body is tense, its ears are pinned tightly back against its head, and its eyes are wide and round. It may arch its back with its fur raised or crouch and tuck its body in.
+
+Surprised
+Use when a sudden event prompts a brief flinch or quick head turn. Wide eyes can support the label when the trigger is known.

@@ -6,3 +6,5 @@ matplotlib
 scikit-learn
 scipy
 Pillow
+
+transformers>=4.57,<5

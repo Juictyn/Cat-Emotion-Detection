@@ -1,0 +1,2226 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "method": "class-mean image prototypes, cosine similarity",
+  "class_names": [
+    "Angry",
+    "Disgusted",
+    "Happy",
+    "Normal",
+    "Sad",
+    "Scared",
+    "Surprised"
+  ],
+  "summary": [
+    {
+      "shots": 1,
+      "valid": {
+        "accuracy": {
+          "mean": 0.31005917159763313,
+          "sd": 0.0912087520378589,
+          "min": 0.1893491124260355,
+          "max": 0.47337278106508873
+        },
+        "macro_f1": {
+          "mean": 0.2800120148546321,
+          "sd": 0.08012483331359387,
+          "min": 0.18408442277544693,
+          "max": 0.4437529836496001
+        },
+        "balanced_accuracy": {
+          "mean": 0.3208724241482862,
+          "sd": 0.09214629006892527,
+          "min": 0.23497579211864925,
+          "max": 0.5069260851280556
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.18266666666666667,
+          "sd": 0.04911060834332896,
+          "min": 0.12,
+          "max": 0.25333333333333335
+        },
+        "macro_f1": {
+          "mean": 0.14473036112175763,
+          "sd": 0.05197341828418487,
+          "min": 0.07760989010989013,
+          "max": 0.23979773727672887
+        },
+        "balanced_accuracy": {
+          "mean": 0.18038961038961038,
+          "sd": 0.04362587730210798,
+          "min": 0.12337662337662338,
+          "max": 0.2541743970315399
+        }
+      }
+    },
+    {
+      "shots": 5,
+      "valid": {
+        "accuracy": {
+          "mean": 0.514792899408284,
+          "sd": 0.0454933435687211,
+          "min": 0.4437869822485207,
+          "max": 0.591715976331361
+        },
+        "macro_f1": {
+          "mean": 0.48476899722713684,
+          "sd": 0.048689237750491624,
+          "min": 0.40943202607478074,
+          "max": 0.5734866195281941
+        },
+        "balanced_accuracy": {
+          "mean": 0.514443382509885,
+          "sd": 0.05524227314034184,
+          "min": 0.42476288744761653,
+          "max": 0.6116658530451634
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.24,
+          "sd": 0.06347936380926977,
+          "min": 0.13333333333333333,
+          "max": 0.3333333333333333
+        },
+        "macro_f1": {
+          "mean": 0.1919918021776488,
+          "sd": 0.05842482790613091,
+          "min": 0.10297549252259043,
+          "max": 0.28431508967223257
+        },
+        "balanced_accuracy": {
+          "mean": 0.23517625231910946,
+          "sd": 0.05369448538149648,
+          "min": 0.14025974025974028,
+          "max": 0.31261595547309834
+        }
+      }
+    },
+    {
+      "shots": 10,
+      "valid": {
+        "accuracy": {
+          "mean": 0.5828402366863905,
+          "sd": 0.042417777450900515,
+          "min": 0.5384615384615384,
+          "max": 0.6863905325443787
+        },
+        "macro_f1": {
+          "mean": 0.5503020919125415,
+          "sd": 0.05641993099771342,
+          "min": 0.49193612202313414,
+          "max": 0.6812033076272442
+        },
+        "balanced_accuracy": {
+          "mean": 0.5747038364895508,
+          "sd": 0.054137231983031074,
+          "min": 0.5136706903948284,
+          "max": 0.6937919094323036
+        }
+      },
+      "test": {
+        "accuracy": {
+          "mean": 0.29333333333333333,
+          "sd": 0.06710963942462889,
+          "min": 0.18666666666666668,
+          "max": 0.38666666666666666
+        },
+        "macro_f1": {
+          "mean": 0.2510369854363373,
+          "sd": 0.07475198458294659,
+          "min": 0.13490647838473926,
+          "max": 0.3620566837156699
+        },
+        "balanced_accuracy": {
+          "mean": 0.29053803339517625,
+          "sd": 0.0612600859771451,
+          "min": 0.186456400742115,
+          "max": 0.3847866419294991
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "shots": 1,
+      "seed": 0,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.1893491124260355,
+          "macro_f1": 0.18408442277544693,
+          "balanced_accuracy": 0.23770506960162133
+        },
+        "test": {
+          "accuracy": 0.16,
+          "macro_f1": 0.15121447788601605,
+          "balanced_accuracy": 0.16345083487940631
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/15_a_jpeg.rf.8a01f207087295147bccbd17533313b4.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/21_d_jpeg.rf.7f9bca15356f2f2edd5a7ff32d37c511.jpg"
+        ],
+        "Happy": [
+          "Happy/99_h_jpeg.rf.dd6174afa0e76b49eff00fc6315eb851.jpg"
+        ],
+        "Normal": [
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg"
+        ],
+        "Sad": [
+          "Sad/39_sad_jpeg.rf.568008bd14e876c257fbb7912d227dd7.jpg"
+        ],
+        "Scared": [
+          "Scared/23_s_jpeg.rf.f5f498e5bafb7b9ea86720e5b0925ba8.jpg"
+        ],
+        "Surprised": [
+          "Surprised/73_surp_jpeg.rf.cb83f25fb38604ce146d3830ffd098a5.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 0,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.47928994082840237,
+          "macro_f1": 0.4647287179354661,
+          "balanced_accuracy": 0.5049900357782131
+        },
+        "test": {
+          "accuracy": 0.17333333333333334,
+          "macro_f1": 0.14867485455720747,
+          "balanced_accuracy": 0.18441558441558442
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/15_a_jpeg.rf.8a01f207087295147bccbd17533313b4.jpg",
+          "Angry/52_a_jpeg.rf.75813c0348ab4a11517604ea1a4760e9.jpg",
+          "Angry/58_a_jpeg.rf.697c45d1adfb4fe5c85c6ef3619bb259.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg",
+          "Angry/44_a_jpeg.rf.e4574d3208a2cedfa08996f7fdb3c211.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/21_d_jpeg.rf.7f9bca15356f2f2edd5a7ff32d37c511.jpg",
+          "Disgusted/32_d_jpeg.rf.27b54b24b5128a837e2b4bf97f360fa8.jpg",
+          "Disgusted/65_d_jpeg.rf.41bc476f0d7768fbe01b71c65d1c0075.jpg",
+          "Disgusted/46_d_jpeg.rf.c804a01699c549e9ff3b0aa27c1f9dbc.jpg",
+          "Disgusted/74_d_jpeg.rf.8eedb5c3eef3f2b3038dceb3b785fe11.jpg"
+        ],
+        "Happy": [
+          "Happy/99_h_jpeg.rf.dd6174afa0e76b49eff00fc6315eb851.jpg",
+          "Happy/53_h_jpeg.rf.b4a6e5447b43a4a26244e544d893380f.jpg",
+          "Happy/90_h_jpeg.rf.a7b0544a95a9910f970ef01e9eb3e42a.jpg",
+          "Happy/45_h_jpeg.rf.36ccb60104f87561c8fa9b5f33cc4409.jpg",
+          "Happy/47_h_jpeg.rf.7785711a143a629c8ad3a973e2915bbd.jpg"
+        ],
+        "Normal": [
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg",
+          "Normal/77_n_jpeg.rf.afaa9b67226385292703e65ee5da5b32.jpg",
+          "Normal/29_n_jpeg.rf.0356fdfaffce5d183baf2a26e2c4b21c.jpg",
+          "Normal/91_n_jpeg.rf.9ae5b420362bbe3bfdf3fdce3efac3c9.jpg",
+          "Normal/56_n_jpeg.rf.d661c79c823a8d83dd915fdaced9f44a.jpg"
+        ],
+        "Sad": [
+          "Sad/39_sad_jpeg.rf.568008bd14e876c257fbb7912d227dd7.jpg",
+          "Sad/81_sad_jpeg.rf.5c6177086c148c6b3105f41a80be4a63.jpg",
+          "Sad/45_sad_jpeg.rf.0902a30394f267913347a0518e951b33.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/1_sad_jpeg.rf.0f039ad451287966f0054cd22deb7244.jpg"
+        ],
+        "Scared": [
+          "Scared/23_s_jpeg.rf.f5f498e5bafb7b9ea86720e5b0925ba8.jpg",
+          "Scared/82_s_jpeg.rf.1d154b5042c5c481d34b5fd85244c63a.jpg",
+          "Scared/19_s_jpeg.rf.35a044cca7f605696858080948056a87.jpg",
+          "Scared/56_s_jpeg.rf.f47e008b02c98e9fe0c219294f650a06.jpg",
+          "Scared/87_s_jpeg.rf.5bbeaf997fcfa44114bb52b9929ab8e0.jpg"
+        ],
+        "Surprised": [
+          "Surprised/73_surp_jpeg.rf.cb83f25fb38604ce146d3830ffd098a5.jpg",
+          "Surprised/22_surp_jpeg.rf.6d1bcc33f07555926fec4b6d37a94ff6.jpg",
+          "Surprised/23_surp_jpeg.rf.b3e3dfb194a261f86b0429296ba77f20.jpg",
+          "Surprised/41_surp_jpeg.rf.42d069ddd643be95177161449fdf8ae4.jpg",
+          "Surprised/44_surp_jpeg.rf.751d5045231800b9da16a47d868d6306.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 0,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5621301775147929,
+          "macro_f1": 0.5159759636118452,
+          "balanced_accuracy": 0.5443013210254589
+        },
+        "test": {
+          "accuracy": 0.18666666666666668,
+          "macro_f1": 0.13490647838473926,
+          "balanced_accuracy": 0.186456400742115
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/15_a_jpeg.rf.8a01f207087295147bccbd17533313b4.jpg",
+          "Angry/52_a_jpeg.rf.75813c0348ab4a11517604ea1a4760e9.jpg",
+          "Angry/58_a_jpeg.rf.697c45d1adfb4fe5c85c6ef3619bb259.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg",
+          "Angry/44_a_jpeg.rf.e4574d3208a2cedfa08996f7fdb3c211.jpg",
+          "Angry/23_a_jpeg.rf.e3048766506d5863c138e41ca44e4799.jpg",
+          "Angry/16_a_jpeg.rf.530fcf07121a58a49c240fc06d0feeda.jpg",
+          "Angry/36_a_jpeg.rf.ad8f211e56bef0d2dcb9e47f50466864.jpg",
+          "Angry/94_a_jpeg.rf.78b2c0691ad2d431b94cafb9a75174e2.jpg",
+          "Angry/14_a_jpeg.rf.15e889da9fbb5e3ef49a59e3bcfd845a.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/21_d_jpeg.rf.7f9bca15356f2f2edd5a7ff32d37c511.jpg",
+          "Disgusted/32_d_jpeg.rf.27b54b24b5128a837e2b4bf97f360fa8.jpg",
+          "Disgusted/65_d_jpeg.rf.41bc476f0d7768fbe01b71c65d1c0075.jpg",
+          "Disgusted/46_d_jpeg.rf.c804a01699c549e9ff3b0aa27c1f9dbc.jpg",
+          "Disgusted/74_d_jpeg.rf.8eedb5c3eef3f2b3038dceb3b785fe11.jpg",
+          "Disgusted/1_d_jpeg.rf.91d4beb49d7d83795f77ee4bdf615d68.jpg",
+          "Disgusted/73_d_jpeg.rf.eb19a404c8a660cbc88284e3aa86077b.jpg",
+          "Disgusted/20_d_jpeg.rf.4c349c13676408592e1b5de385aee716.jpg",
+          "Disgusted/54_d_jpeg.rf.89ee4aad776add2df131cdee5561c93f.jpg",
+          "Disgusted/48_d_jpeg.rf.ee3af1ba4d2b26b49db0a406a850d954.jpg"
+        ],
+        "Happy": [
+          "Happy/99_h_jpeg.rf.dd6174afa0e76b49eff00fc6315eb851.jpg",
+          "Happy/53_h_jpeg.rf.b4a6e5447b43a4a26244e544d893380f.jpg",
+          "Happy/90_h_jpeg.rf.a7b0544a95a9910f970ef01e9eb3e42a.jpg",
+          "Happy/45_h_jpeg.rf.36ccb60104f87561c8fa9b5f33cc4409.jpg",
+          "Happy/47_h_jpeg.rf.7785711a143a629c8ad3a973e2915bbd.jpg",
+          "Happy/19_h_jpeg.rf.7f31d678ecf04d174d1c681dcbdfd961.jpg",
+          "Happy/16_h_jpeg.rf.c05496592540112e63ddad0a3e56f51b.jpg",
+          "Happy/64_h_jpeg.rf.d80c525e21c79e6ca48f22113b8ee1d8.jpg",
+          "Happy/61_h_jpeg.rf.6f8ffd8b21812290c1bc873492eeb1ca.jpg",
+          "Happy/14_h_jpeg.rf.26bed5eb0d84792356d78b3d1190448a.jpg"
+        ],
+        "Normal": [
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg",
+          "Normal/77_n_jpeg.rf.afaa9b67226385292703e65ee5da5b32.jpg",
+          "Normal/29_n_jpeg.rf.0356fdfaffce5d183baf2a26e2c4b21c.jpg",
+          "Normal/91_n_jpeg.rf.9ae5b420362bbe3bfdf3fdce3efac3c9.jpg",
+          "Normal/56_n_jpeg.rf.d661c79c823a8d83dd915fdaced9f44a.jpg",
+          "Normal/70_n_jpeg.rf.062452dede47eb833f52cffe7fd74f15.jpg",
+          "Normal/35_n_jpeg.rf.bb38369b548dff6f287b42cdfaca54af.jpg",
+          "Normal/89_n_jpeg.rf.d4a35719aa96a0fd5384f79b540a8976.jpg",
+          "Normal/80_n_jpeg.rf.085abd2fc163c86a7c7efd0ec5672380.jpg",
+          "Normal/74_n_jpeg.rf.f437aff83d825f6fee45642bfc27f98f.jpg"
+        ],
+        "Sad": [
+          "Sad/39_sad_jpeg.rf.568008bd14e876c257fbb7912d227dd7.jpg",
+          "Sad/81_sad_jpeg.rf.5c6177086c148c6b3105f41a80be4a63.jpg",
+          "Sad/45_sad_jpeg.rf.0902a30394f267913347a0518e951b33.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/1_sad_jpeg.rf.0f039ad451287966f0054cd22deb7244.jpg",
+          "Sad/63_sad_jpeg.rf.dc4181c66bbdbcebf7eef617c03e59ec.jpg",
+          "Sad/25_sad_jpeg.rf.041739c49bb4c88ff352a79f055e1357.jpg",
+          "Sad/97_sad_jpeg.rf.f719b8daf7fd27cacd61f5810394100e.jpg",
+          "Sad/92_sad_jpeg.rf.41a093c73d28a7e0300a33fedbbff977.jpg",
+          "Sad/82_sad_jpeg.rf.ae1cab2ccdb3dbaf80280fb75904d6ee.jpg"
+        ],
+        "Scared": [
+          "Scared/23_s_jpeg.rf.f5f498e5bafb7b9ea86720e5b0925ba8.jpg",
+          "Scared/82_s_jpeg.rf.1d154b5042c5c481d34b5fd85244c63a.jpg",
+          "Scared/19_s_jpeg.rf.35a044cca7f605696858080948056a87.jpg",
+          "Scared/56_s_jpeg.rf.f47e008b02c98e9fe0c219294f650a06.jpg",
+          "Scared/87_s_jpeg.rf.5bbeaf997fcfa44114bb52b9929ab8e0.jpg",
+          "Scared/9_s_jpeg.rf.c861e3caa6e50c63d49376c12792eb02.jpg",
+          "Scared/84_s_jpeg.rf.26b2016a5b2d3c932f8b5731d60dc6b8.jpg",
+          "Scared/83_s_jpeg.rf.4e78c23803e49fc1afca3f9632916eb7.jpg",
+          "Scared/22_s_jpeg.rf.e9e0975526020df20b27f0c4e52fe5fb.jpg",
+          "Scared/97_s_jpeg.rf.17b9a54df6e388f2c8a13a57af19730f.jpg"
+        ],
+        "Surprised": [
+          "Surprised/73_surp_jpeg.rf.cb83f25fb38604ce146d3830ffd098a5.jpg",
+          "Surprised/22_surp_jpeg.rf.6d1bcc33f07555926fec4b6d37a94ff6.jpg",
+          "Surprised/23_surp_jpeg.rf.b3e3dfb194a261f86b0429296ba77f20.jpg",
+          "Surprised/41_surp_jpeg.rf.42d069ddd643be95177161449fdf8ae4.jpg",
+          "Surprised/44_surp_jpeg.rf.751d5045231800b9da16a47d868d6306.jpg",
+          "Surprised/38_surp_jpeg.rf.1e40289d0f6d1f6ab7fe2751cf8ad421.jpg",
+          "Surprised/21_surp_jpeg.rf.7772eb1c54fdc514f783de0eecf583d5.jpg",
+          "Surprised/96_surp_jpeg.rf.679274a67d0e90837183ce2ccc078a9d.jpg",
+          "Surprised/27_surp_jpeg.rf.4e602783c2a15f7b4de77557237469be.jpg",
+          "Surprised/74_surp_jpeg.rf.f81b7c5804d050ebe164730749e8cf39.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 1,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.44970414201183434,
+          "macro_f1": 0.39152628750022667,
+          "balanced_accuracy": 0.4471042471042471
+        },
+        "test": {
+          "accuracy": 0.24,
+          "macro_f1": 0.1851674641148325,
+          "balanced_accuracy": 0.22319109461966605
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/61_a_jpeg.rf.40dd1096f8e7a5bc2a40b540bc60ec40.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/44_d_jpeg.rf.aa0e59289d5e9d1d76b2daa2696f9f51.jpg"
+        ],
+        "Happy": [
+          "Happy/55_h_jpeg.rf.c55340fd4501687bc89c4aada281f37e.jpg"
+        ],
+        "Normal": [
+          "Normal/43_n_jpeg.rf.82a1322174e43efd28223965219a6b2d.jpg"
+        ],
+        "Sad": [
+          "Sad/8_sad_jpeg.rf.0901957e887b9b8525f1e008849a57d6.jpg"
+        ],
+        "Scared": [
+          "Scared/50_s_jpeg.rf.70738e8fae93f494559382eb790b0fc1.jpg"
+        ],
+        "Surprised": [
+          "Surprised/67_surp_jpeg.rf.da2a67bc5340d141105ee4f7994d221a.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 1,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5207100591715976,
+          "macro_f1": 0.46896285433745144,
+          "balanced_accuracy": 0.4913026502927981
+        },
+        "test": {
+          "accuracy": 0.24,
+          "macro_f1": 0.20644985266834004,
+          "balanced_accuracy": 0.23580705009276443
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/61_a_jpeg.rf.40dd1096f8e7a5bc2a40b540bc60ec40.jpg",
+          "Angry/75_a_jpeg.rf.3c262b217abd3a4f4cc50261d5f954b2.jpg",
+          "Angry/60_a_jpeg.rf.e3a088771d4ec71669d683abd8127149.jpg",
+          "Angry/42_a_jpeg.rf.fa7c873c5043fc83535aa48cc3e3a229.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/44_d_jpeg.rf.aa0e59289d5e9d1d76b2daa2696f9f51.jpg",
+          "Disgusted/70_d_jpeg.rf.8d3ceb3bdfe7a0d97c44ae6674923f8f.jpg",
+          "Disgusted/20_d_jpeg.rf.4c349c13676408592e1b5de385aee716.jpg",
+          "Disgusted/14_d_jpeg.rf.a1be2a6a3f79788f47544fd0e3f674f5.jpg",
+          "Disgusted/27_d_jpeg.rf.d2be3752f8a2a47b07113c1613247991.jpg"
+        ],
+        "Happy": [
+          "Happy/55_h_jpeg.rf.c55340fd4501687bc89c4aada281f37e.jpg",
+          "Happy/26_h_jpeg.rf.31f1833accb3655eb4f272aad8a400dc.jpg",
+          "Happy/92_h_jpeg.rf.f00adc600e623589dbd0ebd661ab68d3.jpg",
+          "Happy/14_h_jpeg.rf.26bed5eb0d84792356d78b3d1190448a.jpg",
+          "Happy/65_h_jpeg.rf.5a211d5a554839d79f381c75f3fe74bf.jpg"
+        ],
+        "Normal": [
+          "Normal/43_n_jpeg.rf.82a1322174e43efd28223965219a6b2d.jpg",
+          "Normal/15_n_jpeg.rf.2867cc065c66a5c289bc27e3b1f7cdf4.jpg",
+          "Normal/75_n_jpeg.rf.bcb30294a4bf064f9b86f2a5d27df70f.jpg",
+          "Normal/83_n_jpeg.rf.933683b74e8d1f8ef37917d3398cd5b1.jpg",
+          "Normal/89_n_jpeg.rf.d4a35719aa96a0fd5384f79b540a8976.jpg"
+        ],
+        "Sad": [
+          "Sad/8_sad_jpeg.rf.0901957e887b9b8525f1e008849a57d6.jpg",
+          "Sad/57_sad_jpeg.rf.bfcd137eda01dc88701f4eb9857b4edf.jpg",
+          "Sad/18_sad_jpeg.rf.e57ce907df8b70fc4e385b42a8d74063.jpg",
+          "Sad/86_sad_jpeg.rf.d8d6eb5c4cbae26107a8855c682ed8b5.jpg",
+          "Sad/34_sad_jpeg.rf.91a8f9eabe82e9853ab761ed602b5f49.jpg"
+        ],
+        "Scared": [
+          "Scared/50_s_jpeg.rf.70738e8fae93f494559382eb790b0fc1.jpg",
+          "Scared/45_s_jpeg.rf.c5b73a3a7a8ec00dce011da9231a8a0d.jpg",
+          "Scared/11_s_jpeg.rf.4f632888cc8ef248ba31acbf6d2bf312.jpg",
+          "Scared/10_a_jpeg.rf.cd113950d67d78263ae1d502b9d671b0.jpg",
+          "Scared/27_s_jpeg.rf.48f59aac3b7170e80354907f4cea6806.jpg"
+        ],
+        "Surprised": [
+          "Surprised/67_surp_jpeg.rf.da2a67bc5340d141105ee4f7994d221a.jpg",
+          "Surprised/89_surp_jpeg.rf.d8050f2a642f21bd065b485c5c95622d.jpg",
+          "Surprised/29_surp_jpeg.rf.3fee80935da0c606e98024831ad2ee1b.jpg",
+          "Surprised/55_surp_jpeg.rf.70cebfd008e43e56c4fc6db56e054858.jpg",
+          "Surprised/97_surp_jpeg.rf.b240a42f525a831bd1fb3a3c22eeba40.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 1,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5621301775147929,
+          "macro_f1": 0.5080858164862189,
+          "balanced_accuracy": 0.5314831369018561
+        },
+        "test": {
+          "accuracy": 0.38666666666666666,
+          "macro_f1": 0.3620566837156699,
+          "balanced_accuracy": 0.3847866419294991
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/61_a_jpeg.rf.40dd1096f8e7a5bc2a40b540bc60ec40.jpg",
+          "Angry/75_a_jpeg.rf.3c262b217abd3a4f4cc50261d5f954b2.jpg",
+          "Angry/60_a_jpeg.rf.e3a088771d4ec71669d683abd8127149.jpg",
+          "Angry/42_a_jpeg.rf.fa7c873c5043fc83535aa48cc3e3a229.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg",
+          "Angry/88_a_jpeg.rf.fb86138f269b91b364a784dbb3f20798.jpg",
+          "Angry/36_a_jpeg.rf.ad8f211e56bef0d2dcb9e47f50466864.jpg",
+          "Angry/28_a_jpeg.rf.88cdfadb356fd02fac865925d69722b0.jpg",
+          "Angry/79_a_jpeg.rf.7923f4ab8d1d10b788c79d3839b9860e.jpg",
+          "Angry/68_a_jpeg.rf.d1cdae468eec9fc1f7880878307e20a7.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/44_d_jpeg.rf.aa0e59289d5e9d1d76b2daa2696f9f51.jpg",
+          "Disgusted/70_d_jpeg.rf.8d3ceb3bdfe7a0d97c44ae6674923f8f.jpg",
+          "Disgusted/20_d_jpeg.rf.4c349c13676408592e1b5de385aee716.jpg",
+          "Disgusted/14_d_jpeg.rf.a1be2a6a3f79788f47544fd0e3f674f5.jpg",
+          "Disgusted/27_d_jpeg.rf.d2be3752f8a2a47b07113c1613247991.jpg",
+          "Disgusted/79_d_jpeg.rf.c55af6c7140ca42544e3a4f5ea82e971.jpg",
+          "Disgusted/25_d_jpeg.rf.04247c3c8a784a1136f52485a95b3623.jpg",
+          "Disgusted/53_d_jpeg.rf.8b7cb9d0cba83b73cbe56212bd930c93.jpg",
+          "Disgusted/52_d_jpeg.rf.44da53c0519c9aee13cdbd1ad195a5e0.jpg",
+          "Disgusted/38_d_jpeg.rf.d266a74eca0473c7815b2e4c9f061591.jpg"
+        ],
+        "Happy": [
+          "Happy/55_h_jpeg.rf.c55340fd4501687bc89c4aada281f37e.jpg",
+          "Happy/26_h_jpeg.rf.31f1833accb3655eb4f272aad8a400dc.jpg",
+          "Happy/92_h_jpeg.rf.f00adc600e623589dbd0ebd661ab68d3.jpg",
+          "Happy/14_h_jpeg.rf.26bed5eb0d84792356d78b3d1190448a.jpg",
+          "Happy/65_h_jpeg.rf.5a211d5a554839d79f381c75f3fe74bf.jpg",
+          "Happy/99_h_jpeg.rf.dd6174afa0e76b49eff00fc6315eb851.jpg",
+          "Happy/74_h_jpeg.rf.e6d52ecc4eb60b06d8d390e5d93fa959.jpg",
+          "Happy/3_h_jpeg.rf.4fd7354cbbe2bee9bff01874c4c717c0.jpg",
+          "Happy/51_h_jpeg.rf.b6612fadc362205f329e7f041b1e6cd7.jpg",
+          "Happy/50_h_jpeg.rf.955765cefc26fe55c2d605662bf0fb06.jpg"
+        ],
+        "Normal": [
+          "Normal/43_n_jpeg.rf.82a1322174e43efd28223965219a6b2d.jpg",
+          "Normal/15_n_jpeg.rf.2867cc065c66a5c289bc27e3b1f7cdf4.jpg",
+          "Normal/75_n_jpeg.rf.bcb30294a4bf064f9b86f2a5d27df70f.jpg",
+          "Normal/83_n_jpeg.rf.933683b74e8d1f8ef37917d3398cd5b1.jpg",
+          "Normal/89_n_jpeg.rf.d4a35719aa96a0fd5384f79b540a8976.jpg",
+          "Normal/11_n_jpeg.rf.58419ae89cfce91e9fbb6907448163a5.jpg",
+          "Normal/24_n_jpeg.rf.354410ea855d98d83be920090b43f901.jpg",
+          "Normal/38_n_jpeg.rf.e903a68459811bed3166e01eae7d61ae.jpg",
+          "Normal/17_n_jpeg.rf.1fe7ddee9fcb4f3a1d7cc6484c36c51a.jpg",
+          "Normal/10_n_jpeg.rf.bb10a4f295c69b2d214424470d2b9a6b.jpg"
+        ],
+        "Sad": [
+          "Sad/8_sad_jpeg.rf.0901957e887b9b8525f1e008849a57d6.jpg",
+          "Sad/57_sad_jpeg.rf.bfcd137eda01dc88701f4eb9857b4edf.jpg",
+          "Sad/18_sad_jpeg.rf.e57ce907df8b70fc4e385b42a8d74063.jpg",
+          "Sad/86_sad_jpeg.rf.d8d6eb5c4cbae26107a8855c682ed8b5.jpg",
+          "Sad/34_sad_jpeg.rf.91a8f9eabe82e9853ab761ed602b5f49.jpg",
+          "Sad/97_sad_jpeg.rf.f719b8daf7fd27cacd61f5810394100e.jpg",
+          "Sad/11_sad_jpeg.rf.5247bab9c8e2b92865330c125462424c.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/46_sad_jpeg.rf.680e15371506d92616d65e973f011486.jpg",
+          "Sad/20_sad_jpeg.rf.0352ccf689041eb2b4a17da3b4b8189c.jpg"
+        ],
+        "Scared": [
+          "Scared/50_s_jpeg.rf.70738e8fae93f494559382eb790b0fc1.jpg",
+          "Scared/45_s_jpeg.rf.c5b73a3a7a8ec00dce011da9231a8a0d.jpg",
+          "Scared/11_s_jpeg.rf.4f632888cc8ef248ba31acbf6d2bf312.jpg",
+          "Scared/10_a_jpeg.rf.cd113950d67d78263ae1d502b9d671b0.jpg",
+          "Scared/27_s_jpeg.rf.48f59aac3b7170e80354907f4cea6806.jpg",
+          "Scared/29_s_jpeg.rf.b03b9b5f6ac2650c5e3926dc2e791d92.jpg",
+          "Scared/79_s_jpeg.rf.937d3dad787e8d0fdba44dea3c80d34b.jpg",
+          "Scared/69_s_jpeg.rf.6eb0973ec4cc3c4dd25ecede6530ee51.jpg",
+          "Scared/49_s_jpeg.rf.47d302a2fa0123de0f8084085f3c30c6.jpg",
+          "Scared/18_s_jpeg.rf.8033b9dd7c5db9f2be46975398b9731c.jpg"
+        ],
+        "Surprised": [
+          "Surprised/67_surp_jpeg.rf.da2a67bc5340d141105ee4f7994d221a.jpg",
+          "Surprised/89_surp_jpeg.rf.d8050f2a642f21bd065b485c5c95622d.jpg",
+          "Surprised/29_surp_jpeg.rf.3fee80935da0c606e98024831ad2ee1b.jpg",
+          "Surprised/55_surp_jpeg.rf.70cebfd008e43e56c4fc6db56e054858.jpg",
+          "Surprised/97_surp_jpeg.rf.b240a42f525a831bd1fb3a3c22eeba40.jpg",
+          "Surprised/78_surp_jpeg.rf.14e95e9e5cb3912c9bce740a2010f2c3.jpg",
+          "Surprised/88_surp_jpeg.rf.ebc4e938ec06d0b5c6358f02d20c22fc.jpg",
+          "Surprised/30_surp_jpeg.rf.ebb17ca03d0f28955a0734833d8baae1.jpg",
+          "Surprised/52_surp_jpeg.rf.0f29e55e1af7b0ded0ab986117c4fccc.jpg",
+          "Surprised/62_surp_jpeg.rf.b5babca9036e3e18974571703cbef745.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 2,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.3136094674556213,
+          "macro_f1": 0.2888641355385286,
+          "balanced_accuracy": 0.3588591230216846
+        },
+        "test": {
+          "accuracy": 0.13333333333333333,
+          "macro_f1": 0.07760989010989013,
+          "balanced_accuracy": 0.13896103896103895
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/88_a_jpeg.rf.fb86138f269b91b364a784dbb3f20798.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/72_d_jpeg.rf.7d87f798c1f4f1fd157cfc0a15195ee3.jpg"
+        ],
+        "Happy": [
+          "Happy/8_h_jpeg.rf.74d33d1372b66ed3ce8d0db52a46808b.jpg"
+        ],
+        "Normal": [
+          "Normal/98_n_jpeg.rf.bf3f084066ea618368a645a49180930f.jpg"
+        ],
+        "Sad": [
+          "Sad/30_sad_jpeg.rf.5c41c3538ccb0ccfea3724d0f069778c.jpg"
+        ],
+        "Scared": [
+          "Scared/73_s_jpeg.rf.d19678b8833e6d9d4661c860f19c8fc0.jpg"
+        ],
+        "Surprised": [
+          "Surprised/88_surp_jpeg.rf.ebc4e938ec06d0b5c6358f02d20c22fc.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 2,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.46745562130177515,
+          "macro_f1": 0.44843524504561844,
+          "balanced_accuracy": 0.47999669268142175
+        },
+        "test": {
+          "accuracy": 0.25333333333333335,
+          "macro_f1": 0.23506366182836771,
+          "balanced_accuracy": 0.25250463821892394
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/88_a_jpeg.rf.fb86138f269b91b364a784dbb3f20798.jpg",
+          "Angry/38_a_jpeg.rf.83ce4ac5b879d1ce8710c0315d31bf8f.jpg",
+          "Angry/89_a_jpeg.rf.9112c9b195353be371b82b4f95db5a04.jpg",
+          "Angry/7_a_jpeg.rf.024c795b9573a78e2deedc89a35f4e1b.jpg",
+          "Angry/75_a_jpeg.rf.3c262b217abd3a4f4cc50261d5f954b2.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/72_d_jpeg.rf.7d87f798c1f4f1fd157cfc0a15195ee3.jpg",
+          "Disgusted/60_d_jpeg.rf.60dc44f5c1c5a262ea16e4bbf45e3f12.jpg",
+          "Disgusted/10_d_jpeg.rf.daa4c411e547aaec8194691ca3f14353.jpg",
+          "Disgusted/27_d_jpeg.rf.d2be3752f8a2a47b07113c1613247991.jpg",
+          "Disgusted/58_d_jpeg.rf.5a7ef09ce95b5cce6dd6417cbd82c6a8.jpg"
+        ],
+        "Happy": [
+          "Happy/8_h_jpeg.rf.74d33d1372b66ed3ce8d0db52a46808b.jpg",
+          "Happy/48_h_jpeg.rf.9db7a66c12652e0d0b9928e24fc530b2.jpg",
+          "Happy/58_h_jpeg.rf.8affd10945effd71297bf792b27f5eb3.jpg",
+          "Happy/76_h_jpeg.rf.d590f74b55e0346a13f19dcc24912168.jpg",
+          "Happy/64_h_jpeg.rf.d80c525e21c79e6ca48f22113b8ee1d8.jpg"
+        ],
+        "Normal": [
+          "Normal/98_n_jpeg.rf.bf3f084066ea618368a645a49180930f.jpg",
+          "Normal/70_n_jpeg.rf.062452dede47eb833f52cffe7fd74f15.jpg",
+          "Normal/99_n_jpeg.rf.37d5215a3c94f9f49ba312b0ca82887b.jpg",
+          "Normal/21_n_jpeg.rf.56321053b9b091902e016c6b3cfe253a.jpg",
+          "Normal/2_n_jpeg.rf.91530fc73b29589da3939cbfbb3d32d4.jpg"
+        ],
+        "Sad": [
+          "Sad/30_sad_jpeg.rf.5c41c3538ccb0ccfea3724d0f069778c.jpg",
+          "Sad/68_sad_jpeg.rf.5efdf548564307671c6990c7bd23013f.jpg",
+          "Sad/34_sad_jpeg.rf.91a8f9eabe82e9853ab761ed602b5f49.jpg",
+          "Sad/22_sad_jpeg.rf.785fbd8ae1fa72f1b276577dafee5944.jpg",
+          "Sad/39_sad_jpeg.rf.568008bd14e876c257fbb7912d227dd7.jpg"
+        ],
+        "Scared": [
+          "Scared/73_s_jpeg.rf.d19678b8833e6d9d4661c860f19c8fc0.jpg",
+          "Scared/71_s_jpeg.rf.611ba78d5984eb7375e8d2dc93dc3012.jpg",
+          "Scared/30_s_jpeg.rf.4a715d522b59aabf29396938c67d04a6.jpg",
+          "Scared/70_s_jpeg.rf.75fbac45088889dc6750e97341244c2b.jpg",
+          "Scared/24_s_jpeg.rf.d0c5a92eacce4553b2802cddfb21cfab.jpg"
+        ],
+        "Surprised": [
+          "Surprised/88_surp_jpeg.rf.ebc4e938ec06d0b5c6358f02d20c22fc.jpg",
+          "Surprised/65_surp_jpeg.rf.99817556cd2e68f9bef622f6b7c00f1c.jpg",
+          "Surprised/91_surp_jpeg.rf.71219a42f7bf635ada0fba0bee3bd720.jpg",
+          "Surprised/94_surp_jpeg.rf.6e84e47387bb7c59e0d037ca8f5ede8e.jpg",
+          "Surprised/90_surp_jpeg.rf.5c4c3fa865aff7462561bf6ba4b99ce8.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 2,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5502958579881657,
+          "macro_f1": 0.5061256990555056,
+          "balanced_accuracy": 0.5346814618982106
+        },
+        "test": {
+          "accuracy": 0.37333333333333335,
+          "macro_f1": 0.3553967649692896,
+          "balanced_accuracy": 0.36363636363636365
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/88_a_jpeg.rf.fb86138f269b91b364a784dbb3f20798.jpg",
+          "Angry/38_a_jpeg.rf.83ce4ac5b879d1ce8710c0315d31bf8f.jpg",
+          "Angry/89_a_jpeg.rf.9112c9b195353be371b82b4f95db5a04.jpg",
+          "Angry/7_a_jpeg.rf.024c795b9573a78e2deedc89a35f4e1b.jpg",
+          "Angry/75_a_jpeg.rf.3c262b217abd3a4f4cc50261d5f954b2.jpg",
+          "Angry/11_a_jpeg.rf.8b325f1f3cd086204d56133aaa473871.jpg",
+          "Angry/45_a_jpeg.rf.975132b3d5233a617a0711092650a886.jpg",
+          "Angry/73_a_jpeg.rf.023eefd02271cc61fb77fda058ccc3fb.jpg",
+          "Angry/14_a_jpeg.rf.15e889da9fbb5e3ef49a59e3bcfd845a.jpg",
+          "Angry/31_a_jpeg.rf.1b490de5be354d66a5d5271c3e9e32b1.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/72_d_jpeg.rf.7d87f798c1f4f1fd157cfc0a15195ee3.jpg",
+          "Disgusted/60_d_jpeg.rf.60dc44f5c1c5a262ea16e4bbf45e3f12.jpg",
+          "Disgusted/10_d_jpeg.rf.daa4c411e547aaec8194691ca3f14353.jpg",
+          "Disgusted/27_d_jpeg.rf.d2be3752f8a2a47b07113c1613247991.jpg",
+          "Disgusted/58_d_jpeg.rf.5a7ef09ce95b5cce6dd6417cbd82c6a8.jpg",
+          "Disgusted/11_d_jpeg.rf.126bdbf3ebf3f98fd6cc3f729d290749.jpg",
+          "Disgusted/53_d_jpeg.rf.8b7cb9d0cba83b73cbe56212bd930c93.jpg",
+          "Disgusted/65_d_jpeg.rf.41bc476f0d7768fbe01b71c65d1c0075.jpg",
+          "Disgusted/68_d_jpeg.rf.c3d945e15c8cfd3858f2ebb8824ad461.jpg",
+          "Disgusted/61_d_jpeg.rf.5394ba882061a1f2234c03bd93a7046c.jpg"
+        ],
+        "Happy": [
+          "Happy/8_h_jpeg.rf.74d33d1372b66ed3ce8d0db52a46808b.jpg",
+          "Happy/48_h_jpeg.rf.9db7a66c12652e0d0b9928e24fc530b2.jpg",
+          "Happy/58_h_jpeg.rf.8affd10945effd71297bf792b27f5eb3.jpg",
+          "Happy/76_h_jpeg.rf.d590f74b55e0346a13f19dcc24912168.jpg",
+          "Happy/64_h_jpeg.rf.d80c525e21c79e6ca48f22113b8ee1d8.jpg",
+          "Happy/80_h_jpeg.rf.814708ea0d3d2f78a26220d95593bb48.jpg",
+          "Happy/18_h_jpeg.rf.d9e607f4cab3cd84ef0a3ea22f521c49.jpg",
+          "Happy/47_h_jpeg.rf.7785711a143a629c8ad3a973e2915bbd.jpg",
+          "Happy/26_h_jpeg.rf.31f1833accb3655eb4f272aad8a400dc.jpg",
+          "Happy/31_h_jpeg.rf.a729a57c00cc11f61651be932c775e04.jpg"
+        ],
+        "Normal": [
+          "Normal/98_n_jpeg.rf.bf3f084066ea618368a645a49180930f.jpg",
+          "Normal/70_n_jpeg.rf.062452dede47eb833f52cffe7fd74f15.jpg",
+          "Normal/99_n_jpeg.rf.37d5215a3c94f9f49ba312b0ca82887b.jpg",
+          "Normal/21_n_jpeg.rf.56321053b9b091902e016c6b3cfe253a.jpg",
+          "Normal/2_n_jpeg.rf.91530fc73b29589da3939cbfbb3d32d4.jpg",
+          "Normal/36_n_jpeg.rf.7d170cc3d0a09c925c2ad100f9f3517a.jpg",
+          "Normal/3_n_jpeg.rf.be1c756c11c20a82017bfde133d77707.jpg",
+          "Normal/39_n_jpeg.rf.42d9c3c8f46a92a8d70aa589391bafd3.jpg",
+          "Normal/94_n_jpeg.rf.0eb4b70e32764ac8479a2fe6143bd1f6.jpg",
+          "Normal/93_n_jpeg.rf.428161adf62a67058b04add9e40f4cd6.jpg"
+        ],
+        "Sad": [
+          "Sad/30_sad_jpeg.rf.5c41c3538ccb0ccfea3724d0f069778c.jpg",
+          "Sad/68_sad_jpeg.rf.5efdf548564307671c6990c7bd23013f.jpg",
+          "Sad/34_sad_jpeg.rf.91a8f9eabe82e9853ab761ed602b5f49.jpg",
+          "Sad/22_sad_jpeg.rf.785fbd8ae1fa72f1b276577dafee5944.jpg",
+          "Sad/39_sad_jpeg.rf.568008bd14e876c257fbb7912d227dd7.jpg",
+          "Sad/99_sad_jpeg.rf.690376b52f8711b7321b2bf67e2a87b3.jpg",
+          "Sad/92_sad_jpeg.rf.41a093c73d28a7e0300a33fedbbff977.jpg",
+          "Sad/56_sad_jpeg.rf.700d025bc5857e65635a576be29ccc0a.jpg",
+          "Sad/57_sad_jpeg.rf.bfcd137eda01dc88701f4eb9857b4edf.jpg",
+          "Sad/17_sad_jpeg.rf.9228415b1216f232212204dfc5820e91.jpg"
+        ],
+        "Scared": [
+          "Scared/73_s_jpeg.rf.d19678b8833e6d9d4661c860f19c8fc0.jpg",
+          "Scared/71_s_jpeg.rf.611ba78d5984eb7375e8d2dc93dc3012.jpg",
+          "Scared/30_s_jpeg.rf.4a715d522b59aabf29396938c67d04a6.jpg",
+          "Scared/70_s_jpeg.rf.75fbac45088889dc6750e97341244c2b.jpg",
+          "Scared/24_s_jpeg.rf.d0c5a92eacce4553b2802cddfb21cfab.jpg",
+          "Scared/67_s_jpeg.rf.ec7ecf2eda8f398c1a91369407d4c1f4.jpg",
+          "Scared/68_s_jpeg.rf.3b78cddae8ff0f5faa69fbd0e3ae8d9e.jpg",
+          "Scared/3_s_jpeg.rf.dd26e020b08e0e8212e7d96fddee2c44.jpg",
+          "Scared/83_s_jpeg.rf.4e78c23803e49fc1afca3f9632916eb7.jpg",
+          "Scared/45_s_jpeg.rf.c5b73a3a7a8ec00dce011da9231a8a0d.jpg"
+        ],
+        "Surprised": [
+          "Surprised/88_surp_jpeg.rf.ebc4e938ec06d0b5c6358f02d20c22fc.jpg",
+          "Surprised/65_surp_jpeg.rf.99817556cd2e68f9bef622f6b7c00f1c.jpg",
+          "Surprised/91_surp_jpeg.rf.71219a42f7bf635ada0fba0bee3bd720.jpg",
+          "Surprised/94_surp_jpeg.rf.6e84e47387bb7c59e0d037ca8f5ede8e.jpg",
+          "Surprised/90_surp_jpeg.rf.5c4c3fa865aff7462561bf6ba4b99ce8.jpg",
+          "Surprised/85_surp_jpeg.rf.574e862cf9106cd6c795344babb09ec7.jpg",
+          "Surprised/51_surp_jpeg.rf.cadce6b6afcd060bdf5ecfa23f735180.jpg",
+          "Surprised/73_surp_jpeg.rf.cb83f25fb38604ce146d3830ffd098a5.jpg",
+          "Surprised/15_surp_jpeg.rf.8da6606d7215f87daf891452a875bb44.jpg",
+          "Surprised/79_surp_jpeg.rf.c7db6990edfa1e5eb11924e439470df5.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 3,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.47337278106508873,
+          "macro_f1": 0.4437529836496001,
+          "balanced_accuracy": 0.5069260851280556
+        },
+        "test": {
+          "accuracy": 0.25333333333333335,
+          "macro_f1": 0.2082960013273602,
+          "balanced_accuracy": 0.23339517625231912
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/4_a_jpeg.rf.96a9cd63e89cf74186265ff769d7966e.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/12_d_jpeg.rf.56061dd1db0afc35e99eed4eaddcb253.jpg"
+        ],
+        "Happy": [
+          "Happy/28_h_jpeg.rf.46f2fabc19324d8338f09d7e345a296e.jpg"
+        ],
+        "Normal": [
+          "Normal/44_n_jpeg.rf.8b170b7c93edc9adc63fade72005dcdb.jpg"
+        ],
+        "Sad": [
+          "Sad/78_sad_jpeg.rf.4ee678697c2971181515702a6fd18cfd.jpg"
+        ],
+        "Scared": [
+          "Scared/13_s_jpeg.rf.7975c19e4f4f2c3b1924b734986fd695.jpg"
+        ],
+        "Surprised": [
+          "Surprised/45_surp_jpeg.rf.1b5ed548f9a2ae374441a8cdaec5f649.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 3,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5621301775147929,
+          "macro_f1": 0.5393381125929485,
+          "balanced_accuracy": 0.5734539606460789
+        },
+        "test": {
+          "accuracy": 0.29333333333333333,
+          "macro_f1": 0.1903287189001475,
+          "balanced_accuracy": 0.2721706864564007
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/4_a_jpeg.rf.96a9cd63e89cf74186265ff769d7966e.jpg",
+          "Angry/14_a_jpeg.rf.15e889da9fbb5e3ef49a59e3bcfd845a.jpg",
+          "Angry/65_a_jpeg.rf.89cc7500004565b930c309f879efe806.jpg",
+          "Angry/68_a_jpeg.rf.d1cdae468eec9fc1f7880878307e20a7.jpg",
+          "Angry/59_a_jpeg.rf.c08d205b0ad631c2aa05b91b9d8f7bee.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/12_d_jpeg.rf.56061dd1db0afc35e99eed4eaddcb253.jpg",
+          "Disgusted/69_d_jpeg.rf.e64bef39fe0344ec8e938885eaa7f26c.jpg",
+          "Disgusted/42_d_jpeg.rf.df1fd52e22978f27cfac0428a3b3266b.jpg",
+          "Disgusted/22_d_jpeg.rf.393c9757a00ca9b3d3bc2a23681d754b.jpg",
+          "Disgusted/74_d_jpeg.rf.8eedb5c3eef3f2b3038dceb3b785fe11.jpg"
+        ],
+        "Happy": [
+          "Happy/28_h_jpeg.rf.46f2fabc19324d8338f09d7e345a296e.jpg",
+          "Happy/13_h_jpeg.rf.9212c55a852a36ba79e5d90eebb3855b.jpg",
+          "Happy/9_h_jpeg.rf.80af567378391afc1de25f2241e484a3.jpg",
+          "Happy/60_h_jpeg.rf.2e03d57e768e75ef5afe463ab3e00056.jpg",
+          "Happy/18_h_jpeg.rf.d9e607f4cab3cd84ef0a3ea22f521c49.jpg"
+        ],
+        "Normal": [
+          "Normal/44_n_jpeg.rf.8b170b7c93edc9adc63fade72005dcdb.jpg",
+          "Normal/54_n_jpeg.rf.7bc9c24662af1abf2901d996640fae05.jpg",
+          "Normal/23_n_jpeg.rf.2275e76b732f5d7d6aecb69724eb7eeb.jpg",
+          "Normal/59_n_jpeg.rf.635f07ce7d23fd364dc55739299f2763.jpg",
+          "Normal/30_n_jpeg.rf.8ee2402554852d66de4fef389c60d558.jpg"
+        ],
+        "Sad": [
+          "Sad/78_sad_jpeg.rf.4ee678697c2971181515702a6fd18cfd.jpg",
+          "Sad/44_sad_jpeg.rf.4bacb4980629bb06dd0cd72c3355521e.jpg",
+          "Sad/89_sad_jpeg.rf.502ddc99ee027c596ffc7b453fcbadbc.jpg",
+          "Sad/11_sad_jpeg.rf.5247bab9c8e2b92865330c125462424c.jpg",
+          "Sad/7_sad_jpeg.rf.9ea5ef1128d7c804192763ebe922833a.jpg"
+        ],
+        "Scared": [
+          "Scared/13_s_jpeg.rf.7975c19e4f4f2c3b1924b734986fd695.jpg",
+          "Scared/84_s_jpeg.rf.26b2016a5b2d3c932f8b5731d60dc6b8.jpg",
+          "Scared/89_s_jpeg.rf.b6eccd3ad0ff9a80b6e75acc75ff223b.jpg",
+          "Scared/29_s_jpeg.rf.b03b9b5f6ac2650c5e3926dc2e791d92.jpg",
+          "Scared/18_s_jpeg.rf.8033b9dd7c5db9f2be46975398b9731c.jpg"
+        ],
+        "Surprised": [
+          "Surprised/45_surp_jpeg.rf.1b5ed548f9a2ae374441a8cdaec5f649.jpg",
+          "Surprised/77_surp_jpeg.rf.f30c0b725e03b92cd31090e23216e17a.jpg",
+          "Surprised/7_surp_jpeg.rf.bb5ad7ca60d7e8ca168194d1bcfed7af.jpg",
+          "Surprised/92_surp_jpeg.rf.64bdc3a1a19c52cee84c4044a7332f00.jpg",
+          "Surprised/36_surp_jpeg.rf.9eb29d15fbae872d2e936ab71563505a.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 3,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.6035502958579881,
+          "macro_f1": 0.5894819683092946,
+          "balanced_accuracy": 0.6168005972193165
+        },
+        "test": {
+          "accuracy": 0.32,
+          "macro_f1": 0.28967672539101114,
+          "balanced_accuracy": 0.30352504638218925
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/4_a_jpeg.rf.96a9cd63e89cf74186265ff769d7966e.jpg",
+          "Angry/14_a_jpeg.rf.15e889da9fbb5e3ef49a59e3bcfd845a.jpg",
+          "Angry/65_a_jpeg.rf.89cc7500004565b930c309f879efe806.jpg",
+          "Angry/68_a_jpeg.rf.d1cdae468eec9fc1f7880878307e20a7.jpg",
+          "Angry/59_a_jpeg.rf.c08d205b0ad631c2aa05b91b9d8f7bee.jpg",
+          "Angry/32_a_jpeg.rf.967c902b36a52aab2bb293162ccf4194.jpg",
+          "Angry/18_a_jpeg.rf.6a68ac0345d3259a7ef8efeef501d360.jpg",
+          "Angry/37_a_jpeg.rf.6cbdb531acb97c180892c3e314fff689.jpg",
+          "Angry/58_a_jpeg.rf.697c45d1adfb4fe5c85c6ef3619bb259.jpg",
+          "Angry/44_a_jpeg.rf.e4574d3208a2cedfa08996f7fdb3c211.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/12_d_jpeg.rf.56061dd1db0afc35e99eed4eaddcb253.jpg",
+          "Disgusted/69_d_jpeg.rf.e64bef39fe0344ec8e938885eaa7f26c.jpg",
+          "Disgusted/42_d_jpeg.rf.df1fd52e22978f27cfac0428a3b3266b.jpg",
+          "Disgusted/22_d_jpeg.rf.393c9757a00ca9b3d3bc2a23681d754b.jpg",
+          "Disgusted/74_d_jpeg.rf.8eedb5c3eef3f2b3038dceb3b785fe11.jpg",
+          "Disgusted/51_d_jpeg.rf.108710b2b1f42b0a235150648ad94f8c.jpg",
+          "Disgusted/5_d_jpeg.rf.7bec4bbf073a31473e9b8e1c6f1d5db3.jpg",
+          "Disgusted/9_d_jpeg.rf.f36b44bc6d0494ba89db18cf5469ee39.jpg",
+          "Disgusted/28_d_jpeg.rf.c8dcee8112e69437ce60b7783cf614a8.jpg",
+          "Disgusted/70_d_jpeg.rf.8d3ceb3bdfe7a0d97c44ae6674923f8f.jpg"
+        ],
+        "Happy": [
+          "Happy/28_h_jpeg.rf.46f2fabc19324d8338f09d7e345a296e.jpg",
+          "Happy/13_h_jpeg.rf.9212c55a852a36ba79e5d90eebb3855b.jpg",
+          "Happy/9_h_jpeg.rf.80af567378391afc1de25f2241e484a3.jpg",
+          "Happy/60_h_jpeg.rf.2e03d57e768e75ef5afe463ab3e00056.jpg",
+          "Happy/18_h_jpeg.rf.d9e607f4cab3cd84ef0a3ea22f521c49.jpg",
+          "Happy/52_h_jpeg.rf.e5e7f875e22ed827949f5b119673ab7e.jpg",
+          "Happy/56_h_jpeg.rf.146b0f0c7767d86654ee26a2ad244c76.jpg",
+          "Happy/47_h_jpeg.rf.7785711a143a629c8ad3a973e2915bbd.jpg",
+          "Happy/30_h_jpeg.rf.9bb7d12303990588b86da8bc2eaf1122.jpg",
+          "Happy/65_h_jpeg.rf.5a211d5a554839d79f381c75f3fe74bf.jpg"
+        ],
+        "Normal": [
+          "Normal/44_n_jpeg.rf.8b170b7c93edc9adc63fade72005dcdb.jpg",
+          "Normal/54_n_jpeg.rf.7bc9c24662af1abf2901d996640fae05.jpg",
+          "Normal/23_n_jpeg.rf.2275e76b732f5d7d6aecb69724eb7eeb.jpg",
+          "Normal/59_n_jpeg.rf.635f07ce7d23fd364dc55739299f2763.jpg",
+          "Normal/30_n_jpeg.rf.8ee2402554852d66de4fef389c60d558.jpg",
+          "Normal/11_n_jpeg.rf.58419ae89cfce91e9fbb6907448163a5.jpg",
+          "Normal/78_n_jpeg.rf.66f6038a9154984375e9b207e405894d.jpg",
+          "Normal/80_n_jpeg.rf.085abd2fc163c86a7c7efd0ec5672380.jpg",
+          "Normal/16_n_jpeg.rf.6207394f377edf2d97b4a07c3caa9ff8.jpg",
+          "Normal/63_n_jpeg.rf.90b315cadca10652093b0450760d5390.jpg"
+        ],
+        "Sad": [
+          "Sad/78_sad_jpeg.rf.4ee678697c2971181515702a6fd18cfd.jpg",
+          "Sad/44_sad_jpeg.rf.4bacb4980629bb06dd0cd72c3355521e.jpg",
+          "Sad/89_sad_jpeg.rf.502ddc99ee027c596ffc7b453fcbadbc.jpg",
+          "Sad/11_sad_jpeg.rf.5247bab9c8e2b92865330c125462424c.jpg",
+          "Sad/7_sad_jpeg.rf.9ea5ef1128d7c804192763ebe922833a.jpg",
+          "Sad/18_sad_jpeg.rf.e57ce907df8b70fc4e385b42a8d74063.jpg",
+          "Sad/8_sad_jpeg.rf.0901957e887b9b8525f1e008849a57d6.jpg",
+          "Sad/67_sad_jpeg.rf.88145e002620082c73a735b0ee04e64d.jpg",
+          "Sad/80_sad_jpeg.rf.5c763444eebb40e07bda612e1df032ec.jpg",
+          "Sad/25_sad_jpeg.rf.041739c49bb4c88ff352a79f055e1357.jpg"
+        ],
+        "Scared": [
+          "Scared/13_s_jpeg.rf.7975c19e4f4f2c3b1924b734986fd695.jpg",
+          "Scared/84_s_jpeg.rf.26b2016a5b2d3c932f8b5731d60dc6b8.jpg",
+          "Scared/89_s_jpeg.rf.b6eccd3ad0ff9a80b6e75acc75ff223b.jpg",
+          "Scared/29_s_jpeg.rf.b03b9b5f6ac2650c5e3926dc2e791d92.jpg",
+          "Scared/18_s_jpeg.rf.8033b9dd7c5db9f2be46975398b9731c.jpg",
+          "Scared/33_s_jpeg.rf.7fe54cc0f2378cab74766e45cd91250f.jpg",
+          "Scared/24_s_jpeg.rf.d0c5a92eacce4553b2802cddfb21cfab.jpg",
+          "Scared/95_s_jpeg.rf.7a9131fb205421d79f2c078f6893370f.jpg",
+          "Scared/79_s_jpeg.rf.937d3dad787e8d0fdba44dea3c80d34b.jpg",
+          "Scared/50_s_jpeg.rf.70738e8fae93f494559382eb790b0fc1.jpg"
+        ],
+        "Surprised": [
+          "Surprised/45_surp_jpeg.rf.1b5ed548f9a2ae374441a8cdaec5f649.jpg",
+          "Surprised/77_surp_jpeg.rf.f30c0b725e03b92cd31090e23216e17a.jpg",
+          "Surprised/7_surp_jpeg.rf.bb5ad7ca60d7e8ca168194d1bcfed7af.jpg",
+          "Surprised/92_surp_jpeg.rf.64bdc3a1a19c52cee84c4044a7332f00.jpg",
+          "Surprised/36_surp_jpeg.rf.9eb29d15fbae872d2e936ab71563505a.jpg",
+          "Surprised/35_surp_jpeg.rf.cacc70d3ba69739de6c316dde1266a8d.jpg",
+          "Surprised/76_surp_jpeg.rf.d52f16db8139f0d06307301c33d75a9d.jpg",
+          "Surprised/43_surp_jpeg.rf.4761c690438db18f2445851a7683905d.jpg",
+          "Surprised/83_surp_jpeg.rf.ac3954f8551fbfa510d7dfc628eade75.jpg",
+          "Surprised/94_surp_jpeg.rf.6e84e47387bb7c59e0d037ca8f5ede8e.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 4,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.31952662721893493,
+          "macro_f1": 0.26536106506094503,
+          "balanced_accuracy": 0.29813395379897845
+        },
+        "test": {
+          "accuracy": 0.16,
+          "macro_f1": 0.11598007903426621,
+          "balanced_accuracy": 0.15250463821892393
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/26_a_jpeg.rf.b26852ab14359ad0e557fadd60d73776.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/44_d_jpeg.rf.aa0e59289d5e9d1d76b2daa2696f9f51.jpg"
+        ],
+        "Happy": [
+          "Happy/58_h_jpeg.rf.8affd10945effd71297bf792b27f5eb3.jpg"
+        ],
+        "Normal": [
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg"
+        ],
+        "Sad": [
+          "Sad/37_sad_jpeg.rf.48bbd5feae4111acca611248c6a64f84.jpg"
+        ],
+        "Scared": [
+          "Scared/16_s_jpeg.rf.2c2138699c579f5831804f079829f2b4.jpg"
+        ],
+        "Surprised": [
+          "Surprised/53_surp_jpeg.rf.548719489c60959f0749610b687dd70d.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 4,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.4911242603550296,
+          "macro_f1": 0.45964465129136806,
+          "balanced_accuracy": 0.5016711468681913
+        },
+        "test": {
+          "accuracy": 0.32,
+          "macro_f1": 0.2540498716969305,
+          "balanced_accuracy": 0.30371057513914657
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/26_a_jpeg.rf.b26852ab14359ad0e557fadd60d73776.jpg",
+          "Angry/66_a_jpeg.rf.3993c493bc8aa1680646c00a20c9c92e.jpg",
+          "Angry/70_a_jpeg.rf.6372af022babdab917be1fca6453d4db.jpg",
+          "Angry/44_a_jpeg.rf.e4574d3208a2cedfa08996f7fdb3c211.jpg",
+          "Angry/38_a_jpeg.rf.83ce4ac5b879d1ce8710c0315d31bf8f.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/44_d_jpeg.rf.aa0e59289d5e9d1d76b2daa2696f9f51.jpg",
+          "Disgusted/1_d_jpeg.rf.91d4beb49d7d83795f77ee4bdf615d68.jpg",
+          "Disgusted/50_d_jpeg.rf.969592f9459b05af67e4e0424d11b5ed.jpg",
+          "Disgusted/75_d_jpeg.rf.e59132b71457dc9b21e19bf041f5556a.jpg",
+          "Disgusted/57_d_jpeg.rf.96484072a1063d2b07ffc329e1cce6aa.jpg"
+        ],
+        "Happy": [
+          "Happy/58_h_jpeg.rf.8affd10945effd71297bf792b27f5eb3.jpg",
+          "Happy/89_h_jpeg.rf.0b8221885eaee91abf36fa6474b161dd.jpg",
+          "Happy/80_h_jpeg.rf.814708ea0d3d2f78a26220d95593bb48.jpg",
+          "Happy/38_h_jpeg.rf.620b6ef5d732d4d3eba31c372f8da063.jpg",
+          "Happy/30_h_jpeg.rf.9bb7d12303990588b86da8bc2eaf1122.jpg"
+        ],
+        "Normal": [
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg",
+          "Normal/16_n_jpeg.rf.6207394f377edf2d97b4a07c3caa9ff8.jpg",
+          "Normal/3_n_jpeg.rf.be1c756c11c20a82017bfde133d77707.jpg",
+          "Normal/40_n_jpeg.rf.cf0d1c91f3823c36d7338d219c12704c.jpg",
+          "Normal/35_n_jpeg.rf.bb38369b548dff6f287b42cdfaca54af.jpg"
+        ],
+        "Sad": [
+          "Sad/37_sad_jpeg.rf.48bbd5feae4111acca611248c6a64f84.jpg",
+          "Sad/56_sad_jpeg.rf.700d025bc5857e65635a576be29ccc0a.jpg",
+          "Sad/9_sad_jpeg.rf.6588c43a379db0e8d652493d24972119.jpg",
+          "Sad/57_sad_jpeg.rf.bfcd137eda01dc88701f4eb9857b4edf.jpg",
+          "Sad/80_sad_jpeg.rf.5c763444eebb40e07bda612e1df032ec.jpg"
+        ],
+        "Scared": [
+          "Scared/16_s_jpeg.rf.2c2138699c579f5831804f079829f2b4.jpg",
+          "Scared/9_s_jpeg.rf.c861e3caa6e50c63d49376c12792eb02.jpg",
+          "Scared/15_s_jpeg.rf.add37648af3d08130e205b6cfa3806dd.jpg",
+          "Scared/69_s_jpeg.rf.6eb0973ec4cc3c4dd25ecede6530ee51.jpg",
+          "Scared/84_s_jpeg.rf.26b2016a5b2d3c932f8b5731d60dc6b8.jpg"
+        ],
+        "Surprised": [
+          "Surprised/53_surp_jpeg.rf.548719489c60959f0749610b687dd70d.jpg",
+          "Surprised/54_surp_jpeg.rf.5625324b9c4939175ff68783b61e31dd.jpg",
+          "Surprised/95_surp_jpeg.rf.37f1220d873a3cf2f836a15e67d42ced.jpg",
+          "Surprised/71_surp_jpeg.rf.316bc98e9a84dde99ef073aad184d1db.jpg",
+          "Surprised/18_surp_jpeg.rf.d5dca9871404d80615c4b1895f731661.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 4,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5680473372781065,
+          "macro_f1": 0.5296380679526983,
+          "balanced_accuracy": 0.5588957359893321
+        },
+        "test": {
+          "accuracy": 0.37333333333333335,
+          "macro_f1": 0.2844192844192844,
+          "balanced_accuracy": 0.35139146567717994
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/26_a_jpeg.rf.b26852ab14359ad0e557fadd60d73776.jpg",
+          "Angry/66_a_jpeg.rf.3993c493bc8aa1680646c00a20c9c92e.jpg",
+          "Angry/70_a_jpeg.rf.6372af022babdab917be1fca6453d4db.jpg",
+          "Angry/44_a_jpeg.rf.e4574d3208a2cedfa08996f7fdb3c211.jpg",
+          "Angry/38_a_jpeg.rf.83ce4ac5b879d1ce8710c0315d31bf8f.jpg",
+          "Angry/90_a_jpeg.rf.3a74f9486ce4e3136fb99c9b499c1f4e.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg",
+          "Angry/27_a_jpeg.rf.e98eabbffbec653b96e9c3688f149b56.jpg",
+          "Angry/6_a_jpeg.rf.a4bdff7f1994e8b4a3d01225a3b81263.jpg",
+          "Angry/35_a_jpeg.rf.ef7c98b93c1b8c21c35ab34ba55ae754.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/44_d_jpeg.rf.aa0e59289d5e9d1d76b2daa2696f9f51.jpg",
+          "Disgusted/1_d_jpeg.rf.91d4beb49d7d83795f77ee4bdf615d68.jpg",
+          "Disgusted/50_d_jpeg.rf.969592f9459b05af67e4e0424d11b5ed.jpg",
+          "Disgusted/75_d_jpeg.rf.e59132b71457dc9b21e19bf041f5556a.jpg",
+          "Disgusted/57_d_jpeg.rf.96484072a1063d2b07ffc329e1cce6aa.jpg",
+          "Disgusted/52_d_jpeg.rf.44da53c0519c9aee13cdbd1ad195a5e0.jpg",
+          "Disgusted/7_d_jpeg.rf.e146cdcaa9a3c62e24730aa1516c6fa8.jpg",
+          "Disgusted/65_d_jpeg.rf.41bc476f0d7768fbe01b71c65d1c0075.jpg",
+          "Disgusted/22_d_jpeg.rf.393c9757a00ca9b3d3bc2a23681d754b.jpg",
+          "Disgusted/49_d_jpeg.rf.d678118b15fda8eb1073cb35f9283241.jpg"
+        ],
+        "Happy": [
+          "Happy/58_h_jpeg.rf.8affd10945effd71297bf792b27f5eb3.jpg",
+          "Happy/89_h_jpeg.rf.0b8221885eaee91abf36fa6474b161dd.jpg",
+          "Happy/80_h_jpeg.rf.814708ea0d3d2f78a26220d95593bb48.jpg",
+          "Happy/38_h_jpeg.rf.620b6ef5d732d4d3eba31c372f8da063.jpg",
+          "Happy/30_h_jpeg.rf.9bb7d12303990588b86da8bc2eaf1122.jpg",
+          "Happy/13_h_jpeg.rf.9212c55a852a36ba79e5d90eebb3855b.jpg",
+          "Happy/1_h_jpeg.rf.24b59e0d5b65a0db82f0b70f5696e42b.jpg",
+          "Happy/5_h_jpeg.rf.5c07859a504c64f19346ebcd1c3d9f97.jpg",
+          "Happy/52_h_jpeg.rf.e5e7f875e22ed827949f5b119673ab7e.jpg",
+          "Happy/28_h_jpeg.rf.46f2fabc19324d8338f09d7e345a296e.jpg"
+        ],
+        "Normal": [
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg",
+          "Normal/16_n_jpeg.rf.6207394f377edf2d97b4a07c3caa9ff8.jpg",
+          "Normal/3_n_jpeg.rf.be1c756c11c20a82017bfde133d77707.jpg",
+          "Normal/40_n_jpeg.rf.cf0d1c91f3823c36d7338d219c12704c.jpg",
+          "Normal/35_n_jpeg.rf.bb38369b548dff6f287b42cdfaca54af.jpg",
+          "Normal/73_n_jpeg.rf.6364a746169c3ff2edabc1202502c2a8.jpg",
+          "Normal/63_n_jpeg.rf.90b315cadca10652093b0450760d5390.jpg",
+          "Normal/11_n_jpeg.rf.58419ae89cfce91e9fbb6907448163a5.jpg",
+          "Normal/6_n_jpeg.rf.ff50d034f0004f89f726583ebfbda28a.jpg",
+          "Normal/82_n_jpeg.rf.262617343c297e8cf032069a8ef8d76f.jpg"
+        ],
+        "Sad": [
+          "Sad/37_sad_jpeg.rf.48bbd5feae4111acca611248c6a64f84.jpg",
+          "Sad/56_sad_jpeg.rf.700d025bc5857e65635a576be29ccc0a.jpg",
+          "Sad/9_sad_jpeg.rf.6588c43a379db0e8d652493d24972119.jpg",
+          "Sad/57_sad_jpeg.rf.bfcd137eda01dc88701f4eb9857b4edf.jpg",
+          "Sad/80_sad_jpeg.rf.5c763444eebb40e07bda612e1df032ec.jpg",
+          "Sad/58_sad_jpeg.rf.11988eb9ce373b8cf822ac1689e3c79b.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/38_sad_jpeg.rf.f4048e4e6a8a02a643f408ed3afbec5e.jpg",
+          "Sad/46_sad_jpeg.rf.680e15371506d92616d65e973f011486.jpg",
+          "Sad/32_sadv_jpeg.rf.adc36ccbe5fcae7b353124b51cf50b3b.jpg"
+        ],
+        "Scared": [
+          "Scared/16_s_jpeg.rf.2c2138699c579f5831804f079829f2b4.jpg",
+          "Scared/9_s_jpeg.rf.c861e3caa6e50c63d49376c12792eb02.jpg",
+          "Scared/15_s_jpeg.rf.add37648af3d08130e205b6cfa3806dd.jpg",
+          "Scared/69_s_jpeg.rf.6eb0973ec4cc3c4dd25ecede6530ee51.jpg",
+          "Scared/84_s_jpeg.rf.26b2016a5b2d3c932f8b5731d60dc6b8.jpg",
+          "Scared/18_s_jpeg.rf.8033b9dd7c5db9f2be46975398b9731c.jpg",
+          "Scared/75_s_jpeg.rf.7545638082e207dd75bd98c658f94307.jpg",
+          "Scared/66_s_jpeg.rf.1d277261e009128f91eb92ef0bc2824b.jpg",
+          "Scared/21_s_jpeg.rf.c50ae34354fb10a8717a968ea7b0651d.jpg",
+          "Scared/5_s_jpeg.rf.8c0744f51fb7e0be894bad5f37df5df3.jpg"
+        ],
+        "Surprised": [
+          "Surprised/53_surp_jpeg.rf.548719489c60959f0749610b687dd70d.jpg",
+          "Surprised/54_surp_jpeg.rf.5625324b9c4939175ff68783b61e31dd.jpg",
+          "Surprised/95_surp_jpeg.rf.37f1220d873a3cf2f836a15e67d42ced.jpg",
+          "Surprised/71_surp_jpeg.rf.316bc98e9a84dde99ef073aad184d1db.jpg",
+          "Surprised/18_surp_jpeg.rf.d5dca9871404d80615c4b1895f731661.jpg",
+          "Surprised/2_surp_jpeg.rf.c09a94c7d6b9de0dc23b33cf4237a7c2.jpg",
+          "Surprised/48_surp_jpeg.rf.a612862426758bd90da54e1afc376e87.jpg",
+          "Surprised/42_surp_jpeg.rf.ca18a8e8ab1552ae80e4470326389846.jpg",
+          "Surprised/47_surp_jpeg.rf.d7de6051a2aec9f8d157b4ef25275819.jpg",
+          "Surprised/14_surp_jpeg.rf.374359cb0a8d62e4f7880bf95ab3b4f5.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 5,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.25443786982248523,
+          "macro_f1": 0.24883994083463343,
+          "balanced_accuracy": 0.29564955525546655
+        },
+        "test": {
+          "accuracy": 0.18666666666666668,
+          "macro_f1": 0.14272105603374952,
+          "balanced_accuracy": 0.1935064935064935
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/10_a_jpeg.rf.2d8101e0ce96c178a877b2c779e57a3a.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/9_d_jpeg.rf.f36b44bc6d0494ba89db18cf5469ee39.jpg"
+        ],
+        "Happy": [
+          "Happy/66_h_jpeg.rf.ea1c3836b1b15ff2fafeb871815af63b.jpg"
+        ],
+        "Normal": [
+          "Normal/94_n_jpeg.rf.0eb4b70e32764ac8479a2fe6143bd1f6.jpg"
+        ],
+        "Sad": [
+          "Sad/20_sad_jpeg.rf.0352ccf689041eb2b4a17da3b4b8189c.jpg"
+        ],
+        "Scared": [
+          "Scared/68_s_jpeg.rf.3b78cddae8ff0f5faa69fbd0e3ae8d9e.jpg"
+        ],
+        "Surprised": [
+          "Surprised/18_surp_jpeg.rf.d5dca9871404d80615c4b1895f731661.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 5,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5207100591715976,
+          "macro_f1": 0.49322141427995897,
+          "balanced_accuracy": 0.543537256468291
+        },
+        "test": {
+          "accuracy": 0.13333333333333333,
+          "macro_f1": 0.10297549252259043,
+          "balanced_accuracy": 0.14025974025974028
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/10_a_jpeg.rf.2d8101e0ce96c178a877b2c779e57a3a.jpg",
+          "Angry/58_a_jpeg.rf.697c45d1adfb4fe5c85c6ef3619bb259.jpg",
+          "Angry/23_a_jpeg.rf.e3048766506d5863c138e41ca44e4799.jpg",
+          "Angry/27_a_jpeg.rf.e98eabbffbec653b96e9c3688f149b56.jpg",
+          "Angry/28_a_jpeg.rf.88cdfadb356fd02fac865925d69722b0.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/9_d_jpeg.rf.f36b44bc6d0494ba89db18cf5469ee39.jpg",
+          "Disgusted/3_d_jpeg.rf.c6c79f518bf93ec86209db71964e9768.jpg",
+          "Disgusted/15_d_jpeg.rf.afdd499b0328a054b85c6114835e5342.jpg",
+          "Disgusted/56_d_jpeg.rf.32f1aae5af127c1054e83eb532a3366b.jpg",
+          "Disgusted/35_d_jpeg.rf.bb35193a8687225ddfaa35b9eb886adb.jpg"
+        ],
+        "Happy": [
+          "Happy/66_h_jpeg.rf.ea1c3836b1b15ff2fafeb871815af63b.jpg",
+          "Happy/31_h_jpeg.rf.a729a57c00cc11f61651be932c775e04.jpg",
+          "Happy/77_h_jpeg.rf.3d96235940464096af9efdeeb0b298d4.jpg",
+          "Happy/28_h_jpeg.rf.46f2fabc19324d8338f09d7e345a296e.jpg",
+          "Happy/94_h_jpeg.rf.656121d782a1e14c71e7370b649db277.jpg"
+        ],
+        "Normal": [
+          "Normal/94_n_jpeg.rf.0eb4b70e32764ac8479a2fe6143bd1f6.jpg",
+          "Normal/77_n_jpeg.rf.afaa9b67226385292703e65ee5da5b32.jpg",
+          "Normal/31_n_jpeg.rf.064274602ea047c52143da2dd50bd15f.jpg",
+          "Normal/52_n_jpeg.rf.5aad5b574518af01bb701d2c3e259eff.jpg",
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg"
+        ],
+        "Sad": [
+          "Sad/20_sad_jpeg.rf.0352ccf689041eb2b4a17da3b4b8189c.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/7_sad_jpeg.rf.9ea5ef1128d7c804192763ebe922833a.jpg",
+          "Sad/39_sad_jpeg.rf.568008bd14e876c257fbb7912d227dd7.jpg",
+          "Sad/63_sad_jpeg.rf.dc4181c66bbdbcebf7eef617c03e59ec.jpg"
+        ],
+        "Scared": [
+          "Scared/68_s_jpeg.rf.3b78cddae8ff0f5faa69fbd0e3ae8d9e.jpg",
+          "Scared/29_s_jpeg.rf.b03b9b5f6ac2650c5e3926dc2e791d92.jpg",
+          "Scared/5_s_jpeg.rf.8c0744f51fb7e0be894bad5f37df5df3.jpg",
+          "Scared/32_s_jpeg.rf.cf829f998bfb027fa1071501aaa71e1e.jpg",
+          "Scared/1_s_jpeg.rf.def223e39b9acb2fc2d46664358c231d.jpg"
+        ],
+        "Surprised": [
+          "Surprised/18_surp_jpeg.rf.d5dca9871404d80615c4b1895f731661.jpg",
+          "Surprised/46_surp_jpeg.rf.bf344192fa06d69d4a8b68b81a2cce7e.jpg",
+          "Surprised/86_surp_jpeg.rf.81345e992a0dfeb59f83e59dd7f468ab.jpg",
+          "Surprised/30_surp_jpeg.rf.ebb17ca03d0f28955a0734833d8baae1.jpg",
+          "Surprised/41_surp_jpeg.rf.42d069ddd643be95177161449fdf8ae4.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 5,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.6094674556213018,
+          "macro_f1": 0.5801365929512384,
+          "balanced_accuracy": 0.6133430756583467
+        },
+        "test": {
+          "accuracy": 0.24,
+          "macro_f1": 0.16290810638636727,
+          "balanced_accuracy": 0.2558441558441558
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/10_a_jpeg.rf.2d8101e0ce96c178a877b2c779e57a3a.jpg",
+          "Angry/58_a_jpeg.rf.697c45d1adfb4fe5c85c6ef3619bb259.jpg",
+          "Angry/23_a_jpeg.rf.e3048766506d5863c138e41ca44e4799.jpg",
+          "Angry/27_a_jpeg.rf.e98eabbffbec653b96e9c3688f149b56.jpg",
+          "Angry/28_a_jpeg.rf.88cdfadb356fd02fac865925d69722b0.jpg",
+          "Angry/8_a_jpeg.rf.382fd022bc0772f739c3afeb0571714d.jpg",
+          "Angry/42_a_jpeg.rf.fa7c873c5043fc83535aa48cc3e3a229.jpg",
+          "Angry/70_a_jpeg.rf.6372af022babdab917be1fca6453d4db.jpg",
+          "Angry/77_a_jpeg.rf.b8d3f03831c4c7988821007824b743c4.jpg",
+          "Angry/36_a_jpeg.rf.ad8f211e56bef0d2dcb9e47f50466864.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/9_d_jpeg.rf.f36b44bc6d0494ba89db18cf5469ee39.jpg",
+          "Disgusted/3_d_jpeg.rf.c6c79f518bf93ec86209db71964e9768.jpg",
+          "Disgusted/15_d_jpeg.rf.afdd499b0328a054b85c6114835e5342.jpg",
+          "Disgusted/56_d_jpeg.rf.32f1aae5af127c1054e83eb532a3366b.jpg",
+          "Disgusted/35_d_jpeg.rf.bb35193a8687225ddfaa35b9eb886adb.jpg",
+          "Disgusted/77_d_jpeg.rf.e355dc5db274e5637b17bdc50111019c.jpg",
+          "Disgusted/16_d_jpeg.rf.ec9be0b48524cf3de56ea12f1dadd287.jpg",
+          "Disgusted/58_d_jpeg.rf.5a7ef09ce95b5cce6dd6417cbd82c6a8.jpg",
+          "Disgusted/32_d_jpeg.rf.27b54b24b5128a837e2b4bf97f360fa8.jpg",
+          "Disgusted/10_d_jpeg.rf.daa4c411e547aaec8194691ca3f14353.jpg"
+        ],
+        "Happy": [
+          "Happy/66_h_jpeg.rf.ea1c3836b1b15ff2fafeb871815af63b.jpg",
+          "Happy/31_h_jpeg.rf.a729a57c00cc11f61651be932c775e04.jpg",
+          "Happy/77_h_jpeg.rf.3d96235940464096af9efdeeb0b298d4.jpg",
+          "Happy/28_h_jpeg.rf.46f2fabc19324d8338f09d7e345a296e.jpg",
+          "Happy/94_h_jpeg.rf.656121d782a1e14c71e7370b649db277.jpg",
+          "Happy/4_h_jpeg.rf.066dfd7e801ccc56c24725336938d6e7.jpg",
+          "Happy/1_h_jpeg.rf.24b59e0d5b65a0db82f0b70f5696e42b.jpg",
+          "Happy/76_h_jpeg.rf.d590f74b55e0346a13f19dcc24912168.jpg",
+          "Happy/79_h_jpeg.rf.51180b3b9cb96bac5dcfed20f0cf0f2f.jpg",
+          "Happy/19_h_jpeg.rf.7f31d678ecf04d174d1c681dcbdfd961.jpg"
+        ],
+        "Normal": [
+          "Normal/94_n_jpeg.rf.0eb4b70e32764ac8479a2fe6143bd1f6.jpg",
+          "Normal/77_n_jpeg.rf.afaa9b67226385292703e65ee5da5b32.jpg",
+          "Normal/31_n_jpeg.rf.064274602ea047c52143da2dd50bd15f.jpg",
+          "Normal/52_n_jpeg.rf.5aad5b574518af01bb701d2c3e259eff.jpg",
+          "Normal/86_n_jpeg.rf.92dfce73d8e024d9217f033f0f30d210.jpg",
+          "Normal/13_n_jpeg.rf.bc695b6024ddfe9484f37e6611536e39.jpg",
+          "Normal/38_n_jpeg.rf.e903a68459811bed3166e01eae7d61ae.jpg",
+          "Normal/100_n_jpeg.rf.f0633f7c41ed18bad9de2cf6f6c0b891.jpg",
+          "Normal/17_n_jpeg.rf.1fe7ddee9fcb4f3a1d7cc6484c36c51a.jpg",
+          "Normal/82_n_jpeg.rf.262617343c297e8cf032069a8ef8d76f.jpg"
+        ],
+        "Sad": [
+          "Sad/20_sad_jpeg.rf.0352ccf689041eb2b4a17da3b4b8189c.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/7_sad_jpeg.rf.9ea5ef1128d7c804192763ebe922833a.jpg",
+          "Sad/39_sad_jpeg.rf.568008bd14e876c257fbb7912d227dd7.jpg",
+          "Sad/63_sad_jpeg.rf.dc4181c66bbdbcebf7eef617c03e59ec.jpg",
+          "Sad/92_sad_jpeg.rf.41a093c73d28a7e0300a33fedbbff977.jpg",
+          "Sad/44_sad_jpeg.rf.4bacb4980629bb06dd0cd72c3355521e.jpg",
+          "Sad/34_sad_jpeg.rf.91a8f9eabe82e9853ab761ed602b5f49.jpg",
+          "Sad/22_sad_jpeg.rf.785fbd8ae1fa72f1b276577dafee5944.jpg",
+          "Sad/88_sad_jpeg.rf.c7f654f000214d579ef739f70a1e28ec.jpg"
+        ],
+        "Scared": [
+          "Scared/68_s_jpeg.rf.3b78cddae8ff0f5faa69fbd0e3ae8d9e.jpg",
+          "Scared/29_s_jpeg.rf.b03b9b5f6ac2650c5e3926dc2e791d92.jpg",
+          "Scared/5_s_jpeg.rf.8c0744f51fb7e0be894bad5f37df5df3.jpg",
+          "Scared/32_s_jpeg.rf.cf829f998bfb027fa1071501aaa71e1e.jpg",
+          "Scared/1_s_jpeg.rf.def223e39b9acb2fc2d46664358c231d.jpg",
+          "Scared/18_s_jpeg.rf.8033b9dd7c5db9f2be46975398b9731c.jpg",
+          "Scared/70_s_jpeg.rf.75fbac45088889dc6750e97341244c2b.jpg",
+          "Scared/53_s_jpeg.rf.1225fd846a369ecb384bc798fe55eeca.jpg",
+          "Scared/73_s_jpeg.rf.d19678b8833e6d9d4661c860f19c8fc0.jpg",
+          "Scared/42_s_jpeg.rf.a2060b7b77e81706a26e5116cfdae692.jpg"
+        ],
+        "Surprised": [
+          "Surprised/18_surp_jpeg.rf.d5dca9871404d80615c4b1895f731661.jpg",
+          "Surprised/46_surp_jpeg.rf.bf344192fa06d69d4a8b68b81a2cce7e.jpg",
+          "Surprised/86_surp_jpeg.rf.81345e992a0dfeb59f83e59dd7f468ab.jpg",
+          "Surprised/30_surp_jpeg.rf.ebb17ca03d0f28955a0734833d8baae1.jpg",
+          "Surprised/41_surp_jpeg.rf.42d069ddd643be95177161449fdf8ae4.jpg",
+          "Surprised/77_surp_jpeg.rf.f30c0b725e03b92cd31090e23216e17a.jpg",
+          "Surprised/88_surp_jpeg.rf.ebc4e938ec06d0b5c6358f02d20c22fc.jpg",
+          "Surprised/92_surp_jpeg.rf.64bdc3a1a19c52cee84c4044a7332f00.jpg",
+          "Surprised/2_surp_jpeg.rf.c09a94c7d6b9de0dc23b33cf4237a7c2.jpg",
+          "Surprised/17_surp_jpeg.rf.cf483f80d2a4ccbcbf5032b9b54b896c.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 6,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.2485207100591716,
+          "macro_f1": 0.2146510778224333,
+          "balanced_accuracy": 0.23497579211864925
+        },
+        "test": {
+          "accuracy": 0.16,
+          "macro_f1": 0.11628808044957115,
+          "balanced_accuracy": 0.15510204081632653
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/57_a_jpeg.rf.4a82ab650ccb8571cd127984f3306409.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/77_d_jpeg.rf.e355dc5db274e5637b17bdc50111019c.jpg"
+        ],
+        "Happy": [
+          "Happy/56_h_jpeg.rf.146b0f0c7767d86654ee26a2ad244c76.jpg"
+        ],
+        "Normal": [
+          "Normal/30_n_jpeg.rf.8ee2402554852d66de4fef389c60d558.jpg"
+        ],
+        "Sad": [
+          "Sad/96_sad_jpeg.rf.75bafcc5280b64a0d7babf1fa5d20b93.jpg"
+        ],
+        "Scared": [
+          "Scared/25_s_jpeg.rf.b1b55f5bd27b8d84d23deefc3ab88b8f.jpg"
+        ],
+        "Surprised": [
+          "Surprised/60_surp_jpeg.rf.922801620227e0006d6320c43e501f9e.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 6,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5502958579881657,
+          "macro_f1": 0.5261943025918181,
+          "balanced_accuracy": 0.5486097110481347
+        },
+        "test": {
+          "accuracy": 0.21333333333333335,
+          "macro_f1": 0.12310730743910467,
+          "balanced_accuracy": 0.2027829313543599
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/57_a_jpeg.rf.4a82ab650ccb8571cd127984f3306409.jpg",
+          "Angry/82_a_jpeg.rf.a703a8d62cbe72fb9a8a3ec7c731b25e.jpg",
+          "Angry/70_a_jpeg.rf.6372af022babdab917be1fca6453d4db.jpg",
+          "Angry/60_a_jpeg.rf.e3a088771d4ec71669d683abd8127149.jpg",
+          "Angry/64_a_jpeg.rf.23fe6ba463b05ed54916ac514de9a64c.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/77_d_jpeg.rf.e355dc5db274e5637b17bdc50111019c.jpg",
+          "Disgusted/8_d_jpeg.rf.4251d9efb3ba3bf29058e79d6ee22cb1.jpg",
+          "Disgusted/56_d_jpeg.rf.32f1aae5af127c1054e83eb532a3366b.jpg",
+          "Disgusted/50_d_jpeg.rf.969592f9459b05af67e4e0424d11b5ed.jpg",
+          "Disgusted/37_d_jpeg.rf.0af07edd3fe9c68e0397eb457767453d.jpg"
+        ],
+        "Happy": [
+          "Happy/56_h_jpeg.rf.146b0f0c7767d86654ee26a2ad244c76.jpg",
+          "Happy/64_h_jpeg.rf.d80c525e21c79e6ca48f22113b8ee1d8.jpg",
+          "Happy/21_h_jpeg.rf.93528490bb143c7ed28e9a3e421af6b6.jpg",
+          "Happy/94_h_jpeg.rf.656121d782a1e14c71e7370b649db277.jpg",
+          "Happy/3_h_jpeg.rf.4fd7354cbbe2bee9bff01874c4c717c0.jpg"
+        ],
+        "Normal": [
+          "Normal/30_n_jpeg.rf.8ee2402554852d66de4fef389c60d558.jpg",
+          "Normal/46_n_jpeg.rf.c8e8d35b48efecd83972f120c3f98720.jpg",
+          "Normal/63_n_jpeg.rf.90b315cadca10652093b0450760d5390.jpg",
+          "Normal/67_n_jpeg.rf.516d45417f689215440bc5199cc325f7.jpg",
+          "Normal/55_n_jpeg.rf.7efe4b30b57aac5269d0c18daab3baa9.jpg"
+        ],
+        "Sad": [
+          "Sad/96_sad_jpeg.rf.75bafcc5280b64a0d7babf1fa5d20b93.jpg",
+          "Sad/80_sad_jpeg.rf.5c763444eebb40e07bda612e1df032ec.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/18_sad_jpeg.rf.e57ce907df8b70fc4e385b42a8d74063.jpg",
+          "Sad/7_sad_jpeg.rf.9ea5ef1128d7c804192763ebe922833a.jpg"
+        ],
+        "Scared": [
+          "Scared/25_s_jpeg.rf.b1b55f5bd27b8d84d23deefc3ab88b8f.jpg",
+          "Scared/6_s_jpeg.rf.318e0fadc0c76d45302520b07dffe4d0.jpg",
+          "Scared/3_s_jpeg.rf.dd26e020b08e0e8212e7d96fddee2c44.jpg",
+          "Scared/65_s_jpeg.rf.988bb98fcfca3e3324590ba2ac25957a.jpg",
+          "Scared/20_s_jpeg.rf.f7aab4d20f1ebb358c533efe5d4707bc.jpg"
+        ],
+        "Surprised": [
+          "Surprised/60_surp_jpeg.rf.922801620227e0006d6320c43e501f9e.jpg",
+          "Surprised/72_surp_jpeg.rf.3cde5d31f0ba6f82eb163c0565685ecb.jpg",
+          "Surprised/77_surp_jpeg.rf.f30c0b725e03b92cd31090e23216e17a.jpg",
+          "Surprised/49_surp_jpeg.rf.547d30c344679e720d6570a99ee577c3.jpg",
+          "Surprised/1_surp_jpeg.rf.b1356d8e891fd5c2ca3f825aca3b6151.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 6,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5680473372781065,
+          "macro_f1": 0.5633132726787448,
+          "balanced_accuracy": 0.5861255344013966
+        },
+        "test": {
+          "accuracy": 0.26666666666666666,
+          "macro_f1": 0.20026333113890718,
+          "balanced_accuracy": 0.2517625231910946
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/57_a_jpeg.rf.4a82ab650ccb8571cd127984f3306409.jpg",
+          "Angry/82_a_jpeg.rf.a703a8d62cbe72fb9a8a3ec7c731b25e.jpg",
+          "Angry/70_a_jpeg.rf.6372af022babdab917be1fca6453d4db.jpg",
+          "Angry/60_a_jpeg.rf.e3a088771d4ec71669d683abd8127149.jpg",
+          "Angry/64_a_jpeg.rf.23fe6ba463b05ed54916ac514de9a64c.jpg",
+          "Angry/59_a_jpeg.rf.c08d205b0ad631c2aa05b91b9d8f7bee.jpg",
+          "Angry/41_a_jpeg.rf.dab4edbc882bb9fd3a269c068c178a0a.jpg",
+          "Angry/72_a_jpeg.rf.2a8ee4926f1537e611ef41304851eae8.jpg",
+          "Angry/75_a_jpeg.rf.3c262b217abd3a4f4cc50261d5f954b2.jpg",
+          "Angry/15_a_jpeg.rf.8a01f207087295147bccbd17533313b4.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/77_d_jpeg.rf.e355dc5db274e5637b17bdc50111019c.jpg",
+          "Disgusted/8_d_jpeg.rf.4251d9efb3ba3bf29058e79d6ee22cb1.jpg",
+          "Disgusted/56_d_jpeg.rf.32f1aae5af127c1054e83eb532a3366b.jpg",
+          "Disgusted/50_d_jpeg.rf.969592f9459b05af67e4e0424d11b5ed.jpg",
+          "Disgusted/37_d_jpeg.rf.0af07edd3fe9c68e0397eb457767453d.jpg",
+          "Disgusted/40_d_jpeg.rf.c334281d0b54f03ac19dce2234c36bfa.jpg",
+          "Disgusted/76_d_jpeg.rf.729fb3d215a17e122ef4eb03e5d28dd3.jpg",
+          "Disgusted/15_d_jpeg.rf.afdd499b0328a054b85c6114835e5342.jpg",
+          "Disgusted/14_d_jpeg.rf.a1be2a6a3f79788f47544fd0e3f674f5.jpg",
+          "Disgusted/17_d_jpeg.rf.111b97d1c3d9d3d81ed0c5771cb32902.jpg"
+        ],
+        "Happy": [
+          "Happy/56_h_jpeg.rf.146b0f0c7767d86654ee26a2ad244c76.jpg",
+          "Happy/64_h_jpeg.rf.d80c525e21c79e6ca48f22113b8ee1d8.jpg",
+          "Happy/21_h_jpeg.rf.93528490bb143c7ed28e9a3e421af6b6.jpg",
+          "Happy/94_h_jpeg.rf.656121d782a1e14c71e7370b649db277.jpg",
+          "Happy/3_h_jpeg.rf.4fd7354cbbe2bee9bff01874c4c717c0.jpg",
+          "Happy/5_h_jpeg.rf.5c07859a504c64f19346ebcd1c3d9f97.jpg",
+          "Happy/57_h_jpeg.rf.7cd5a6aafffccce95ba64bf3fc3d71c5.jpg",
+          "Happy/53_h_jpeg.rf.b4a6e5447b43a4a26244e544d893380f.jpg",
+          "Happy/88_h_jpeg.rf.d30f75c15379b894d8828da4bde2c579.jpg",
+          "Happy/100_h_jpeg.rf.31e88c8e9817c3b65af288b56ed40a3c.jpg"
+        ],
+        "Normal": [
+          "Normal/30_n_jpeg.rf.8ee2402554852d66de4fef389c60d558.jpg",
+          "Normal/46_n_jpeg.rf.c8e8d35b48efecd83972f120c3f98720.jpg",
+          "Normal/63_n_jpeg.rf.90b315cadca10652093b0450760d5390.jpg",
+          "Normal/67_n_jpeg.rf.516d45417f689215440bc5199cc325f7.jpg",
+          "Normal/55_n_jpeg.rf.7efe4b30b57aac5269d0c18daab3baa9.jpg",
+          "Normal/89_n_jpeg.rf.d4a35719aa96a0fd5384f79b540a8976.jpg",
+          "Normal/66_n_jpeg.rf.509816f953ebe3f4ad4c3cc632383325.jpg",
+          "Normal/23_n_jpeg.rf.2275e76b732f5d7d6aecb69724eb7eeb.jpg",
+          "Normal/3_n_jpeg.rf.be1c756c11c20a82017bfde133d77707.jpg",
+          "Normal/79_n_jpeg.rf.a414221de8cdde70935de2b41ac7e933.jpg"
+        ],
+        "Sad": [
+          "Sad/96_sad_jpeg.rf.75bafcc5280b64a0d7babf1fa5d20b93.jpg",
+          "Sad/80_sad_jpeg.rf.5c763444eebb40e07bda612e1df032ec.jpg",
+          "Sad/27_sad_jpeg.rf.44fbec3fafe800dedc6fadf308677d74.jpg",
+          "Sad/18_sad_jpeg.rf.e57ce907df8b70fc4e385b42a8d74063.jpg",
+          "Sad/7_sad_jpeg.rf.9ea5ef1128d7c804192763ebe922833a.jpg",
+          "Sad/33_sad_jpeg.rf.00350eadf2c046071a70a80684dd1935.jpg",
+          "Sad/62_sad_jpeg.rf.d35c5afa73a568c8cf1be65b002bb9cd.jpg",
+          "Sad/37_sad_jpeg.rf.48bbd5feae4111acca611248c6a64f84.jpg",
+          "Sad/56_sad_jpeg.rf.700d025bc5857e65635a576be29ccc0a.jpg",
+          "Sad/64_sad_jpeg.rf.fd6c4c823d8ce17c36df7ed8e1075aef.jpg"
+        ],
+        "Scared": [
+          "Scared/25_s_jpeg.rf.b1b55f5bd27b8d84d23deefc3ab88b8f.jpg",
+          "Scared/6_s_jpeg.rf.318e0fadc0c76d45302520b07dffe4d0.jpg",
+          "Scared/3_s_jpeg.rf.dd26e020b08e0e8212e7d96fddee2c44.jpg",
+          "Scared/65_s_jpeg.rf.988bb98fcfca3e3324590ba2ac25957a.jpg",
+          "Scared/20_s_jpeg.rf.f7aab4d20f1ebb358c533efe5d4707bc.jpg",
+          "Scared/14_s_jpeg.rf.384248de668ae5b28b1ba4592d6104ba.jpg",
+          "Scared/49_s_jpeg.rf.47d302a2fa0123de0f8084085f3c30c6.jpg",
+          "Scared/58_s_jpeg.rf.fcfcce63a239f561deb0c887a6fc1ec6.jpg",
+          "Scared/7_s_jpeg.rf.42628530283da02e11ca7631e96115c9.jpg",
+          "Scared/41_s_jpeg.rf.b76708dd0e3a6ee8ec19834b86d1fc1a.jpg"
+        ],
+        "Surprised": [
+          "Surprised/60_surp_jpeg.rf.922801620227e0006d6320c43e501f9e.jpg",
+          "Surprised/72_surp_jpeg.rf.3cde5d31f0ba6f82eb163c0565685ecb.jpg",
+          "Surprised/77_surp_jpeg.rf.f30c0b725e03b92cd31090e23216e17a.jpg",
+          "Surprised/49_surp_jpeg.rf.547d30c344679e720d6570a99ee577c3.jpg",
+          "Surprised/1_surp_jpeg.rf.b1356d8e891fd5c2ca3f825aca3b6151.jpg",
+          "Surprised/29_surp_jpeg.rf.3fee80935da0c606e98024831ad2ee1b.jpg",
+          "Surprised/41_surp_jpeg.rf.42d069ddd643be95177161449fdf8ae4.jpg",
+          "Surprised/26_surp_jpeg.rf.94de6ec3ef73ecc2fed5903bddf7473d.jpg",
+          "Surprised/93_surp_jpeg.rf.b38614f10a37c8fd46ad13dc2875e091.jpg",
+          "Surprised/99_surp_jpeg.rf.7e2529d0d5ccb4549623bdee5683ebd3.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 7,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.33136094674556216,
+          "macro_f1": 0.28766257479820967,
+          "balanced_accuracy": 0.320945259122599
+        },
+        "test": {
+          "accuracy": 0.25333333333333335,
+          "macro_f1": 0.23979773727672887,
+          "balanced_accuracy": 0.2541743970315399
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/16_a_jpeg.rf.530fcf07121a58a49c240fc06d0feeda.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/61_d_jpeg.rf.5394ba882061a1f2234c03bd93a7046c.jpg"
+        ],
+        "Happy": [
+          "Happy/3_h_jpeg.rf.4fd7354cbbe2bee9bff01874c4c717c0.jpg"
+        ],
+        "Normal": [
+          "Normal/39_n_jpeg.rf.42d9c3c8f46a92a8d70aa589391bafd3.jpg"
+        ],
+        "Sad": [
+          "Sad/77_sad_jpeg.rf.400afa8436361ebfda15c61a209f45fd.jpg"
+        ],
+        "Scared": [
+          "Scared/25_s_jpeg.rf.b1b55f5bd27b8d84d23deefc3ab88b8f.jpg"
+        ],
+        "Surprised": [
+          "Surprised/51_surp_jpeg.rf.cadce6b6afcd060bdf5ecfa23f735180.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 7,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.4437869822485207,
+          "macro_f1": 0.40943202607478074,
+          "balanced_accuracy": 0.42476288744761653
+        },
+        "test": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.28431508967223257,
+          "balanced_accuracy": 0.31261595547309834
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/16_a_jpeg.rf.530fcf07121a58a49c240fc06d0feeda.jpg",
+          "Angry/99_a_jpeg.rf.ebcae6c0e17cfe1ac0c4650878989290.jpg",
+          "Angry/50_a_jpeg.rf.b77c30792002693ae03db05d9ea993ea.jpg",
+          "Angry/46_a_jpeg.rf.6ac1f322934a56fbfd9a5ac01842584a.jpg",
+          "Angry/36_a_jpeg.rf.ad8f211e56bef0d2dcb9e47f50466864.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/61_d_jpeg.rf.5394ba882061a1f2234c03bd93a7046c.jpg",
+          "Disgusted/22_d_jpeg.rf.393c9757a00ca9b3d3bc2a23681d754b.jpg",
+          "Disgusted/5_d_jpeg.rf.7bec4bbf073a31473e9b8e1c6f1d5db3.jpg",
+          "Disgusted/60_d_jpeg.rf.60dc44f5c1c5a262ea16e4bbf45e3f12.jpg",
+          "Disgusted/1_d_jpeg.rf.91d4beb49d7d83795f77ee4bdf615d68.jpg"
+        ],
+        "Happy": [
+          "Happy/3_h_jpeg.rf.4fd7354cbbe2bee9bff01874c4c717c0.jpg",
+          "Happy/13_h_jpeg.rf.9212c55a852a36ba79e5d90eebb3855b.jpg",
+          "Happy/22_h_jpeg.rf.403ee377b331137714b8a161ba7c451f.jpg",
+          "Happy/57_h_jpeg.rf.7cd5a6aafffccce95ba64bf3fc3d71c5.jpg",
+          "Happy/52_h_jpeg.rf.e5e7f875e22ed827949f5b119673ab7e.jpg"
+        ],
+        "Normal": [
+          "Normal/39_n_jpeg.rf.42d9c3c8f46a92a8d70aa589391bafd3.jpg",
+          "Normal/80_n_jpeg.rf.085abd2fc163c86a7c7efd0ec5672380.jpg",
+          "Normal/79_n_jpeg.rf.a414221de8cdde70935de2b41ac7e933.jpg",
+          "Normal/93_n_jpeg.rf.428161adf62a67058b04add9e40f4cd6.jpg",
+          "Normal/34_n_jpeg.rf.a62b1baef346a297b681cf9a8f159e8b.jpg"
+        ],
+        "Sad": [
+          "Sad/77_sad_jpeg.rf.400afa8436361ebfda15c61a209f45fd.jpg",
+          "Sad/33_sad_jpeg.rf.00350eadf2c046071a70a80684dd1935.jpg",
+          "Sad/8_sad_jpeg.rf.0901957e887b9b8525f1e008849a57d6.jpg",
+          "Sad/25_sad_jpeg.rf.041739c49bb4c88ff352a79f055e1357.jpg",
+          "Sad/13_sad_jpeg.rf.21c45783d92142c1e77c9414e94ba282.jpg"
+        ],
+        "Scared": [
+          "Scared/25_s_jpeg.rf.b1b55f5bd27b8d84d23deefc3ab88b8f.jpg",
+          "Scared/47_s_jpeg.rf.f89c0a53f2d6991a6b2a9352779adfa5.jpg",
+          "Scared/27_s_jpeg.rf.48f59aac3b7170e80354907f4cea6806.jpg",
+          "Scared/7_s_jpeg.rf.42628530283da02e11ca7631e96115c9.jpg",
+          "Scared/37_s_jpeg.rf.80eda6a18be8f1176f3947772ee84793.jpg"
+        ],
+        "Surprised": [
+          "Surprised/51_surp_jpeg.rf.cadce6b6afcd060bdf5ecfa23f735180.jpg",
+          "Surprised/23_surp_jpeg.rf.b3e3dfb194a261f86b0429296ba77f20.jpg",
+          "Surprised/60_surp_jpeg.rf.922801620227e0006d6320c43e501f9e.jpg",
+          "Surprised/67_surp_jpeg.rf.da2a67bc5340d141105ee4f7994d221a.jpg",
+          "Surprised/47_surp_jpeg.rf.d7de6051a2aec9f8d157b4ef25275819.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 7,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5384615384615384,
+          "macro_f1": 0.49193612202313414,
+          "balanced_accuracy": 0.5136706903948284
+        },
+        "test": {
+          "accuracy": 0.28,
+          "macro_f1": 0.25265220504677843,
+          "balanced_accuracy": 0.2920222634508348
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/16_a_jpeg.rf.530fcf07121a58a49c240fc06d0feeda.jpg",
+          "Angry/99_a_jpeg.rf.ebcae6c0e17cfe1ac0c4650878989290.jpg",
+          "Angry/50_a_jpeg.rf.b77c30792002693ae03db05d9ea993ea.jpg",
+          "Angry/46_a_jpeg.rf.6ac1f322934a56fbfd9a5ac01842584a.jpg",
+          "Angry/36_a_jpeg.rf.ad8f211e56bef0d2dcb9e47f50466864.jpg",
+          "Angry/91_a_jpeg.rf.4ab6098b019b060229925928a9204634.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg",
+          "Angry/86_a_jpeg.rf.58586efe296db6f4e2ff22be29b17036.jpg",
+          "Angry/37_a_jpeg.rf.6cbdb531acb97c180892c3e314fff689.jpg",
+          "Angry/11_a_jpeg.rf.8b325f1f3cd086204d56133aaa473871.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/61_d_jpeg.rf.5394ba882061a1f2234c03bd93a7046c.jpg",
+          "Disgusted/22_d_jpeg.rf.393c9757a00ca9b3d3bc2a23681d754b.jpg",
+          "Disgusted/5_d_jpeg.rf.7bec4bbf073a31473e9b8e1c6f1d5db3.jpg",
+          "Disgusted/60_d_jpeg.rf.60dc44f5c1c5a262ea16e4bbf45e3f12.jpg",
+          "Disgusted/1_d_jpeg.rf.91d4beb49d7d83795f77ee4bdf615d68.jpg",
+          "Disgusted/35_d_jpeg.rf.bb35193a8687225ddfaa35b9eb886adb.jpg",
+          "Disgusted/32_d_jpeg.rf.27b54b24b5128a837e2b4bf97f360fa8.jpg",
+          "Disgusted/73_d_jpeg.rf.eb19a404c8a660cbc88284e3aa86077b.jpg",
+          "Disgusted/68_d_jpeg.rf.c3d945e15c8cfd3858f2ebb8824ad461.jpg",
+          "Disgusted/48_d_jpeg.rf.ee3af1ba4d2b26b49db0a406a850d954.jpg"
+        ],
+        "Happy": [
+          "Happy/3_h_jpeg.rf.4fd7354cbbe2bee9bff01874c4c717c0.jpg",
+          "Happy/13_h_jpeg.rf.9212c55a852a36ba79e5d90eebb3855b.jpg",
+          "Happy/22_h_jpeg.rf.403ee377b331137714b8a161ba7c451f.jpg",
+          "Happy/57_h_jpeg.rf.7cd5a6aafffccce95ba64bf3fc3d71c5.jpg",
+          "Happy/52_h_jpeg.rf.e5e7f875e22ed827949f5b119673ab7e.jpg",
+          "Happy/65_h_jpeg.rf.5a211d5a554839d79f381c75f3fe74bf.jpg",
+          "Happy/28_h_jpeg.rf.46f2fabc19324d8338f09d7e345a296e.jpg",
+          "Happy/58_h_jpeg.rf.8affd10945effd71297bf792b27f5eb3.jpg",
+          "Happy/89_h_jpeg.rf.0b8221885eaee91abf36fa6474b161dd.jpg",
+          "Happy/51_h_jpeg.rf.b6612fadc362205f329e7f041b1e6cd7.jpg"
+        ],
+        "Normal": [
+          "Normal/39_n_jpeg.rf.42d9c3c8f46a92a8d70aa589391bafd3.jpg",
+          "Normal/80_n_jpeg.rf.085abd2fc163c86a7c7efd0ec5672380.jpg",
+          "Normal/79_n_jpeg.rf.a414221de8cdde70935de2b41ac7e933.jpg",
+          "Normal/93_n_jpeg.rf.428161adf62a67058b04add9e40f4cd6.jpg",
+          "Normal/34_n_jpeg.rf.a62b1baef346a297b681cf9a8f159e8b.jpg",
+          "Normal/19_n_jpeg.rf.e24fa9b4f2830ddd98ba0a1e9b309a5f.jpg",
+          "Normal/84_n_jpeg.rf.b71e15b02d5f6d2a27be3d14009a2c6c.jpg",
+          "Normal/43_n_jpeg.rf.82a1322174e43efd28223965219a6b2d.jpg",
+          "Normal/35_n_jpeg.rf.bb38369b548dff6f287b42cdfaca54af.jpg",
+          "Normal/77_n_jpeg.rf.afaa9b67226385292703e65ee5da5b32.jpg"
+        ],
+        "Sad": [
+          "Sad/77_sad_jpeg.rf.400afa8436361ebfda15c61a209f45fd.jpg",
+          "Sad/33_sad_jpeg.rf.00350eadf2c046071a70a80684dd1935.jpg",
+          "Sad/8_sad_jpeg.rf.0901957e887b9b8525f1e008849a57d6.jpg",
+          "Sad/25_sad_jpeg.rf.041739c49bb4c88ff352a79f055e1357.jpg",
+          "Sad/13_sad_jpeg.rf.21c45783d92142c1e77c9414e94ba282.jpg",
+          "Sad/42_sad_jpeg.rf.8f3aa5dab041af91d60fe6bf5eb401c5.jpg",
+          "Sad/97_sad_jpeg.rf.f719b8daf7fd27cacd61f5810394100e.jpg",
+          "Sad/85_sad_jpeg.rf.f0d6054cc326612c453109dd6ffea24e.jpg",
+          "Sad/35_sad_jpeg.rf.a931e1c3a499515fc4e27d02c0e27b3f.jpg",
+          "Sad/1_sad_jpeg.rf.0f039ad451287966f0054cd22deb7244.jpg"
+        ],
+        "Scared": [
+          "Scared/25_s_jpeg.rf.b1b55f5bd27b8d84d23deefc3ab88b8f.jpg",
+          "Scared/47_s_jpeg.rf.f89c0a53f2d6991a6b2a9352779adfa5.jpg",
+          "Scared/27_s_jpeg.rf.48f59aac3b7170e80354907f4cea6806.jpg",
+          "Scared/7_s_jpeg.rf.42628530283da02e11ca7631e96115c9.jpg",
+          "Scared/37_s_jpeg.rf.80eda6a18be8f1176f3947772ee84793.jpg",
+          "Scared/81_s_jpeg.rf.0d12285ca51d6f446a4a94f998a24f60.jpg",
+          "Scared/40_s_jpeg.rf.3e2866ed6f242dfd7c589f03c753046a.jpg",
+          "Scared/10_a_jpeg.rf.cd113950d67d78263ae1d502b9d671b0.jpg",
+          "Scared/75_s_jpeg.rf.7545638082e207dd75bd98c658f94307.jpg",
+          "Scared/51_s_jpeg.rf.68b6643deadbb7d76cb69eadf6b8864f.jpg"
+        ],
+        "Surprised": [
+          "Surprised/51_surp_jpeg.rf.cadce6b6afcd060bdf5ecfa23f735180.jpg",
+          "Surprised/23_surp_jpeg.rf.b3e3dfb194a261f86b0429296ba77f20.jpg",
+          "Surprised/60_surp_jpeg.rf.922801620227e0006d6320c43e501f9e.jpg",
+          "Surprised/67_surp_jpeg.rf.da2a67bc5340d141105ee4f7994d221a.jpg",
+          "Surprised/47_surp_jpeg.rf.d7de6051a2aec9f8d157b4ef25275819.jpg",
+          "Surprised/83_surp_jpeg.rf.ac3954f8551fbfa510d7dfc628eade75.jpg",
+          "Surprised/91_surp_jpeg.rf.71219a42f7bf635ada0fba0bee3bd720.jpg",
+          "Surprised/17_surp_jpeg.rf.cf483f80d2a4ccbcbf5032b9b54b896c.jpg",
+          "Surprised/98_surp_jpeg.rf.cef039e61ccb627d1cb3d67350bc4551.jpg",
+          "Surprised/11_surp_jpeg.rf.93c7e84062374b167f2640acb1ba88b6.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 8,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.23076923076923078,
+          "macro_f1": 0.22892915554058882,
+          "balanced_accuracy": 0.24751649961009564
+        },
+        "test": {
+          "accuracy": 0.12,
+          "macro_f1": 0.09345374305328538,
+          "balanced_accuracy": 0.12337662337662338
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/69_a_jpeg.rf.6dd5d636dc9a6dec2eb7836ee6f3865b.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/12_d_jpeg.rf.56061dd1db0afc35e99eed4eaddcb253.jpg"
+        ],
+        "Happy": [
+          "Happy/22_h_jpeg.rf.403ee377b331137714b8a161ba7c451f.jpg"
+        ],
+        "Normal": [
+          "Normal/100_n_jpeg.rf.f0633f7c41ed18bad9de2cf6f6c0b891.jpg"
+        ],
+        "Sad": [
+          "Sad/53_sad_jpeg.rf.0b56fd715adf60d99b3b221d5495cb6e.jpg"
+        ],
+        "Scared": [
+          "Scared/14_s_jpeg.rf.384248de668ae5b28b1ba4592d6104ba.jpg"
+        ],
+        "Surprised": [
+          "Surprised/90_surp_jpeg.rf.5c4c3fa865aff7462561bf6ba4b99ce8.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 8,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.591715976331361,
+          "macro_f1": 0.5734866195281941,
+          "balanced_accuracy": 0.6116658530451634
+        },
+        "test": {
+          "accuracy": 0.24,
+          "macro_f1": 0.2165734569689945,
+          "balanced_accuracy": 0.24230055658627087
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/69_a_jpeg.rf.6dd5d636dc9a6dec2eb7836ee6f3865b.jpg",
+          "Angry/36_a_jpeg.rf.ad8f211e56bef0d2dcb9e47f50466864.jpg",
+          "Angry/82_a_jpeg.rf.a703a8d62cbe72fb9a8a3ec7c731b25e.jpg",
+          "Angry/11_a_jpeg.rf.8b325f1f3cd086204d56133aaa473871.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/12_d_jpeg.rf.56061dd1db0afc35e99eed4eaddcb253.jpg",
+          "Disgusted/15_d_jpeg.rf.afdd499b0328a054b85c6114835e5342.jpg",
+          "Disgusted/28_d_jpeg.rf.c8dcee8112e69437ce60b7783cf614a8.jpg",
+          "Disgusted/57_d_jpeg.rf.96484072a1063d2b07ffc329e1cce6aa.jpg",
+          "Disgusted/74_d_jpeg.rf.8eedb5c3eef3f2b3038dceb3b785fe11.jpg"
+        ],
+        "Happy": [
+          "Happy/22_h_jpeg.rf.403ee377b331137714b8a161ba7c451f.jpg",
+          "Happy/20_h_jpeg.rf.0dac739f02644ff3129530b7afc24dab.jpg",
+          "Happy/79_h_jpeg.rf.51180b3b9cb96bac5dcfed20f0cf0f2f.jpg",
+          "Happy/31_h_jpeg.rf.a729a57c00cc11f61651be932c775e04.jpg",
+          "Happy/4_h_jpeg.rf.066dfd7e801ccc56c24725336938d6e7.jpg"
+        ],
+        "Normal": [
+          "Normal/100_n_jpeg.rf.f0633f7c41ed18bad9de2cf6f6c0b891.jpg",
+          "Normal/23_n_jpeg.rf.2275e76b732f5d7d6aecb69724eb7eeb.jpg",
+          "Normal/64_n_jpeg.rf.262d09bb0c1683e59b108f103abb62ed.jpg",
+          "Normal/53_n_jpeg.rf.26bedc779fe953794948f66b806246ed.jpg",
+          "Normal/58_n_jpeg.rf.7a3c827766127b4afaa8aef2e9cfcd11.jpg"
+        ],
+        "Sad": [
+          "Sad/53_sad_jpeg.rf.0b56fd715adf60d99b3b221d5495cb6e.jpg",
+          "Sad/20_sad_jpeg.rf.0352ccf689041eb2b4a17da3b4b8189c.jpg",
+          "Sad/76_sad_jpeg.rf.f4db17b23dbee814a413f21b2a5254d0.jpg",
+          "Sad/44_sad_jpeg.rf.4bacb4980629bb06dd0cd72c3355521e.jpg",
+          "Sad/85_sad_jpeg.rf.f0d6054cc326612c453109dd6ffea24e.jpg"
+        ],
+        "Scared": [
+          "Scared/14_s_jpeg.rf.384248de668ae5b28b1ba4592d6104ba.jpg",
+          "Scared/81_s_jpeg.rf.0d12285ca51d6f446a4a94f998a24f60.jpg",
+          "Scared/53_s_jpeg.rf.1225fd846a369ecb384bc798fe55eeca.jpg",
+          "Scared/50_s_jpeg.rf.70738e8fae93f494559382eb790b0fc1.jpg",
+          "Scared/21_s_jpeg.rf.c50ae34354fb10a8717a968ea7b0651d.jpg"
+        ],
+        "Surprised": [
+          "Surprised/90_surp_jpeg.rf.5c4c3fa865aff7462561bf6ba4b99ce8.jpg",
+          "Surprised/1_surp_jpeg.rf.b1356d8e891fd5c2ca3f825aca3b6151.jpg",
+          "Surprised/40_surp_jpeg.rf.f6cce3f2addcd8d2aceb793cdf62f36e.jpg",
+          "Surprised/58_surp_jpeg.rf.d84af43f83a9adef5f59164a5ce364f9.jpg",
+          "Surprised/62_surp_jpeg.rf.b5babca9036e3e18974571703cbef745.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 8,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.6863905325443787,
+          "macro_f1": 0.6812033076272442,
+          "balanced_accuracy": 0.6937919094323036
+        },
+        "test": {
+          "accuracy": 0.25333333333333335,
+          "macro_f1": 0.2393354928824036,
+          "balanced_accuracy": 0.2606679035250464
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/69_a_jpeg.rf.6dd5d636dc9a6dec2eb7836ee6f3865b.jpg",
+          "Angry/36_a_jpeg.rf.ad8f211e56bef0d2dcb9e47f50466864.jpg",
+          "Angry/82_a_jpeg.rf.a703a8d62cbe72fb9a8a3ec7c731b25e.jpg",
+          "Angry/11_a_jpeg.rf.8b325f1f3cd086204d56133aaa473871.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg",
+          "Angry/41_a_jpeg.rf.dab4edbc882bb9fd3a269c068c178a0a.jpg",
+          "Angry/31_a_jpeg.rf.1b490de5be354d66a5d5271c3e9e32b1.jpg",
+          "Angry/42_a_jpeg.rf.fa7c873c5043fc83535aa48cc3e3a229.jpg",
+          "Angry/59_a_jpeg.rf.c08d205b0ad631c2aa05b91b9d8f7bee.jpg",
+          "Angry/84_a_jpeg.rf.c39b4e70256abfec64c264d2c7b850df.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/12_d_jpeg.rf.56061dd1db0afc35e99eed4eaddcb253.jpg",
+          "Disgusted/15_d_jpeg.rf.afdd499b0328a054b85c6114835e5342.jpg",
+          "Disgusted/28_d_jpeg.rf.c8dcee8112e69437ce60b7783cf614a8.jpg",
+          "Disgusted/57_d_jpeg.rf.96484072a1063d2b07ffc329e1cce6aa.jpg",
+          "Disgusted/74_d_jpeg.rf.8eedb5c3eef3f2b3038dceb3b785fe11.jpg",
+          "Disgusted/11_d_jpeg.rf.126bdbf3ebf3f98fd6cc3f729d290749.jpg",
+          "Disgusted/27_d_jpeg.rf.d2be3752f8a2a47b07113c1613247991.jpg",
+          "Disgusted/1_d_jpeg.rf.91d4beb49d7d83795f77ee4bdf615d68.jpg",
+          "Disgusted/60_d_jpeg.rf.60dc44f5c1c5a262ea16e4bbf45e3f12.jpg",
+          "Disgusted/4_d_jpeg.rf.85931e3b5ed3cf85f1954115a066fde3.jpg"
+        ],
+        "Happy": [
+          "Happy/22_h_jpeg.rf.403ee377b331137714b8a161ba7c451f.jpg",
+          "Happy/20_h_jpeg.rf.0dac739f02644ff3129530b7afc24dab.jpg",
+          "Happy/79_h_jpeg.rf.51180b3b9cb96bac5dcfed20f0cf0f2f.jpg",
+          "Happy/31_h_jpeg.rf.a729a57c00cc11f61651be932c775e04.jpg",
+          "Happy/4_h_jpeg.rf.066dfd7e801ccc56c24725336938d6e7.jpg",
+          "Happy/54_h_jpeg.rf.6bf7e2f764e004fff71c11cb1566f84b.jpg",
+          "Happy/91_h_jpeg.rf.4bb3eeb2db7e79d41a3da378ca806072.jpg",
+          "Happy/63_h_jpeg.rf.b549a1932b5d89a76b5191a5979f155c.jpg",
+          "Happy/16_h_jpeg.rf.c05496592540112e63ddad0a3e56f51b.jpg",
+          "Happy/9_h_jpeg.rf.80af567378391afc1de25f2241e484a3.jpg"
+        ],
+        "Normal": [
+          "Normal/100_n_jpeg.rf.f0633f7c41ed18bad9de2cf6f6c0b891.jpg",
+          "Normal/23_n_jpeg.rf.2275e76b732f5d7d6aecb69724eb7eeb.jpg",
+          "Normal/64_n_jpeg.rf.262d09bb0c1683e59b108f103abb62ed.jpg",
+          "Normal/53_n_jpeg.rf.26bedc779fe953794948f66b806246ed.jpg",
+          "Normal/58_n_jpeg.rf.7a3c827766127b4afaa8aef2e9cfcd11.jpg",
+          "Normal/74_n_jpeg.rf.f437aff83d825f6fee45642bfc27f98f.jpg",
+          "Normal/39_n_jpeg.rf.42d9c3c8f46a92a8d70aa589391bafd3.jpg",
+          "Normal/43_n_jpeg.rf.82a1322174e43efd28223965219a6b2d.jpg",
+          "Normal/29_n_jpeg.rf.0356fdfaffce5d183baf2a26e2c4b21c.jpg",
+          "Normal/21_n_jpeg.rf.56321053b9b091902e016c6b3cfe253a.jpg"
+        ],
+        "Sad": [
+          "Sad/53_sad_jpeg.rf.0b56fd715adf60d99b3b221d5495cb6e.jpg",
+          "Sad/20_sad_jpeg.rf.0352ccf689041eb2b4a17da3b4b8189c.jpg",
+          "Sad/76_sad_jpeg.rf.f4db17b23dbee814a413f21b2a5254d0.jpg",
+          "Sad/44_sad_jpeg.rf.4bacb4980629bb06dd0cd72c3355521e.jpg",
+          "Sad/85_sad_jpeg.rf.f0d6054cc326612c453109dd6ffea24e.jpg",
+          "Sad/67_sad_jpeg.rf.88145e002620082c73a735b0ee04e64d.jpg",
+          "Sad/79_sad_jpeg.rf.d9b7ab48cd3cc353dbecedc847a67912.jpg",
+          "Sad/82_sad_jpeg.rf.ae1cab2ccdb3dbaf80280fb75904d6ee.jpg",
+          "Sad/89_sad_jpeg.rf.502ddc99ee027c596ffc7b453fcbadbc.jpg",
+          "Sad/7_sad_jpeg.rf.9ea5ef1128d7c804192763ebe922833a.jpg"
+        ],
+        "Scared": [
+          "Scared/14_s_jpeg.rf.384248de668ae5b28b1ba4592d6104ba.jpg",
+          "Scared/81_s_jpeg.rf.0d12285ca51d6f446a4a94f998a24f60.jpg",
+          "Scared/53_s_jpeg.rf.1225fd846a369ecb384bc798fe55eeca.jpg",
+          "Scared/50_s_jpeg.rf.70738e8fae93f494559382eb790b0fc1.jpg",
+          "Scared/21_s_jpeg.rf.c50ae34354fb10a8717a968ea7b0651d.jpg",
+          "Scared/88_s_jpeg.rf.34db31f53adbadec741ffb98c425901d.jpg",
+          "Scared/11_s_jpeg.rf.4f632888cc8ef248ba31acbf6d2bf312.jpg",
+          "Scared/65_s_jpeg.rf.988bb98fcfca3e3324590ba2ac25957a.jpg",
+          "Scared/36_s_jpeg.rf.de6c76c8ca3a0bf2d7855a902a864b08.jpg",
+          "Scared/97_s_jpeg.rf.17b9a54df6e388f2c8a13a57af19730f.jpg"
+        ],
+        "Surprised": [
+          "Surprised/90_surp_jpeg.rf.5c4c3fa865aff7462561bf6ba4b99ce8.jpg",
+          "Surprised/1_surp_jpeg.rf.b1356d8e891fd5c2ca3f825aca3b6151.jpg",
+          "Surprised/40_surp_jpeg.rf.f6cce3f2addcd8d2aceb793cdf62f36e.jpg",
+          "Surprised/58_surp_jpeg.rf.d84af43f83a9adef5f59164a5ce364f9.jpg",
+          "Surprised/62_surp_jpeg.rf.b5babca9036e3e18974571703cbef745.jpg",
+          "Surprised/45_surp_jpeg.rf.1b5ed548f9a2ae374441a8cdaec5f649.jpg",
+          "Surprised/88_surp_jpeg.rf.ebc4e938ec06d0b5c6358f02d20c22fc.jpg",
+          "Surprised/98_surp_jpeg.rf.cef039e61ccb627d1cb3d67350bc4551.jpg",
+          "Surprised/96_surp_jpeg.rf.679274a67d0e90837183ce2ccc078a9d.jpg",
+          "Surprised/49_surp_jpeg.rf.547d30c344679e720d6570a99ee577c3.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 1,
+      "seed": 9,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.28994082840236685,
+          "macro_f1": 0.24644850502570867,
+          "balanced_accuracy": 0.2609086567214646
+        },
+        "test": {
+          "accuracy": 0.16,
+          "macro_f1": 0.11677508193187636,
+          "balanced_accuracy": 0.16623376623376623
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/8_a_jpeg.rf.382fd022bc0772f739c3afeb0571714d.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/17_d_jpeg.rf.111b97d1c3d9d3d81ed0c5771cb32902.jpg"
+        ],
+        "Happy": [
+          "Happy/61_h_jpeg.rf.6f8ffd8b21812290c1bc873492eeb1ca.jpg"
+        ],
+        "Normal": [
+          "Normal/12_n_jpeg.rf.d8023e9944426f1ab9aa16d62067582f.jpg"
+        ],
+        "Sad": [
+          "Sad/96_sad_jpeg.rf.75bafcc5280b64a0d7babf1fa5d20b93.jpg"
+        ],
+        "Scared": [
+          "Scared/43_s_jpeg.rf.46cad2d15184197f92a03f59f9a63029.jpg"
+        ],
+        "Surprised": [
+          "Surprised/76_surp_jpeg.rf.d52f16db8139f0d06307301c33d75a9d.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 5,
+      "seed": 9,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5207100591715976,
+          "macro_f1": 0.46424602859376396,
+          "balanced_accuracy": 0.46444363082294116
+        },
+        "test": {
+          "accuracy": 0.2,
+          "macro_f1": 0.15837971552257266,
+          "balanced_accuracy": 0.2051948051948052
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/8_a_jpeg.rf.382fd022bc0772f739c3afeb0571714d.jpg",
+          "Angry/6_a_jpeg.rf.a4bdff7f1994e8b4a3d01225a3b81263.jpg",
+          "Angry/7_a_jpeg.rf.024c795b9573a78e2deedc89a35f4e1b.jpg",
+          "Angry/79_a_jpeg.rf.7923f4ab8d1d10b788c79d3839b9860e.jpg",
+          "Angry/45_a_jpeg.rf.975132b3d5233a617a0711092650a886.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/17_d_jpeg.rf.111b97d1c3d9d3d81ed0c5771cb32902.jpg",
+          "Disgusted/23_d_jpeg.rf.e75c2c0d8e8845ee0c45d726484cf3a0.jpg",
+          "Disgusted/73_d_jpeg.rf.eb19a404c8a660cbc88284e3aa86077b.jpg",
+          "Disgusted/33_d_jpeg.rf.95aef2b5807bc0ed4d5db8ea1118bf53.jpg",
+          "Disgusted/67_d_jpeg.rf.0a21b0400effb703da82709641ec2d3e.jpg"
+        ],
+        "Happy": [
+          "Happy/61_h_jpeg.rf.6f8ffd8b21812290c1bc873492eeb1ca.jpg",
+          "Happy/52_h_jpeg.rf.e5e7f875e22ed827949f5b119673ab7e.jpg",
+          "Happy/20_h_jpeg.rf.0dac739f02644ff3129530b7afc24dab.jpg",
+          "Happy/45_h_jpeg.rf.36ccb60104f87561c8fa9b5f33cc4409.jpg",
+          "Happy/8_h_jpeg.rf.74d33d1372b66ed3ce8d0db52a46808b.jpg"
+        ],
+        "Normal": [
+          "Normal/12_n_jpeg.rf.d8023e9944426f1ab9aa16d62067582f.jpg",
+          "Normal/5_n_jpeg.rf.b397204cf4b49d017d99fc6e17425321.jpg",
+          "Normal/83_n_jpeg.rf.933683b74e8d1f8ef37917d3398cd5b1.jpg",
+          "Normal/82_n_jpeg.rf.262617343c297e8cf032069a8ef8d76f.jpg",
+          "Normal/26_n_jpeg.rf.e52a53bbb9a5d679f374c48e6af1f6db.jpg"
+        ],
+        "Sad": [
+          "Sad/96_sad_jpeg.rf.75bafcc5280b64a0d7babf1fa5d20b93.jpg",
+          "Sad/35_sad_jpeg.rf.a931e1c3a499515fc4e27d02c0e27b3f.jpg",
+          "Sad/82_sad_jpeg.rf.ae1cab2ccdb3dbaf80280fb75904d6ee.jpg",
+          "Sad/25_sad_jpeg.rf.041739c49bb4c88ff352a79f055e1357.jpg",
+          "Sad/32_sadv_jpeg.rf.adc36ccbe5fcae7b353124b51cf50b3b.jpg"
+        ],
+        "Scared": [
+          "Scared/43_s_jpeg.rf.46cad2d15184197f92a03f59f9a63029.jpg",
+          "Scared/40_s_jpeg.rf.3e2866ed6f242dfd7c589f03c753046a.jpg",
+          "Scared/69_s_jpeg.rf.6eb0973ec4cc3c4dd25ecede6530ee51.jpg",
+          "Scared/9_s_jpeg.rf.c861e3caa6e50c63d49376c12792eb02.jpg",
+          "Scared/99_s_jpeg.rf.fd02eef5904b1f691ee01e377d228375.jpg"
+        ],
+        "Surprised": [
+          "Surprised/76_surp_jpeg.rf.d52f16db8139f0d06307301c33d75a9d.jpg",
+          "Surprised/56_surp_jpeg.rf.91b6e45379249796626ae898456ea872.jpg",
+          "Surprised/69_surp_jpeg.rf.0c73c0b5647dba859e98452989ebbad4.jpg",
+          "Surprised/48_surp_jpeg.rf.a612862426758bd90da54e1afc376e87.jpg",
+          "Surprised/80_surp_jpeg.rf.63c4518c5444bf5725927f015652a42f.jpg"
+        ]
+      }
+    },
+    {
+      "shots": 10,
+      "seed": 9,
+      "metrics": {
+        "valid": {
+          "accuracy": 0.5798816568047337,
+          "macro_f1": 0.5371241084294918,
+          "balanced_accuracy": 0.5539449019744587
+        },
+        "test": {
+          "accuracy": 0.25333333333333335,
+          "macro_f1": 0.22875478202892188,
+          "balanced_accuracy": 0.25528756957328386
+        }
+      },
+      "support": {
+        "Angry": [
+          "Angry/8_a_jpeg.rf.382fd022bc0772f739c3afeb0571714d.jpg",
+          "Angry/6_a_jpeg.rf.a4bdff7f1994e8b4a3d01225a3b81263.jpg",
+          "Angry/7_a_jpeg.rf.024c795b9573a78e2deedc89a35f4e1b.jpg",
+          "Angry/79_a_jpeg.rf.7923f4ab8d1d10b788c79d3839b9860e.jpg",
+          "Angry/45_a_jpeg.rf.975132b3d5233a617a0711092650a886.jpg",
+          "Angry/22_a_jpeg.rf.994e9f4971e64b02409e01941b36bd13.jpg",
+          "Angry/94_a_jpeg.rf.78b2c0691ad2d431b94cafb9a75174e2.jpg",
+          "Angry/89_a_jpeg.rf.9112c9b195353be371b82b4f95db5a04.jpg",
+          "Angry/54_a_jpeg.rf.1a061887d992351d0d9e88ebe21b9740.jpg",
+          "Angry/63_a_jpeg.rf.62dbd4396d3150b8c4d27b3f9c0d2c45.jpg"
+        ],
+        "Disgusted": [
+          "Disgusted/17_d_jpeg.rf.111b97d1c3d9d3d81ed0c5771cb32902.jpg",
+          "Disgusted/23_d_jpeg.rf.e75c2c0d8e8845ee0c45d726484cf3a0.jpg",
+          "Disgusted/73_d_jpeg.rf.eb19a404c8a660cbc88284e3aa86077b.jpg",
+          "Disgusted/33_d_jpeg.rf.95aef2b5807bc0ed4d5db8ea1118bf53.jpg",
+          "Disgusted/67_d_jpeg.rf.0a21b0400effb703da82709641ec2d3e.jpg",
+          "Disgusted/41_d_jpeg.rf.3a027d2e624f80c7c6c1bd629c6d33d6.jpg",
+          "Disgusted/52_d_jpeg.rf.44da53c0519c9aee13cdbd1ad195a5e0.jpg",
+          "Disgusted/51_d_jpeg.rf.108710b2b1f42b0a235150648ad94f8c.jpg",
+          "Disgusted/19_d_jpeg.rf.e526dcb881c3eaa68a9e9111b2a7e511.jpg",
+          "Disgusted/46_d_jpeg.rf.c804a01699c549e9ff3b0aa27c1f9dbc.jpg"
+        ],
+        "Happy": [
+          "Happy/61_h_jpeg.rf.6f8ffd8b21812290c1bc873492eeb1ca.jpg",
+          "Happy/52_h_jpeg.rf.e5e7f875e22ed827949f5b119673ab7e.jpg",
+          "Happy/20_h_jpeg.rf.0dac739f02644ff3129530b7afc24dab.jpg",
+          "Happy/45_h_jpeg.rf.36ccb60104f87561c8fa9b5f33cc4409.jpg",
+          "Happy/8_h_jpeg.rf.74d33d1372b66ed3ce8d0db52a46808b.jpg",
+          "Happy/57_h_jpeg.rf.7cd5a6aafffccce95ba64bf3fc3d71c5.jpg",
+          "Happy/54_h_jpeg.rf.6bf7e2f764e004fff71c11cb1566f84b.jpg",
+          "Happy/14_h_jpeg.rf.26bed5eb0d84792356d78b3d1190448a.jpg",
+          "Happy/92_h_jpeg.rf.f00adc600e623589dbd0ebd661ab68d3.jpg",
+          "Happy/56_h_jpeg.rf.146b0f0c7767d86654ee26a2ad244c76.jpg"
+        ],
+        "Normal": [
+          "Normal/12_n_jpeg.rf.d8023e9944426f1ab9aa16d62067582f.jpg",
+          "Normal/5_n_jpeg.rf.b397204cf4b49d017d99fc6e17425321.jpg",
+          "Normal/83_n_jpeg.rf.933683b74e8d1f8ef37917d3398cd5b1.jpg",
+          "Normal/82_n_jpeg.rf.262617343c297e8cf032069a8ef8d76f.jpg",
+          "Normal/26_n_jpeg.rf.e52a53bbb9a5d679f374c48e6af1f6db.jpg",
+          "Normal/55_n_jpeg.rf.7efe4b30b57aac5269d0c18daab3baa9.jpg",
+          "Normal/77_n_jpeg.rf.afaa9b67226385292703e65ee5da5b32.jpg",
+          "Normal/64_n_jpeg.rf.262d09bb0c1683e59b108f103abb62ed.jpg",
+          "Normal/17_n_jpeg.rf.1fe7ddee9fcb4f3a1d7cc6484c36c51a.jpg",
+          "Normal/8_n_jpeg.rf.1372a945aff80cba707976aa7b3a5fa0.jpg"
+        ],
+        "Sad": [
+          "Sad/96_sad_jpeg.rf.75bafcc5280b64a0d7babf1fa5d20b93.jpg",
+          "Sad/35_sad_jpeg.rf.a931e1c3a499515fc4e27d02c0e27b3f.jpg",
+          "Sad/82_sad_jpeg.rf.ae1cab2ccdb3dbaf80280fb75904d6ee.jpg",
+          "Sad/25_sad_jpeg.rf.041739c49bb4c88ff352a79f055e1357.jpg",
+          "Sad/32_sadv_jpeg.rf.adc36ccbe5fcae7b353124b51cf50b3b.jpg",
+          "Sad/57_sad_jpeg.rf.bfcd137eda01dc88701f4eb9857b4edf.jpg",
+          "Sad/58_sad_jpeg.rf.11988eb9ce373b8cf822ac1689e3c79b.jpg",
+          "Sad/1_sad_jpeg.rf.0f039ad451287966f0054cd22deb7244.jpg",
+          "Sad/18_sad_jpeg.rf.e57ce907df8b70fc4e385b42a8d74063.jpg",
+          "Sad/53_sad_jpeg.rf.0b56fd715adf60d99b3b221d5495cb6e.jpg"
+        ],
+        "Scared": [
+          "Scared/43_s_jpeg.rf.46cad2d15184197f92a03f59f9a63029.jpg",
+          "Scared/40_s_jpeg.rf.3e2866ed6f242dfd7c589f03c753046a.jpg",
+          "Scared/69_s_jpeg.rf.6eb0973ec4cc3c4dd25ecede6530ee51.jpg",
+          "Scared/9_s_jpeg.rf.c861e3caa6e50c63d49376c12792eb02.jpg",
+          "Scared/99_s_jpeg.rf.fd02eef5904b1f691ee01e377d228375.jpg",
+          "Scared/21_s_jpeg.rf.c50ae34354fb10a8717a968ea7b0651d.jpg",
+          "Scared/37_s_jpeg.rf.80eda6a18be8f1176f3947772ee84793.jpg",
+          "Scared/16_s_jpeg.rf.2c2138699c579f5831804f079829f2b4.jpg",
+          "Scared/28_s_jpeg.rf.0625d127f130de0d637f4aabcf621466.jpg",
+          "Scared/24_s_jpeg.rf.d0c5a92eacce4553b2802cddfb21cfab.jpg"
+        ],
+        "Surprised": [
+          "Surprised/76_surp_jpeg.rf.d52f16db8139f0d06307301c33d75a9d.jpg",
+          "Surprised/56_surp_jpeg.rf.91b6e45379249796626ae898456ea872.jpg",
+          "Surprised/69_surp_jpeg.rf.0c73c0b5647dba859e98452989ebbad4.jpg",
+          "Surprised/48_surp_jpeg.rf.a612862426758bd90da54e1afc376e87.jpg",
+          "Surprised/80_surp_jpeg.rf.63c4518c5444bf5725927f015652a42f.jpg",
+          "Surprised/22_surp_jpeg.rf.6d1bcc33f07555926fec4b6d37a94ff6.jpg",
+          "Surprised/90_surp_jpeg.rf.5c4c3fa865aff7462561bf6ba4b99ce8.jpg",
+          "Surprised/20_surp_jpeg.rf.c7802cceffe4fc81dfa3973e936a84d8.jpg",
+          "Surprised/17_surp_jpeg.rf.cf483f80d2a4ccbcbf5032b9b54b896c.jpg",
+          "Surprised/16_surp_jpeg.rf.e32dae81c2c08f5abd39527fde05bc16.jpg"
+        ]
+      }
+    }
+  ]
+}

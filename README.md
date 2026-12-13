@@ -334,3 +334,34 @@ Run scripts from the project root with `python -m scripts.<name>`.
 
 - Dataset cleaning (near-duplicate removal) before training
 - Evaluation on independently collected cat photos
+
+## Supervised CLIP experiment
+
+Use Python 3.10 or newer and install `requirements.txt`. Place the Roboflow
+export in `CatEmotions/train/<class>/` and `CatEmotions/valid/<class>/`.
+
+```bash
+python -m scripts.train_clip --data ./CatEmotions --text guideline
+python -m scripts.train_clip --data ./CatEmotions --text names
+```
+
+Both runs freeze the pretrained CLIP ViT-B/32 encoders and fit an image
+adapter using the training labels. The first uses the full class descriptions
+in `guideline.txt`. The second uses class-name prompts with the same training
+defaults. Each run selects its checkpoint by validation accuracy and saves
+the adapter, class descriptions, training history, accuracy, balanced accuracy,
+macro F1, and confusion matrix under `results/clip/`. The first run downloads
+the pretrained CLIP weights.
+
+### Zero-shot, few-shot, and independent test evaluation
+
+```bash
+python -m scripts.clip_baselines --data CatEmotions --test CatEmotions/test
+python -m scripts.evaluate_clip --test CatEmotions/test --checkpoint results/clip/clip_guideline_seed42.pth
+python -m scripts.evaluate_clip --test CatEmotions/test --checkpoint results/clip/clip_names_seed42.pth
+```
+
+The few-shot experiments use 1, 5, or 10 images per class from the Roboflow
+training split with 10 random seeds. They compare image prototypes alone and
+equal-weight image/text cosine scores using class names or the full guideline.
+Recorded metrics and results are in [the CLIP results summary](results/clip/README.md).

@@ -1,0 +1,109 @@
+{
+  "n": 169,
+  "accuracy": 0.5207100591715976,
+  "balanced_accuracy": 0.49744253401888866,
+  "macro_f1": 0.4655948278200273,
+  "per_class_accuracy": {
+    "Angry": 0.7586206896551724,
+    "Disgusted": 0.2222222222222222,
+    "Happy": 0.5405405405405406,
+    "Normal": 0.4583333333333333,
+    "Sad": 0.6857142857142857,
+    "Scared": 0.15,
+    "Surprised": 0.6666666666666666
+  },
+  "support": {
+    "Angry": 29,
+    "Disgusted": 18,
+    "Happy": 37,
+    "Normal": 24,
+    "Sad": 35,
+    "Scared": 20,
+    "Surprised": 6
+  },
+  "confusion_matrix": [
+    [
+      22,
+      1,
+      0,
+      0,
+      3,
+      3,
+      0
+    ],
+    [
+      7,
+      4,
+      1,
+      4,
+      1,
+      0,
+      1
+    ],
+    [
+      7,
+      0,
+      20,
+      7,
+      1,
+      1,
+      1
+    ],
+    [
+      4,
+      2,
+      0,
+      11,
+      6,
+      1,
+      0
+    ],
+    [
+      3,
+      2,
+      0,
+      0,
+      24,
+      4,
+      2
+    ],
+    [
+      2,
+      0,
+      0,
+      5,
+      6,
+      3,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      4
+    ]
+  ],
+  "split": "valid",
+  "model_id": "openai/clip-vit-base-patch32",
+  "class_names": [
+    "Angry",
+    "Disgusted",
+    "Happy",
+    "Normal",
+    "Sad",
+    "Scared",
+    "Surprised"
+  ],
+  "prompts": [
+    "A photo of a angry cat.",
+    "A photo of a disgusted cat.",
+    "A photo of a happy cat.",
+    "A photo of a normal cat.",
+    "A photo of a sad cat.",
+    "A photo of a scared cat.",
+    "A photo of a surprised cat."
+  ]
+}
