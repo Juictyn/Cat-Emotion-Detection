@@ -102,7 +102,7 @@ def save_predictions(
     header = ["path", "label", "prediction", "correct"]
     if probabilities is not None:
         header += [f"prob_{name}" for name in class_names]
-    with path.open("w", newline="") as handle:
+    with path.open("w", newline="", encoding="utf-8-sig") as handle:
         writer = csv.writer(handle)
         writer.writerow(header)
         for index, (image_path, label, prediction) in enumerate(zip(image_paths, labels, predictions)):

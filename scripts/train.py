@@ -39,7 +39,11 @@ def parse_args(argv=None):
     parser.add_argument("--tag", type=str, default="", help="Suffix for the run name, e.g. ls01 or seed1")
     parser.add_argument("--weights-dir", type=Path, default=Path("weights"), help="Directory for the best validation checkpoint")
     parser.add_argument("--results-dir", type=Path, default=Path("results"), help="Directory for training curves and logs")
+    parser.add_argument("--patience", type=int, default=0, help="Stop after N epochs without validation loss improvement (0 disables)")
+    parser.add_argument("--head-dropout", type=float, default=0.0)
     args = parser.parse_args(argv)
+    if args.patience < 0 or not 0 <= args.head_dropout < 1:
+        parser.error("Invalid patience or head dropout")
     if args.epochs < 1:
         parser.error("--epochs must be at least 1")
     return args
@@ -73,6 +77,12 @@ def run_training(args):
     model = build_model(
         args.model, num_classes=len(class_names), img_size=args.img_size, unfreeze=args.unfreeze
     ).to(device)
+    if args.head_dropout:
+        # Preserve checkpoint keys and the optimizer's head parameter group.
+        def drop_features(head, inputs):
+            return nn.functional.dropout(inputs[0], p=args.head_dropout, training=head.training)
+
+        model.get_submodule(model.head_path).register_forward_pre_hook(drop_features)
     trainable, total = count_parameters(model)
     print(f"Trainable parameters: {trainable:,} of {total:,}")
 
@@ -93,6 +103,8 @@ def run_training(args):
     checkpoint_path = weights_dir / f"{name}_best.pth"
     best_val_acc = -1.0
     best_epoch = 0
+    lowest_loss = float("inf")
+    stale = 0
     history = []
     start = time.time()
 
@@ -158,6 +170,15 @@ def run_training(args):
             f"Train Loss: {avg_train_loss:.4f}, Train Acc: {train_acc:.1%} | "
             f"Val Loss: {val_loss:.4f}, Val Acc: {val_acc:.1%}, Val Bal Acc: {val_metrics['balanced_accuracy']:.1%}"
         )
+
+        if val_loss < lowest_loss:
+            lowest_loss = val_loss
+            stale = 0
+        else:
+            stale += 1
+        if args.patience and stale >= args.patience:
+            print(f"Early stopping at epoch {epoch}, lowest validation loss {lowest_loss:.4f}")
+            break
 
     minutes = (time.time() - start) / 60
     print(f"Best validation accuracy: {best_val_acc:.1%} (epoch {best_epoch}) | Checkpoint: {checkpoint_path} | {minutes:.1f} min")

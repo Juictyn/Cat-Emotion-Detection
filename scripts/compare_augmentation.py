@@ -34,7 +34,7 @@ def extract(dataset, transform, extractor, args):
     return np.concatenate(rows)
 
 
-def classical(args, training, valid, weights, record):
+def classical(args, training, valid, weights, record, modes=("raw", "aug"), test=None):
     for pixels in (True, False):
         if pixels:
             # Preserve RGB values in [0, 1] before fitting the pixel scaler.
@@ -52,7 +52,9 @@ def classical(args, training, valid, weights, record):
         x = extract(training, plain, extractor, args)
         y = np.asarray(training.targets)
         validation = extract(valid, plain, extractor, args)
-        for mode in ("raw", "aug"):
+        if test is not None:
+            validation = np.concatenate([validation, extract(test, plain, extractor, args)])
+        for mode in modes:
             if mode == "aug":
                 set_seed(args.seed)
                 x = np.concatenate([x, extract(training, aug, extractor, args)])
@@ -83,6 +85,7 @@ def write_table(folder, scores):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--vit-trial", action="store_true", help="Only linear probe and u2, with dropout and early stopping")
     parser.add_argument("--data", type=Path, default=Path("CatEmotions"))
     parser.add_argument("--output", type=Path, default=Path("results/augmentation"))
     parser.add_argument("--epochs", type=int, default=20)
@@ -91,6 +94,8 @@ def main():
     parser.add_argument("--device", default="auto")
     parser.add_argument("--resume", action="store_true", help="Reuse completed pairs/runs on unchanged data")
     args = parser.parse_args()
+    if args.vit_trial and args.output == Path("results/augmentation"):
+        args.output = Path("results/vit_trial")
     if args.epochs < 1 or args.batch_size < 1:
         parser.error("Epochs and batch size must be positive")
     training = ImageFolder(args.data / "train")
@@ -104,6 +109,9 @@ def main():
               "seed": args.seed, "device": str(get_device(args.device)), "classes": training.classes,
               "train": len(training), "valid": len(valid)}
     manifest = folder / "config.json"
+    if args.vit_trial:
+        config.update(vit_trial=True, head_dropout=0.3, patience=5, weight_decay=0.05,
+                      lr=5e-4, backbone_lr_mult=0.02, label_smoothing=0.1)
     if manifest.exists():
         if not args.resume or json.loads(manifest.read_text()) != config:
             parser.error("Use a new --output directory or --resume with identical settings and data")
@@ -120,8 +128,10 @@ def main():
 
     # Recompute the inexpensive classical fits together to share frozen features.
     set_seed(args.seed)
-    classical(args, training, valid, weights, record)
-    for depth in (0, 2, 4, 6, 8):
+    if not args.vit_trial:
+        classical(args, training, valid, weights, record)
+    depths = (0, 2) if args.vit_trial else (0, 2, 4, 6, 8)
+    for depth in depths:
         name = f"ViT_u{depth}" if depth else "ViT_linear"
         for mode in ("raw", "aug"):
             run = f"{name}_{mode}"
@@ -138,6 +148,11 @@ def main():
                 "--backbone-lr-mult", "0.05", "--scheduler", "cosine", "--label-smoothing", "0.1",
                 "--results-dir", str(folder), "--weights-dir", str(weights),
             ])
+            if args.vit_trial:
+                options.head_dropout = config["head_dropout"]
+                options.patience = config["patience"]
+                options.weight_decay = config["weight_decay"]
+                options.backbone_lr_mult = config["backbone_lr_mult"]
             best = train.run_training(options)
             assert best["labels"] == valid.targets
             record(name, mode, best["predictions"])

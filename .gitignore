@@ -1,5 +1,9 @@
 # Dataset
 CatEmotions/
+CatEmotionsBody/
+CatEmotions_Original/
+CatEmotions_Revised/
+CatEmotionsBody_Revised/
 CatEmotionsBad/
 *.zip
 
