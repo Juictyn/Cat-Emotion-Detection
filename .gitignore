@@ -10,6 +10,9 @@ features_cache/
 *.pth
 *.pt
 *.ckpt
+*.joblib
+/results/
+/augmentation_backup/
 
 # Python
 __pycache__/

@@ -37,6 +37,18 @@ CatEmotions/
   test/<class_name>/*.jpg     # self-collected; a class may be missing or empty
 ```
 
+## Compare raw and augmented training
+
+Run all 16 experiments from the project root with `python -m scripts.compare_augmentation`.
+The runner compares pixel KNN, frozen ViT KNN and logistic regression, a ViT
+linear probe, and fine-tuning the last 2, 4, 6 or 8 blocks. Classical models
+use one extra augmented copy per training image. Neural models use online
+augmentation for 20 epochs. Validation images are never augmented.
+
+See `results/augmentation/comparison.csv` for validation scores and differences
+in percentage points. With unchanged data and settings, add `--resume` to skip
+completed neural runs. Classical fits and interrupted runs start over.
+
 ## Results
 
 ### Roboflow validation set (no self-collected test set yet)
@@ -81,9 +93,7 @@ standard deviation over 3 seeds):
 Fine-tuning settings: AdamW, head lr 5e-4 (ViT) or 1e-3 (CNNs), unfrozen backbone
 layers at 0.05x (ViT) or 0.1x (CNNs) of that, cosine schedule, label smoothing
 0.1, weight decay 0.01, batch size 16, 20 epochs, strong augmentation, best epoch
-kept by validation accuracy. Full settings for every run are in
-[`results/validation_summary.md`](results/validation_summary.md) and
-`results/<run>_history.json`.
+kept by validation accuracy. See the [original validation summary](https://github.com/Juictyn/Cat-Emotion-Detection/blob/f548f5da031f11cf5e9aea3dd3577a08fa10fa15/results/validation_summary.md).
 
 Findings:
 
@@ -111,11 +121,8 @@ the highest seed-averaged validation accuracy. `ResNet50_u1` is kept as the CNN
 comparison, and the KNN pixel baseline, frozen-feature classifiers and the ViT
 linear probe are the other comparisons on the test set.
 
-Training curves: [`ViT_u8`](results/ViT_u8_training.png),
-[`ResNet50_u1`](results/ResNet50_u1_training.png),
-[`ConvNeXt-T_u1`](results/ConvNeXt-T_u1_training.png). Hyperparameter sweeps and
-confusion matrices for the classical baselines are in `results/`. Console logs of
-every run are in `results/logs/`.
+The [original experiment files](https://github.com/Juictyn/Cat-Emotion-Detection/tree/f548f5da031f11cf5e9aea3dd3577a08fa10fa15/results)
+include training curves, hyperparameter sweeps, confusion matrices and logs.
 
 To reproduce:
 

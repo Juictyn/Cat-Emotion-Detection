@@ -15,7 +15,7 @@ from models import MODEL_BUILDERS, build_model, count_parameters, parameter_grou
 from utils import get_device, set_seed
 
 
-def parse_args():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Cat emotions classification training script")
     parser.add_argument("--data", type=str, default="./dataset", help="Dataset root directory")
     parser.add_argument("--aug", type=str, default="strong", choices=["none", "strong"], help="Online augmentation mode")
@@ -39,7 +39,7 @@ def parse_args():
     parser.add_argument("--tag", type=str, default="", help="Suffix for the run name, e.g. ls01 or seed1")
     parser.add_argument("--weights-dir", type=Path, default=Path("weights"), help="Directory for the best validation checkpoint")
     parser.add_argument("--results-dir", type=Path, default=Path("results"), help="Directory for training curves and logs")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.epochs < 1:
         parser.error("--epochs must be at least 1")
     return args
@@ -134,6 +134,7 @@ def run_training(args):
         })
 
         if val_acc > best_val_acc:
+            best_metrics = val_metrics
             best_val_acc = val_acc
             best_epoch = epoch
             torch.save(
@@ -172,6 +173,7 @@ def run_training(args):
         "history": history,
     })
     plot_history(history, f"{name}: training and validation", results_dir / f"{name}_training.png")
+    return best_metrics
 
 
 if __name__ == "__main__":

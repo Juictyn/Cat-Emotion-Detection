@@ -4,5 +4,6 @@ numpy
 pandas
 matplotlib
 scikit-learn
+joblib
 scipy
 Pillow
