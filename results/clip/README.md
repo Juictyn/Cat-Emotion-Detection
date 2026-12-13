@@ -65,7 +65,9 @@ python -m scripts.clip_augmentation --supervised-only --augmentation strong \
 | Updated guideline | 2 | 78.2% (129/165) | 42.2% (35/83) | 0.448 | 22.2% (4/18) |
 
 The [metrics file](eMEOWtion2_retrain/metrics.json) records the prompts,
-training histories, and confusion matrices. Its model path points to the
-local cache used for the run. The reproduction command defaults to
-`openai/clip-vit-base-patch32`. Earlier experiments in this document used the
-guideline from commit `7320b3c`.
+training histories, and confusion matrices. Download the
+[guideline adapter checkpoint](eMEOWtion2_retrain/clip_guideline_strong_seed42.pth)
+or the [class-name adapter checkpoint](eMEOWtion2_retrain/clip_names_strong_seed42.pth).
+Each checkpoint pairs with the pretrained `openai/clip-vit-base-patch32`
+backbone, which the inference script downloads on first use unless it is cached.
+Earlier experiments in this document used the guideline from commit `7320b3c`.

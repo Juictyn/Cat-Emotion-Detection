@@ -368,8 +368,9 @@ Recorded metrics and results are in [the CLIP results summary](results/clip/READ
 
 ## Local web demo
 
-After training the updated eMEOWtion dataset as described in
-`results/clip/README.md`, start the app from the project root:
+Install `requirements.txt`, then start the app from the project root. The
+repository includes the [trained guideline adapter](results/clip/eMEOWtion2_retrain/clip_guideline_strong_seed42.pth).
+The first run loads the pretrained CLIP backbone from the local cache or Hugging Face.
 
 ```bash
 python -m scripts.serve_clip
