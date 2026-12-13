@@ -16,26 +16,27 @@ This project aims to classify a cat's apparent emotional state from an RGB image
 
 ## Cat Emotion Labeling Guide
 
+
 ### Angry
-The cat arches its back, raises its fur, and opens its eyes wide. It often opens its mouth and lets out a low growl.
+The cat may have its mouth open with its teeth exposed, as if hissing. Its ears may turn sideways or back, and its eyes may narrow, giving its face a tense or displeased expression.
 
 ### Disgusted
-The cat usually crouches with its head lowered and its neck extended. Some cats open their mouths and stick out their tongues while retching or vomiting.
+The cat may crouch with its head lowered and neck extended. Its mouth may be open, with its tongue sticking out or its face appearing tense, as if gagging.
 
 ### Happy
-When relaxed and content, the cat may have slightly narrowed eyes, naturally upright ears, and a relaxed face and body. When playful, it may stare intently at something with wide, round eyes and dilated pupils.
+The cat may have softly narrowed eyes, naturally upright ears, and a relaxed face and body. A playful cat may have wide eyes, forward-facing ears, and an engaged posture.
 
 ### Normal
-Use when the cat is calmly sitting, standing, resting, or looking around with a relaxed face and body.
+The cat is calmly sitting, standing, lying down, or looking around. Its face and body appear relaxed, with its ears in a natural position.
 
 ### Sad
-The cat may lower its head, look down, and hold its ears slightly to the sides. It may also seem less active or engaged than usual.
+The cat may hold its head low, look downward, and position its ears slightly to the sides. Its posture may appear slumped or withdrawn, though these signs alone do not confirm sadness.
 
 ### Scared
-The cat’s body is tense, its ears are pinned tightly back against its head, and its eyes are wide and round. It may arch its back with its fur raised or crouch and tuck its body in.
+The cat may arch its back with its fur puffed up, or crouch low with its body tucked in. Its ears may be flattened against its head, and its eyes may be wide with dilated pupils.
 
 ### Surprised
-Use when a sudden event prompts a brief flinch or quick head turn. Wide eyes can support the label when the trigger is known.
+The cat may have wide, round eyes, ears pointing forward, and a raised head. Its mouth may be slightly open, and its posture may appear alert or tense.
 
 
 ## Dataset
