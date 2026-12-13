@@ -1,0 +1,144 @@
+{
+  "run_name": "ViT_u4_raw",
+  "args": {
+    "data": "CatEmotions_Original",
+    "aug": "none",
+    "model": "ViT",
+    "unfreeze": "4",
+    "lr": "0.0005",
+    "backbone_lr_mult": "0.02",
+    "weight_decay": "0.05",
+    "label_smoothing": "0.1",
+    "class_weights": "False",
+    "scheduler": "cosine",
+    "batch_size": "16",
+    "epochs": "20",
+    "img_size": "224",
+    "num_workers": "0",
+    "seed": "42",
+    "device": "cuda",
+    "tag": "raw",
+    "weights_dir": "results\\original_vs_revised\\weights",
+    "results_dir": "results\\original_vs_revised",
+    "patience": "5",
+    "head_dropout": "0.3"
+  },
+  "trainable_parameters": 28358407,
+  "best_val_accuracy": 0.6449704142011834,
+  "best_epoch": 13,
+  "train_minutes": 1.768279524644216,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.874574931019331,
+      "train_acc": 0.26294820717131473,
+      "val_loss": 1.78536427655869,
+      "val_acc": 0.3431952662721893,
+      "val_balanced_acc": 0.4193398359654517
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.5458840036772161,
+      "train_acc": 0.5358565737051793,
+      "val_loss": 1.5355813602018638,
+      "val_acc": 0.47337278106508873,
+      "val_balanced_acc": 0.5094746224056569
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2390775158110843,
+      "train_acc": 0.7171314741035857,
+      "val_loss": 1.3828421351472302,
+      "val_acc": 0.48520710059171596,
+      "val_balanced_acc": 0.51831176708024
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.0454107895790343,
+      "train_acc": 0.7709163346613546,
+      "val_loss": 1.3655043981484407,
+      "val_acc": 0.4911242603550296,
+      "val_balanced_acc": 0.5445617855716379
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.894573715103575,
+      "train_acc": 0.8605577689243028,
+      "val_loss": 1.1346161280863383,
+      "val_acc": 0.5739644970414202,
+      "val_balanced_acc": 0.5570893905869275
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.7771133616626025,
+      "train_acc": 0.9103585657370518,
+      "val_loss": 1.0999446084513467,
+      "val_acc": 0.5976331360946746,
+      "val_balanced_acc": 0.6045141200313615
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6995587987728803,
+      "train_acc": 0.9322709163346613,
+      "val_loss": 1.0964578728704057,
+      "val_acc": 0.6153846153846154,
+      "val_balanced_acc": 0.6005637234701273
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.6371261608078185,
+      "train_acc": 0.9581673306772909,
+      "val_loss": 1.0921131908540895,
+      "val_acc": 0.6272189349112426,
+      "val_balanced_acc": 0.6315161044225084
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.6002869278311255,
+      "train_acc": 0.9721115537848606,
+      "val_loss": 1.0519458207153005,
+      "val_acc": 0.6331360946745562,
+      "val_balanced_acc": 0.6323222765340992
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.5759481027781725,
+      "train_acc": 0.9880478087649402,
+      "val_loss": 1.0954808786775938,
+      "val_acc": 0.621301775147929,
+      "val_balanced_acc": 0.6252986624907807
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.549835407045258,
+      "train_acc": 0.9900398406374502,
+      "val_loss": 1.0750132160779287,
+      "val_acc": 0.6390532544378699,
+      "val_balanced_acc": 0.6377133643143497
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.5403396009923928,
+      "train_acc": 0.9920318725099602,
+      "val_loss": 1.0623877101395962,
+      "val_acc": 0.621301775147929,
+      "val_balanced_acc": 0.6235351642987111
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.5334880354394951,
+      "train_acc": 0.9920318725099602,
+      "val_loss": 1.0520446547389737,
+      "val_acc": 0.6449704142011834,
+      "val_balanced_acc": 0.6416251931030256
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.5275783087627821,
+      "train_acc": 0.9960159362549801,
+      "val_loss": 1.0603342747547218,
+      "val_acc": 0.621301775147929,
+      "val_balanced_acc": 0.6238183468479035
+    }
+  ]
+}
