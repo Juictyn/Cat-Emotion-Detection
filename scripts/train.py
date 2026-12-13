@@ -5,7 +5,7 @@ import torch
 import torch.nn as nn
 from torch.optim import AdamW
 
-from data_loader import create_dataloaders
+from data_loader import AUGMENTATION_MODES, create_dataloaders
 from metrics import evaluate
 from models import MODEL_BUILDERS, build_model
 
@@ -13,7 +13,10 @@ from models import MODEL_BUILDERS, build_model
 def parse_args():
     parser = argparse.ArgumentParser(description="Cat emotions classification training script")
     parser.add_argument("--data", type=str, default="./dataset", help="Dataset root directory")
-    parser.add_argument("--aug", type=str, default="strong", choices=["none", "strong"], help="Online augmentation mode")
+    parser.add_argument(
+        "--aug", type=str, default="strong", choices=AUGMENTATION_MODES,
+        help="Training augmentation: strong enables the pipeline; none disables it (default: strong)",
+    )
     parser.add_argument("--model", type=str, default="ViT", choices=MODEL_BUILDERS, help="Model to train (default: ViT)")
     parser.add_argument("--lr", type=float, default=1e-4, help="Learning rate")
     parser.add_argument("--batch-size", type=int, default=16, help="Batch size")
@@ -85,6 +88,7 @@ def run_training(args):
                     "model_state_dict": model.state_dict(),
                     "class_names": class_names,
                     "img_size": args.img_size,
+                    "aug_mode": args.aug,
                     "epoch": epoch,
                     "val_accuracy": val_acc,
                 },

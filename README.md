@@ -60,7 +60,9 @@ Collected by ourselves.
 - Optimizer: AdamW
 - Loss function: Cross-entropy loss
 
-No additional data cleaning, augmentation, or class balancing is applied to the baseline.
+These settings describe the original baseline experiment, not the defaults of
+`scripts/train.py`. No additional data cleaning, augmentation, or class balancing
+was applied to that baseline.
 
 ## Training
 
@@ -76,9 +78,60 @@ classification head. The weights download on first use. Use `--img-size 224`
 (the default) for this model. To disable training augmentation, add `--aug none`.
 Run `python -m scripts.train --help` to see all training options.
 
+| Training argument | Default |
+| --- | --- |
+| `--data` | `./dataset` (expects `train/` and `valid/`) |
+| `--model` | `ViT` |
+| `--aug` | `strong` |
+| `--lr` | `1e-4` |
+| `--batch-size` | `16` |
+| `--epochs` | `20` |
+| `--img-size` | `224` |
+| `--num-workers` | `2` |
+| `--weights-dir` | `weights` |
+
+### Training augmentation
+
+Augmentation is applied online, generating fresh variations as training images
+are loaded. There is one augmentation pipeline, enabled by default with
+`--aug strong`. The pipeline applies these steps in order:
+
+| Step | Settings |
+| --- | --- |
+| Resize | `--img-size` × `--img-size`, bilinear interpolation with antialiasing |
+| Random resized crop | 50% chance; retain 90–100% of resized image area; aspect ratio 0.95–1.05 |
+| Horizontal flip | 50% chance |
+| Random affine | Rotation within ±8°; horizontal/vertical translation up to 3% of image dimensions |
+| Color jitter | 80% chance; brightness/contrast factors 0.8–1.2, saturation factors 0.85–1.15, hue shift within ±0.02 |
+| Gaussian blur | 10% chance; 3 × 3 kernel, sigma 0.1–0.6 |
+| Tensor conversion and normalization | ImageNet mean `(0.485, 0.456, 0.406)` and standard deviation `(0.229, 0.224, 0.225)` |
+
+`--aug none` applies only resizing, tensor conversion, and normalization.
+`strong` is the name of the single enabled pipeline; there is no `light` preset.
+
+The pipeline limits geometric changes to help preserve facial and ear cues.
+Affine transforms use ImageNet mean-colored borders. Validation and test images
+always use resizing and normalization only.
+
+Compare augmentation against no augmentation using validation accuracy, keeping
+other training settings the same. Save each experiment separately:
+
+```bash
+python -m scripts.train --data ./CatEmotions --aug none --weights-dir weights/none
+python -m scripts.train --data ./CatEmotions --aug strong --weights-dir weights/strong
+```
+
+Improved accuracy must be confirmed experimentally. Select the training setup
+using validation results before evaluating the selected checkpoint on the test set.
+
 The best validation checkpoint is saved to `weights/ViT_best.pth`. Use
 `--weights-dir <folder>` to select another output folder. Checkpoints include the
-model name, weights, class names, image size, epoch, and validation accuracy.
+model name (`model_name`), weights (`model_state_dict`), class names
+(`class_names`), image size (`img_size`), augmentation mode (`aug_mode`), epoch
+(`epoch`), and validation accuracy (`val_accuracy`, stored as a fraction).
+Training and validation accuracy are displayed as percentages with one decimal
+place. Earlier checkpoints may not contain `aug_mode`; test evaluation does not
+require that field.
 Each run with the same model and weights directory overwrites that model's best
 checkpoint. Weight files are ignored by Git.
 
