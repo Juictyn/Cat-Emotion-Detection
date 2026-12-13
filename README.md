@@ -41,13 +41,22 @@ The cat may have wide, round eyes, ears pointing forward, and a raised head. Its
 
 ## Dataset
 
-Train/Val Dataset: [Cat Emotions Classification Dataset by CATS](https://universe.roboflow.com/cats-xofvm/cat-emotions), licensed under CC BY 4.0.
+### Train/Val Dataset
 
-- Training images: 502
-- Validation images: 169
-- Total images: 671
+Original: [Cat Emotions Classification Dataset by CATS](https://universe.roboflow.com/cats-xofvm/cat-emotions), licensed under CC BY 4.0.
 
-Test Dataset: [link](https://drive.google.com/drive/u/3/folders/1mMzxZGDdZW76yve9x_6-i0aGpZC3SZfM)
+- Training images: 472
+- Validation images: 168
+- Total images: 640
+
+We removed some of the picture that does not match our label descriptions.
+
+[link](https://drive.google.com/drive/folders/1I05ivcjqH53FJsgWI1tjT3nbG3ZI_vfQ?usp=share_link)
+
+### Test Dataset
+
+[link](https://drive.google.com/drive/u/3/folders/1mMzxZGDdZW76yve9x_6-i0aGpZC3SZfM)
+
 Collected by ourselves.
 
 ## ViT Baseline
