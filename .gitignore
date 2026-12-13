@@ -1,5 +1,9 @@
 # Dataset
 CatEmotions/
+CatEmotionsBody/
+CatEmotions_Original/
+CatEmotions_Revised/
+CatEmotionsBody_Revised/
 CatEmotionsBad/
 *.zip
 
@@ -10,6 +14,9 @@ features_cache/
 *.pth
 *.pt
 *.ckpt
+*.joblib
+/results/
+/augmentation_backup/
 
 # Python
 __pycache__/

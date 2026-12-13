@@ -120,13 +120,11 @@ def create_dataloaders(
 
     class_names = train_dataset.classes
 
-    # Keeping workers alive between epochs matters on Windows, where starting them is slow.
     train_loader = DataLoader(
         train_dataset,
         batch_size=batch_size,
         shuffle=shuffle_train,
         num_workers=num_workers,
-        persistent_workers=num_workers > 0,
     )
 
     val_loader = DataLoader(
@@ -134,7 +132,6 @@ def create_dataloaders(
         batch_size=batch_size,
         shuffle=False,
         num_workers=num_workers,
-        persistent_workers=num_workers > 0,
     )
 
     return train_loader, val_loader, class_names
