@@ -4,7 +4,23 @@ We classify the apparent expression of a cat in an RGB photo as Angry, Disgusted
 
 ## Final results
 
-**ViT-B/16 with the last two blocks fine-tuned on the revised data with augmentation scored highest on the 83 test photos.** It classified 26 correctly (31.33%), compared with 20 (24.10%) for the same architecture trained on the original images without augmentation. The revised model also had the highest balanced accuracy (33.59%) and macro F1 (28.43%).
+**Our final model is a CLIP ViT-B/32 image adapter whose class prototypes are the descriptions in `guideline.txt`.** It scored 42.17% (35 of 83) on our self-collected test photos, with 44.67% balanced accuracy and 0.448 macro F1. We chose CLIP on validation: both CLIP adapters (78.18% and 79.39% on the 165 revised validation images) beat every ImageNet model (at most 69.70%). The two prompt variants differ by two validation images, so validation does not separate them.
+
+| Model (trained on the revised data with augmentation) | Validation | Test (83 photos) |
+|---|---:|---:|
+| **CLIP adapter, guideline prompts (final)** | **78.18%** | **42.17%** |
+| CLIP adapter, class-name prompts | 79.39% | 32.53% |
+| ViT-B/16, last 2 blocks fine-tuned | 63.03% | 31.33% |
+| ViT-B/16, last 8 blocks fine-tuned | 69.70% | 24.10% |
+| Logistic regression on frozen ViT | 63.03% | 24.10% |
+| KNN on 32x32 pixels | 19.39% | 14.46% |
+| Always predict Normal | n/a | 21.69% |
+
+Chance is 14.29%. CLIP details are in [the CLIP results summary](results/clip/README.md) and [its metrics file](results/clip/eMEOWtion2_retrain/metrics.json). The [web demo](#local-web-demo) runs the final adapter.
+
+### ImageNet ViT and classical baselines
+
+Among the ImageNet-based models, ViT-B/16 with the last two blocks fine-tuned on the revised data with augmentation scored highest on the 83 test photos. It classified 26 correctly (31.33%), compared with 20 (24.10%) for the same architecture trained on the original images without augmentation. It also had the highest balanced accuracy (33.59%) and macro F1 (28.43%) among these models.
 
 [All 16 runs](results/original_vs_revised/runs.csv) · [Paired test results](results/original_vs_revised/comparison.csv) · [Model weights](results/original_vs_revised/weights) · [Curves, predictions and metrics](results/original_vs_revised)
 
@@ -63,6 +79,8 @@ Validation accuracy uses the selected checkpoint for neural networks. Balanced a
 
 Train/Val Dataset: [Cat Emotions Classification Dataset by CATS](https://universe.roboflow.com/cats-xofvm/cat-emotions), licensed under CC BY 4.0.
 
+Revised train/validation images after label review: [Google Drive](https://drive.google.com/drive/folders/1I05ivcjqH53FJsgWI1tjT3nbG3ZI_vfQ?usp=share_link)
+
 Test Dataset: [link](https://drive.google.com/drive/u/3/folders/1mMzxZGDdZW76yve9x_6-i0aGpZC3SZfM)
 
 | Group | Train | Validation | Test | Training transforms |
@@ -73,6 +91,31 @@ Test Dataset: [link](https://drive.google.com/drive/u/3/folders/1mMzxZGDdZW76yve
 The team removed 26 training images and four validation images with questionable labels. Neither group used YOLO cropping. Validation and test images received deterministic preprocessing. The runner checks that both test sets have identical relative paths, labels and image contents.
 
 **Limits.** Cleaning and augmentation changed together, so the comparison measures their combined effect. Validation splits differ. Each setting used one seed, and one test image changes accuracy by 1.20 points. Earlier experiments used some of these test photos, and we compared multiple models on this set. Treat the ranking as exploratory. A fresh independent set and repeated seeds would give a stronger estimate.
+
+## Cat Emotion Labeling Guide
+
+We used this guide to review the Roboflow labels and removed the images whose labels contradicted it. `guideline.txt` holds the class descriptions used as CLIP prompts.
+
+### Angry
+The cat may have its mouth open with its teeth exposed, as if hissing. Its ears may turn sideways or back, and its eyes may narrow, giving its face a tense or displeased expression.
+
+### Disgusted
+The cat may crouch with its head lowered and neck extended. Its mouth may be open, with its tongue sticking out or its face appearing tense, as if gagging.
+
+### Happy
+The cat may have softly narrowed eyes, naturally upright ears, and a relaxed face and body. A playful cat may have wide eyes, forward-facing ears, and an engaged posture.
+
+### Normal
+The cat is calmly sitting, standing, lying down, or looking around. Its face and body appear relaxed, with its ears in a natural position.
+
+### Sad
+The cat may hold its head low, look downward, and position its ears slightly to the sides. Its posture may appear slumped or withdrawn, though these signs alone do not confirm sadness.
+
+### Scared
+The cat may arch its back with its fur puffed up, or crouch low with its body tucked in. Its ears may be flattened against its head, and its eyes may be wide with dilated pupils.
+
+### Surprised
+The cat may have wide, round eyes, ears pointing forward, and a raised head. Its mouth may be slightly open, and its posture may appear alert or tense.
 
 ## Reproduce the final experiment
 
